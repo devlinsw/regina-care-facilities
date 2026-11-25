@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "retrieved_on": "2026-11-25",
+  "geography": "Regina, Saskatchewan",
+  "resources": [
+    {
+      "id": "regina-palliative-home-care-team",
+      "name": "Regina Palliative Home Care Team",
+      "resource_type": "community-based home-care team",
+      "phone": "306-766-2918",
+      "fax": "306-766-7222",
+      "service_description": "Local home-care teams support people with palliative needs; a physician or nurse practitioner can make a referral to connect with the local team.",
+      "eligibility_or_access": "Ask the person’s physician or nurse practitioner about referral; confirm current intake details with SHA.",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/your-health/conditions-illnesses-services-wellness/all-z/palliative-care/available-palliative-care-services",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Local home care teams across the province support patients with palliative needs. They may work with a local Palliative Coordinator. Your physician/nurse practitioner can make a referral to connect you with your local health care team. | #### Regina | [306-766-2918](tel: 306-766-2918) | 306-766-7222 |"
+        }
+      ]
+    },
+    {
+      "id": "pasqua-hospital-palliative-care-unit",
+      "name": "Pasqua Hospital Palliative Care Unit",
+      "resource_type": "hospital-based palliative-care unit",
+      "city": "Regina",
+      "address": null,
+      "phone": null,
+      "service_description": "The unit provides short-term care, symptom management, plans for discharge, or end-of-life care.",
+      "eligibility_or_access": "Not specified on the captured page; confirm through SHA or the treating care team.",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/your-health/conditions-illnesses-services-wellness/all-z/palliative-care/available-palliative-care-services",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "### Pasqua Hospital Palliative Care Unit (Regina)\n\nSupporting patients and families with palliative needs, the palliative care unit provides short-term care, symptom management, plans for discharge, or end-of-life care."
+        }
+      ]
+    },
+    {
+      "id": "saskatchewan-special-care-home-admission",
+      "name": "Special care home assessment and admission pathway",
+      "resource_type": "provincial admission and eligibility pathway",
+      "city": "Regina (province-wide process)",
+      "phone": null,
+      "service_description": "The Province directs families to contact SHA; an assessor/client-care coordinator reviews care needs and approves admission. A wait list may apply when no bed is immediately available.",
+      "eligibility_or_access": "Contact SHA for an assessment. The general pathway applies to special-care-home placements; independently marketed assisted-living suites may have separate terms.",
+      "source_refs": [
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "To apply for admission to a special care home, contact the Saskatchewan Health Authority. The health authority contact in your community will assign you an Assessor Coordinator/Client Care Coordinator who will review, determine the type of care you require, and approve admission to a special care home.",
+          "source_type": "government",
+          "supports": "Official provincial assessment, approval, and wait-list process."
+        },
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "If a bed is not immediately available, you will be placed on a wait list.",
+          "supports": "Provincial wait-list guidance for special-care-home applicants."
+        }
+      ]
+    }
+  ],
+  "caveat": "These are service-navigation leads, not a bed-availability feed or eligibility decision. Confirm current contact and referral processes with the Saskatchewan Health Authority.",
+  "record_count": 3
+}

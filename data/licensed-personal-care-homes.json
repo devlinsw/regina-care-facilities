@@ -1,0 +1,1656 @@
+{
+  "schema_version": "1.0",
+  "retrieved_on": "2026-11-25",
+  "geography": "Regina, Saskatchewan",
+  "record_count": 51,
+  "scope_note": "Provincial registry listings returned by a Regina search. A listing is not a vacancy indicator and does not independently establish current services or care capacity beyond licensed authorized capacity.",
+  "data_quality_note": "The Ministry registry warns that the information is not a guarantee of conditions at all times and advises families to contact the licensee directly; details may change.",
+  "source_pages": [
+    {
+      "citation_id": 73,
+      "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1"
+    },
+    {
+      "citation_id": 74,
+      "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2"
+    },
+    {
+      "citation_id": 75,
+      "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=3"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "sk-pch-8401",
+      "name": "Albert Park Senior Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "4518 Montague St Regina SK S4S 3K7"
+      },
+      "contact": {
+        "phone_as_published": "(306) 586-0689"
+      },
+      "registry": {
+        "facility_number": "8401",
+        "authorized_capacity_residents": 5,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "5\tRegina\tAlbert Park Senior Care Home\t4518 Montague St Regina SK S4S 3K7\tRaquel A. Barros\t(306) 586-0689\t8401"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9113",
+      "name": "Allegro Seniors Home Incorporated",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "5630 Beacon Pl Regina SK S4W 0J7"
+      },
+      "contact": {
+        "phone_as_published": "(306) 807-1573"
+      },
+      "registry": {
+        "facility_number": "9113",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: January 23,2020,Cannot admit or care for residents who are at risk of wandering"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tAllegro Seniors Home Incorporated\t5630 Beacon Pl Regina SK S4W 0J7\tAllegro Seniors Home Incorporated\t(306) 807-1573\t9113\tInitial Licence Date: January 23,2020,Cannot admit or care for residents who are at risk of wandering"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9230",
+      "name": "AMA Ventures Inc.",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "4501 Queen Street REGINA SK S4S 5X2"
+      },
+      "contact": {
+        "phone_as_published": "(306) 914-7733"
+      },
+      "registry": {
+        "facility_number": "9230",
+        "authorized_capacity_residents": 8,
+        "attributes_as_published": "Initial License date: November 26,2025"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "8\tRegina\tAMA Ventures Inc.\t4501 Queen Street REGINA SK S4S 5X2\tKulvinder Badhan\t(306) 914-7733\t9230\tInitial License date: November 26,2025"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-7792",
+      "name": "Arbor Oaks Manor",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "10 Kyle St Regina SK S4R 5Y2"
+      },
+      "contact": {
+        "phone_as_published": "(306) 545-3176"
+      },
+      "registry": {
+        "facility_number": "7792",
+        "authorized_capacity_residents": 9,
+        "attributes_as_published": "Initial Licence Date: 2002-12-19,Fees: Single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "9\tRegina\tArbor Oaks Manor\t10 Kyle St Regina SK S4R 5Y2\tArbor Oaks Manor Inc.\t(306) 545-3176\t7792\tInitial Licence Date: 2002-12-19,Fees: Single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9224",
+      "name": "Archangels Personal Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "5130 Aviator Place Regina SK S4W 0G6"
+      },
+      "contact": {
+        "phone_as_published": "(306) 352-6802"
+      },
+      "registry": {
+        "facility_number": "9224",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tArchangels Personal Care Home\t5130 Aviator Place Regina SK S4W 0G6\tBujeau Family Foundation Inc.\t(306) 352-6802\t9224"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8389",
+      "name": "Ashton Manor",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "27 Sidney St Regina SK S4X 1X1"
+      },
+      "contact": {
+        "phone_as_published": "(306) 569-7755"
+      },
+      "registry": {
+        "facility_number": "8389",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2011-04-01,Single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tAshton Manor\t27 Sidney St Regina SK S4X 1X1\tSafia Siasang\t(306) 569-7755\t8389\tInitial Licence Date: 2011-04-01,Single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8422",
+      "name": "Autumn Personal Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "3821 Regina Ave Regina SK S4S 0H8"
+      },
+      "contact": {
+        "phone_as_published": "(306) 584-8421"
+      },
+      "registry": {
+        "facility_number": "8422",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2012-08-10,Single rooms,Double rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tAutumn Personal Care Home\t3821 Regina Ave Regina SK S4S 0H8\t101251557 Saskatchewan Ltd.\t(306) 584-8421\t8422\tInitial Licence Date: 2012-08-10,Single rooms,Double rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8365",
+      "name": "Bethel Manor",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "5161 Sherwood Dr Regina SK S4R 4C1"
+      },
+      "contact": {
+        "phone_as_published": "(306) 546-3626"
+      },
+      "registry": {
+        "facility_number": "8365",
+        "authorized_capacity_residents": 20,
+        "attributes_as_published": "Initial Licence Date: 2009-10-01,Door on northwest corner between bedrooms #11 & #12 is to be used as emergency exit only and posted accordingly,Single rooms,Double rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "20\tRegina\tBethel Manor\t5161 Sherwood Dr Regina SK S4R 4C1\tAnu-Oluwa PO Care Home Inc.\t(306) 546-3626\t8365\tInitial Licence Date: 2009-10-01,Door on northwest corner between bedrooms #11 & #12 is to be used as emergency exit only and posted accordingly,Single rooms,Double rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8377",
+      "name": "Campbell Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "5800 4 Ave Regina SK S4T 0K3"
+      },
+      "contact": {
+        "phone_as_published": "(306) 541-8930"
+      },
+      "registry": {
+        "facility_number": "8377",
+        "authorized_capacity_residents": 14,
+        "attributes_as_published": "Initial Licence Date: 2010-07-20,Single rooms,Double rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "14\tRegina\tCampbell Care Home\t5800 4 Ave Regina SK S4T 0K3\tMirinae Kim\t(306) 541-8930\t8377\tInitial Licence Date: 2010-07-20,Single rooms,Double rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8397",
+      "name": "Casabella Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "5931 Hague Crescent Regina SK S4X 3K6"
+      },
+      "contact": {
+        "phone_as_published": "(306) 543-0816"
+      },
+      "registry": {
+        "facility_number": "8397",
+        "authorized_capacity_residents": 8,
+        "attributes_as_published": "Initial Licence Date: 2011-08-09,Single rooms Cannot admit or care for heavy care residents"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "8\tRegina\tCasabella Care Home\t5931 Hague Crescent Regina SK S4X 3K6\tMirinae Kim\t(306) 543-0816\t8397\tInitial Licence Date: 2011-08-09,Single rooms Cannot admit or care for heavy care residents"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8203",
+      "name": "Cherished Hearts Personal Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "222 Litzenberger Crescent Regina SK S4R 7A3"
+      },
+      "contact": {
+        "phone_as_published": "(306) 949-0777"
+      },
+      "registry": {
+        "facility_number": "8203",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2006-07-01,Single rooms,Double rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tCherished Hearts Personal Care Home\t222 Litzenberger Crescent Regina SK S4R 7A3\tMonalei Holdings Ltd.\t(306) 949-0777\t8203\tInitial Licence Date: 2006-07-01,Single rooms,Double rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8457",
+      "name": "College Park II Retirement Residence",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2nd Floor, 1601 Badham Blvd Regina SK S4P 0L9"
+      },
+      "contact": {
+        "phone_as_published": "(306) 924-0515"
+      },
+      "registry": {
+        "facility_number": "8457",
+        "authorized_capacity_residents": 58,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "58\tRegina\tCollege Park II Retirement Residence\t2nd Floor, 1601 Badham Blvd Regina SK S4P 0L9\tCollege Park GP Inc.\t(306) 924-0515\t8457"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8077",
+      "name": "Courtesy Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2928 Wascana St Regina SK S4S 2G8"
+      },
+      "contact": {
+        "phone_as_published": "(306) 586-9888"
+      },
+      "registry": {
+        "facility_number": "8077",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2005-04-01,Residents on the lower floor must be able to climb and descend stairs independently,Single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tCourtesy Care Home\t2928 Wascana St Regina SK S4S 2G8\tAngelita Ibon\t(306) 586-9888\t8077\tInitial Licence Date: 2005-04-01,Residents on the lower floor must be able to climb and descend stairs independently,Single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8347",
+      "name": "Dunsmore Villa",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "87 Dunsmore Dr Regina SK S4R 7G1"
+      },
+      "contact": {
+        "phone_as_published": "(306) 522-0029"
+      },
+      "registry": {
+        "facility_number": "8347",
+        "authorized_capacity_residents": 9,
+        "attributes_as_published": "Initial Licence Date: 2009-04-01,Residents accommodated on the second floor must be able to climb and descend stairs independently,Single rooms,Double rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "9\tRegina\tDunsmore Villa\t87 Dunsmore Dr Regina SK S4R 7G1\tMeseret Megra & Marta Girma\t(306) 522-0029\t8347\tInitial Licence Date: 2009-04-01,Residents accommodated on the second floor must be able to climb and descend stairs independently,Single rooms,Double rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9238",
+      "name": "Everkind Care Home Incorporated",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "4016 Delhaye Way, Regina SK S4W 0N5"
+      },
+      "contact": {
+        "phone_as_published": "(306) 537-9669"
+      },
+      "registry": {
+        "facility_number": "9238",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2026 04 01,single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tEverkind Care Home Incorporated\t4016 Delhaye Way, Regina SK S4W 0N5\tArlene Lagrimas\t(306) 537-9669\t9238\tInitial Licence Date: 2026 04 01,single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9020",
+      "name": "Four Seasons Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "4121 Queen St Regina SK S4S 6V5"
+      },
+      "contact": {
+        "phone_as_published": "(306) 596-1862"
+      },
+      "registry": {
+        "facility_number": "9020",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2016-04-27,Single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tFour Seasons Care Home\t4121 Queen St Regina SK S4S 6V5\t101223373 Saskatchewan Ltd\t(306) 596-1862\t9020\tInitial Licence Date: 2016-04-27,Single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9188",
+      "name": "Gardiner Point Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2323 E. Arens Road Regina SK S4V 1G3"
+      },
+      "contact": {
+        "phone_as_published": "(306) 585-6333"
+      },
+      "registry": {
+        "facility_number": "9188",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tGardiner Point Care Home\t2323 E. Arens Road Regina SK S4V 1G3\tSifak Care Homes Ltd.\t(306) 585-6333\t9188"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9015",
+      "name": "Golden Heart",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "4238 Dewdney Ave Regina SK S4T 1A7"
+      },
+      "contact": {
+        "phone_as_published": "(306) 525-2320"
+      },
+      "registry": {
+        "facility_number": "9015",
+        "authorized_capacity_residents": 9,
+        "attributes_as_published": "Initial Licence Date: 2016-04-26,Residents on second floor must be able to ascend and descend stairs independently. Single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "9\tRegina\tGolden Heart\t4238 Dewdney Ave Regina SK S4T 1A7\tMaryam Asif\t(306) 525-2320\t9015\tInitial Licence Date: 2016-04-26,Residents on second floor must be able to ascend and descend stairs independently. Single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9093",
+      "name": "Green Falls Landing",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "3850 Green Falls Drive, 1st And 2nd Floor Regina SK S4V 3M1"
+      },
+      "contact": {
+        "phone_as_published": "(306) 559-5657"
+      },
+      "registry": {
+        "facility_number": "9093",
+        "authorized_capacity_residents": 85,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 75,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=3",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "85\tRegina\tGreen Falls Landing\t3850 Green Falls Drive, 1st And 2nd Floor Regina SK S4V 3M1\tRevera Retirement Genpar Inc.\t(306) 559-5657\t9093"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9090",
+      "name": "Harbour Landing Village",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2nd Floor - 4000 James Hill Rd Regina SK S4W 0N1"
+      },
+      "contact": {
+        "phone_as_published": "(306) 559-5545"
+      },
+      "registry": {
+        "facility_number": "9090",
+        "authorized_capacity_residents": 45,
+        "attributes_as_published": "Initial Licence Date: 2018-05-31,Double Rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "45\tRegina\tHarbour Landing Village\t2nd Floor - 4000 James Hill Rd Regina SK S4W 0N1\tJames Hill Road Villa GP Inc.\t(306) 559-5545\t9090\tInitial Licence Date: 2018-05-31,Double Rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-7960",
+      "name": "Harvest Haven",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "1150 Broadway Ave Regina SK S4P 4V3"
+      },
+      "contact": {
+        "phone_as_published": "(306) 564-1210"
+      },
+      "registry": {
+        "facility_number": "7960",
+        "authorized_capacity_residents": 15,
+        "attributes_as_published": "Cannot admit or care for residents who are at risk of wandering"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "15\tRegina\tHarvest Haven\t1150 Broadway Ave Regina SK S4P 4V3\tBroadway Terrace Inc.\t(306) 564-1210\t7960\tCannot admit or care for residents who are at risk of wandering"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9237",
+      "name": "Helping Hands Personal Care Home Limited",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "226 Hansen Drive Regina SK S4Y 1A7"
+      },
+      "contact": {
+        "phone_as_published": "(306) 501-3936"
+      },
+      "registry": {
+        "facility_number": "9237",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence April 1 2026"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tHelping Hands Personal Care Home Limited\t226 Hansen Drive Regina SK S4Y 1A7\tMr. Babatunde Adejumo\t(306) 501-3936\t9237\tInitial Licence April 1 2026"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8230",
+      "name": "Highland Park Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "109 A/B McIntyre St Regina SK S4R 2L5"
+      },
+      "contact": {
+        "phone_as_published": "(306) 775-1931"
+      },
+      "registry": {
+        "facility_number": "8230",
+        "authorized_capacity_residents": 9,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "9\tRegina\tHighland Park Care Home\t109 A/B McIntyre St Regina SK S4R 2L5\t101088652 Saskatchewan Ltd\t(306) 775-1931\t8230"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8026",
+      "name": "Hope & Charity Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "101/103 McIntyre St Regina SK S4R 2L5"
+      },
+      "contact": {
+        "phone_as_published": "(306) 545-9165"
+      },
+      "registry": {
+        "facility_number": "8026",
+        "authorized_capacity_residents": 9,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "9\tRegina\tHope & Charity Care Home\t101/103 McIntyre St Regina SK S4R 2L5\tCharity & Godknows Kumassah\t(306) 545-9165\t8026"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-3735",
+      "name": "It's Home At Kathy's",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "330 Black Dr Regina SK S4X 2V7"
+      },
+      "contact": {
+        "phone_as_published": "(306) 789-3710"
+      },
+      "registry": {
+        "facility_number": "3735",
+        "authorized_capacity_residents": 4,
+        "attributes_as_published": "Initial Licence Date: 1994-05-03,Single rooms,Double rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "4\tRegina\tIt's Home At Kathy's\t330 Black Dr Regina SK S4X 2V7\tKathleen Bute\t(306) 789-3710\t3735\tInitial Licence Date: 1994-05-03,Single rooms,Double rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9220",
+      "name": "J and C Personal Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2315 E Arens Road Regina SK S4V 1G3"
+      },
+      "contact": {
+        "phone_as_published": "(306) 209-1738"
+      },
+      "registry": {
+        "facility_number": "9220",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tJ and C Personal Care Home\t2315 E Arens Road Regina SK S4V 1G3\tCristina Cruz\t(306) 209-1738\t9220"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9131",
+      "name": "J and C Personal Care Home Green Water Dr.",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "3217 Green Water Drive Regina SK S4V 1P4"
+      },
+      "contact": {
+        "phone_as_published": "(306) 209-1738"
+      },
+      "registry": {
+        "facility_number": "9131",
+        "authorized_capacity_residents": 9,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "9\tRegina\tJ and C Personal Care Home Green Water Dr.\t3217 Green Water Drive Regina SK S4V 1P4\tJ and C Care Ltd\t(306) 209-1738\t9131"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9103",
+      "name": "JD and C Care Home, Inc.",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "19 Walden Cres Regina SK S4N 1L1"
+      },
+      "contact": {
+        "phone_as_published": "(306) 209-5560"
+      },
+      "registry": {
+        "facility_number": "9103",
+        "authorized_capacity_residents": 7,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "7\tRegina\tJD and C Care Home, Inc.\t19 Walden Cres Regina SK S4N 1L1\tJD and C Care Home Inc.\t(306) 209-5560\t9103"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8341",
+      "name": "Joyti Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2135 5th Avenue North Regina SK S4R 0R9"
+      },
+      "contact": {
+        "phone_as_published": "(306) 501-3944"
+      },
+      "registry": {
+        "facility_number": "8341",
+        "authorized_capacity_residents": 9,
+        "attributes_as_published": "Can only admit and care for residents who can climb and descend steps independently. Cannot admit and care for residents with heavy care needs."
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "9\tRegina\tJoyti Care Home\t2135 5th Avenue North Regina SK S4R 0R9\tHarjinder Singh\t(306) 501-3944\t8341\tCan only admit and care for residents who can climb and descend steps independently. Cannot admit and care for residents with heavy care needs."
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8386",
+      "name": "Kennedy Manor Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "22 Kennedy Crescent Regina SK S4R 6G4"
+      },
+      "contact": {
+        "phone_as_published": "(306) 545-8057"
+      },
+      "registry": {
+        "facility_number": "8386",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2011-02-01,Single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tKennedy Manor Care Home\t22 Kennedy Crescent Regina SK S4R 6G4\tMarissa & Edwin Malang\t(306) 545-8057\t8386\tInitial Licence Date: 2011-02-01,Single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8430",
+      "name": "Kozy Korner Personal Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "310 18 Ave E Regina SK S4N 1E2"
+      },
+      "contact": {
+        "phone_as_published": "(306) 585-7444"
+      },
+      "registry": {
+        "facility_number": "8430",
+        "authorized_capacity_residents": 20,
+        "attributes_as_published": "Initial Licence Date: 2013-01-30,Cannot care for residents with Heavy Care needs,Single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "20\tRegina\tKozy Korner Personal Care Home\t310 18 Ave E Regina SK S4N 1E2\tMonika Wojcik\t(306) 585-7444\t8430\tInitial Licence Date: 2013-01-30,Cannot care for residents with Heavy Care needs,Single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9167",
+      "name": "L & S Lifestyle Support Inc.",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "4024 Delhaye Way Regina SK S4W 0N5"
+      },
+      "contact": {
+        "phone_as_published": "(306) 216-6122"
+      },
+      "registry": {
+        "facility_number": "9167",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2023-06-01."
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tL & S Lifestyle Support Inc.\t4024 Delhaye Way Regina SK S4W 0N5\tArlene Lagrimas\t(306) 216-6122\t9167\tInitial Licence Date: 2023-06-01."
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9112",
+      "name": "Lilian Valley Retirement Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "157 Davidson Crescent Regina SK S4S 4T2"
+      },
+      "contact": {
+        "phone_as_published": "(306) 580-4634"
+      },
+      "registry": {
+        "facility_number": "9112",
+        "authorized_capacity_residents": 5,
+        "attributes_as_published": "Cannot admit or care for residents who are at risk of wandering."
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "5\tRegina\tLilian Valley Retirement Home\t157 Davidson Crescent Regina SK S4S 4T2\tCheyenne Asprec\t(306) 580-4634\t9112\tCannot admit or care for residents who are at risk of wandering."
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8395",
+      "name": "Majestic Manor Personal Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "239 Williston Dr Regina SK S4X 2H3"
+      },
+      "contact": {
+        "phone_as_published": "(306) 949-1811"
+      },
+      "registry": {
+        "facility_number": "8395",
+        "authorized_capacity_residents": 6,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "6\tRegina\tMajestic Manor Personal Care Home\t239 Williston Dr Regina SK S4X 2H3\tCatherine MacFadden\t(306) 949-1811\t8395"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8374",
+      "name": "Marie Manor",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "142 McCarthy Blvd North Regina SK S4R 6A4"
+      },
+      "contact": {
+        "phone_as_published": "(306) 522-2993"
+      },
+      "registry": {
+        "facility_number": "8374",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2010-06-01,Single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tMarie Manor\t142 McCarthy Blvd North Regina SK S4R 6A4\tThe Olive Branch Care Home Inc.\t(306) 522-2993\t8374\tInitial Licence Date: 2010-06-01,Single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8456",
+      "name": "McMurchy Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "85 & 87 McMurchy Ave Regina SK S4R 3G5"
+      },
+      "contact": {
+        "phone_as_published": "(306) 545-3441"
+      },
+      "registry": {
+        "facility_number": "8456",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: 2014-07-23,Single rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tMcMurchy Care Home\t85 & 87 McMurchy Ave Regina SK S4R 3G5\tMirinae Kim\t(306) 545-3441\t8456\tInitial Licence Date: 2014-07-23,Single rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9082",
+      "name": "Noonan Villa",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "126 Noonan Rd Regina SK S4V 0J6"
+      },
+      "contact": {
+        "phone_as_published": "(306) 543-9525"
+      },
+      "registry": {
+        "facility_number": "9082",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tNoonan Villa\t126 Noonan Rd Regina SK S4V 0J6\tMirinae Kim\t(306) 543-9525\t9082"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9017",
+      "name": "Parliament Place Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "4001 Elphinstone St Regina SK S4S 3L1"
+      },
+      "contact": {
+        "phone_as_published": "(306) 525-3883"
+      },
+      "registry": {
+        "facility_number": "9017",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Residents in the basement must be able to ascend and descend stairs independently."
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tParliament Place Care Home\t4001 Elphinstone St Regina SK S4S 3L1\tParliament Place Care Home Ltd\t(306) 525-3883\t9017\tResidents in the basement must be able to ascend and descend stairs independently."
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9126",
+      "name": "Queen City Manor",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2907 Pasqua St Regina SK S4S 2H4"
+      },
+      "contact": {
+        "phone_as_published": "(306) 541-8930"
+      },
+      "registry": {
+        "facility_number": "9126",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tQueen City Manor\t2907 Pasqua St Regina SK S4S 2H4\tMirinae Kim\t(306) 541-8930\t9126"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9233",
+      "name": "Rise Again 3",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2915 Pasqua St Regina SK S4S 0J5"
+      },
+      "contact": {
+        "phone_as_published": "+1 (639) 571-2700"
+      },
+      "registry": {
+        "facility_number": "9233",
+        "authorized_capacity_residents": 12,
+        "attributes_as_published": "Initial Licence Date: January 16,2026."
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "12\tRegina\tRise Again 3\t2915 Pasqua St Regina SK S4S 0J5\tKulvinder Badhan\t+1 (639) 571-2700\t9233\tInitial Licence Date: January 16,2026."
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9201",
+      "name": "Royal Oaks Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2319 E Arens Road Regina SK S4V 1G3"
+      },
+      "contact": {
+        "phone_as_published": "(306) 501-2221"
+      },
+      "registry": {
+        "facility_number": "9201",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tRoyal Oaks Care Home\t2319 E Arens Road Regina SK S4V 1G3\tVince Navarrete\t(306) 501-2221\t9201"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8291",
+      "name": "Selo Gardens Personal Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "1102 McNiven Ave Regina SK S4S 3X3"
+      },
+      "contact": {
+        "phone_as_published": "(306) 790-4444"
+      },
+      "registry": {
+        "facility_number": "8291",
+        "authorized_capacity_residents": 20,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "20\tRegina\tSelo Gardens Personal Care Home\t1102 McNiven Ave Regina SK S4S 3X3\t101087737 Saskatchewan Ltd.\t(306) 790-4444\t8291"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9035",
+      "name": "Shady Pines Personal Care Home",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "36/38 Empress Drive Regina SK S4T 6M4"
+      },
+      "contact": {
+        "phone_as_published": "(306) 924-4500"
+      },
+      "registry": {
+        "facility_number": "9035",
+        "authorized_capacity_residents": 8,
+        "attributes_as_published": "Initial Licence Date: 2017-03-17,Any resident that occupies Bedroom #1 and Bedroom #6 must be independently mobile with no mobility or respiratory aids,Single rooms,Double rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "8\tRegina\tShady Pines Personal Care Home\t36/38 Empress Drive Regina SK S4T 6M4\tJacqueline Auclair\t(306) 924-4500\t9035\tInitial Licence Date: 2017-03-17,Any resident that occupies Bedroom #1 and Bedroom #6 must be independently mobile with no mobility or respiratory aids,Single rooms,Double rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8477",
+      "name": "Spruce Lane",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2047 MacKay St Regina SK S4N 2S5"
+      },
+      "contact": {
+        "phone_as_published": "(306) 541-8930"
+      },
+      "registry": {
+        "facility_number": "8477",
+        "authorized_capacity_residents": 9,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "9\tRegina\tSpruce Lane\t2047 MacKay St Regina SK S4N 2S5\tMirinae Kim\t(306) 541-8930\t8477"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9229",
+      "name": "The Victorian",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "7103 Sherwood Drive Regina SK S4X 2V5"
+      },
+      "contact": {
+        "phone_as_published": "(306) 501-3936"
+      },
+      "registry": {
+        "facility_number": "9229",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "• Main Level – Can admit and care for residents requiring mobility aids. • Upper and Lower Level – Can only admit and care for residents who can climb and descend stairs independently."
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tThe Victorian\t7103 Sherwood Drive Regina SK S4X 2V5\tMr. Babatunde Adejumo\t(306) 501-3936\t9229\t• Main Level – Can admit and care for residents requiring mobility aids. • Upper and Lower Level – Can only admit and care for residents who can climb and descend stairs independently."
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9118",
+      "name": "Trinity Manor at Westerra Inc.",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "8351 Canola Ave Regina SK S4Y 0E5"
+      },
+      "contact": {
+        "phone_as_published": "(306) 522-3135"
+      },
+      "registry": {
+        "facility_number": "9118",
+        "authorized_capacity_residents": 114,
+        "attributes_as_published": "Initial Licence Date: 2020-03-06,Single Rooms,Double Rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "114\tRegina\tTrinity Manor at Westerra Inc.\t8351 Canola Ave Regina SK S4Y 0E5\tTrinity Manor at Westerra Inc.\t(306) 522-3135\t9118\tInitial Licence Date: 2020-03-06,Single Rooms,Double Rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8221",
+      "name": "Victoria Park Personal Care Community",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "2400 E Arens Rd Regina SK S4V 3G6"
+      },
+      "contact": {
+        "phone_as_published": "(306) 522-4300"
+      },
+      "registry": {
+        "facility_number": "8221",
+        "authorized_capacity_residents": 106,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 73,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=1",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "106\tRegina\tVictoria Park Personal Care Community\t2400 E Arens Rd Regina SK S4V 3G6\tRegina Assisted Group Ltd.\t(306) 522-4300\t8221"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8289",
+      "name": "Walsh Acres Manor Ltd.",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "3 Dunsmore Dr Regina SK S4R 7E9"
+      },
+      "contact": {
+        "phone_as_published": "(306) 775-1334"
+      },
+      "registry": {
+        "facility_number": "8289",
+        "authorized_capacity_residents": 7,
+        "attributes_as_published": "Initial Licence Date: 2007-05-01,Single rooms,Double rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "7\tRegina\tWalsh Acres Manor Ltd.\t3 Dunsmore Dr Regina SK S4R 7E9\tWalsh Acres Manor Ltd.\t(306) 775-1334\t8289\tInitial Licence Date: 2007-05-01,Single rooms,Double rooms"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9234",
+      "name": "Westhill Manor",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "8030 Sherwood Place Regina SK S4Y 1A7"
+      },
+      "contact": {
+        "phone_as_published": "(306) 520-8228"
+      },
+      "registry": {
+        "facility_number": "9234",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": "Initial Licence Date: January 16,2026."
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tWesthill Manor\t8030 Sherwood Place Regina SK S4Y 1A7\tLeiise Damara\t(306) 520-8228\t9234\tInitial Licence Date: January 16,2026."
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-9058",
+      "name": "Westminster Care Home Ltd.",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "3347 Westminster Rd Regina SK S4V 0S3"
+      },
+      "contact": {
+        "phone_as_published": "(306) 530-1865"
+      },
+      "registry": {
+        "facility_number": "9058",
+        "authorized_capacity_residents": 10,
+        "attributes_as_published": null
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "10\tRegina\tWestminster Care Home Ltd.\t3347 Westminster Rd Regina SK S4V 0S3\tWestminster Care Home Ltd.\t(306) 530-1865\t9058"
+        }
+      ]
+    },
+    {
+      "id": "sk-pch-8399",
+      "name": "Wintergreene Development Corporation",
+      "record_type": "licensed_personal_care_home",
+      "location": {
+        "community": "Regina",
+        "address_as_published": "4950 Pasqua St Regina SK S4S 7L2"
+      },
+      "contact": {
+        "phone_as_published": "(306) 585-7100"
+      },
+      "registry": {
+        "facility_number": "8399",
+        "authorized_capacity_residents": 42,
+        "attributes_as_published": "Initial Licence Date: 2011-10-07,Single rooms,Double rooms"
+      },
+      "care_options": {
+        "memory_or_dementia_care": null,
+        "palliative_or_end_of_life_care": null
+      },
+      "price": null,
+      "status": "listed_in_provincial_registry_not_independently_contacted",
+      "sources": [
+        {
+          "citation_id": 74,
+          "source_name": "Saskatchewan Personal Care Homes Registry — Regina search results",
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "42\tRegina\tWintergreene Development Corporation\t4950 Pasqua St Regina SK S4S 7L2\tWintergreene Development Corporation\t(306) 585-7100\t8399\tInitial Licence Date: 2011-10-07,Single rooms,Double rooms"
+        }
+      ]
+    }
+  ]
+}

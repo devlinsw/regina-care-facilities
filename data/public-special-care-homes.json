@@ -1,0 +1,536 @@
+{
+  "schema_version": "1.0",
+  "retrieved_on": "2026-11-25",
+  "geography": "Regina, Saskatchewan",
+  "record_count": 10,
+  "data_caveat": "A dated, source-backed snapshot of Regina special-care homes and a related mixed-care residence. It is not a vacancy list or recommendation. Unstated memory/end-of-life features are unknown, not absent; bed counts and operator status can conflict across official pages. Confirm current pathway and availability with SHA or the facility. Qu’Appelle House assisted suites may have separate admission terms.",
+  "facilities": [
+    {
+      "id": "sha-harmony-meadows",
+      "name": "Harmony Meadows Special Care Home",
+      "address": "1325 Argyle Street North, Regina, SK S4X 0R2",
+      "phone": "1-306-559-0160",
+      "provider_status": "Saskatchewan Health Authority-operated since 2026-11-02",
+      "beds": {
+        "long_term_care": 139
+      },
+      "services": [
+        "24-hour nursing care",
+        "dietitian",
+        "hairstylist",
+        "nutrition and food",
+        "pharmacy",
+        "recreational activities"
+      ],
+      "memory_dementia": "not_verified_in_this_source_review",
+      "palliative_end_of_life": "not_verified_in_this_source_review",
+      "record_type": "special_care_home",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "memory_dementia_note": "Not stated in the cited facility page; unknown, not a negative capability claim.",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/harmony-meadows-special-care-home",
+          "evidence_excerpt": "Phone 1-306-559-0160. Address 1325 Argyle Street North, Regina, SK, S4X 0R2. Harmony Meadows Special Care Home (formerly Brightwater Capital Crossing Senior Living) transitioned to Saskatchewan Health Authority operations on November 2, 2026. This home contains a total of community of 139 long-term care beds.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "evidence_excerpt": "Special care homes – also called nursing homes – provide care when your needs can no longer be met in the community. Special care homes are run by the Saskatchewan Health Authority or operated by a provider that has a contract with the health authority.",
+          "retrieved_on": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "quappelle-house",
+      "name": "Qu’Appelle House",
+      "address": "1425 College Avenue, Regina, SK S4P 1B3 (Ministry inspection inventory; an earlier SHA page extraction reported S4P 1B4, but that SHA URL redirected to the generic SHA homepage when rechecked).",
+      "phone": "306-522-0335",
+      "operator": "Current legal operating entity not established in this review.",
+      "provider_status": "The facility website describes historical/regional-health authority affiliation and funding using the former Regina Qu’Appelle Health Region name; current funding/contract arrangement requires confirmation.",
+      "beds": {
+        "level_ii_residents": 34
+      },
+      "assisted_living_suites": 21,
+      "services": [
+        "Assisted-living suites for independent residents"
+      ],
+      "memory_dementia": "not_verified_in_this_source_review",
+      "palliative_end_of_life": "not_verified_in_this_source_review",
+      "record_type": "special_care_home_and_assisted_living",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "source_refs": [
+        {
+          "url": "https://quappellehouse.ca/about",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "We provide care for 34 level II residents, and we have 21 suites dedicated to providing assisted living for independent residents.",
+          "supports": "Facility-reported Level II resident count and assisted-living suite count."
+        },
+        {
+          "url": "https://quappellehouse.ca/about",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "We are funded by the Regina Qu’Appelle Health Region as an affiliate organization.",
+          "supports": "Facility-reported funding/affiliate wording, which uses the former regional health authority name and requires current confirmation."
+        },
+        {
+          "url": "https://quappellehouse.ca/about",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "We retain ownership and are able to determine our own governance structure to most effectively pursue our mission and ministry.",
+          "supports": "Facility-reported ownership/governance statement."
+        },
+        {
+          "url": "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Qu'Appelle House 1425 College Ave, Regina, SK S4P 1B3",
+          "supports": "Ministry special-care-home inspection inventory listing and postal code."
+        },
+        {
+          "url": "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Qu’Appelle House (306) 522-0335 Address: 1425 College Ave.",
+          "supports": "Contact number; Spring 2026 local guide (secondary source).",
+          "source_type": "secondary_local_guide"
+        }
+      ],
+      "notes": "The facility website still refers to the former regional health authority; do not assume that its historical funding wording establishes the present contract/operator. Assisted-suite eligibility and subsidy details were not established."
+    },
+    {
+      "id": "regina-lutheran-home",
+      "name": "Regina Lutheran Home (Eden Care Community)",
+      "address": "1925 5th Avenue North, Regina, SK S4R 7W1",
+      "phone": "1-306-543-4055",
+      "provider_status": "Affiliated with the Saskatchewan Health Authority",
+      "beds": {
+        "long_term_care": 62
+      },
+      "services": [
+        "24-hour nursing care",
+        "hairstylist",
+        "recreational activities",
+        "spiritual care"
+      ],
+      "memory_dementia": "not_verified_in_this_source_review",
+      "palliative_end_of_life": "not_verified_in_this_source_review",
+      "record_type": "special_care_home",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "memory_dementia_note": "Not stated in the cited facility page; unknown, not a negative capability claim.",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/regina-lutheran-home-eden-care-community",
+          "evidence_excerpt": "Phone 1-306-543-4055. Address 1925 5th Avenue North Regina, SK, S4R 7W1. Affiliated with the Saskatchewan Health Authority, Regina Lutheran Home provides care for 62 long-term care elders. Registered Eden Alternative Home. Pet Friendly.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "evidence_excerpt": "Special care homes – also called nursing homes – provide care when your needs can no longer be met in the community. Special care homes are run by the Saskatchewan Health Authority or operated by a provider that has a contract with the health authority.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/government/news-and-media/2023/november/17/regina-lutheran-home-to-remain-open",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Eden Care Communities will continue to operate RLH on a transitional basis while ownership of the facility is transferred to the SHA.",
+          "source_type": "government",
+          "supports": "2023 government transition announcement; does not establish the current operating entity."
+        }
+      ]
+    },
+    {
+      "id": "sha-regina-pioneer-village",
+      "name": "Regina Pioneer Village",
+      "address": "430 Pioneer Drive, Regina, SK S4T 6L8",
+      "phone": "306-757-5646",
+      "provider_status": "Saskatchewan Health Authority owned and operated",
+      "beds": {
+        "specialized_total": 93
+      },
+      "specialized_bed_types": [
+        "Dementia Unit",
+        "Complex Behavioural Unit",
+        "Mental Health Unit"
+      ],
+      "services": [
+        "24-hour nursing care",
+        "dietitian",
+        "hairstylist",
+        "laundry",
+        "physiotherapy",
+        "protective services support",
+        "social work",
+        "spiritual care"
+      ],
+      "memory_dementia": "SHA identifies a Dementia Unit among its specialized beds.",
+      "palliative_end_of_life": "not_verified_in_this_source_review",
+      "record_type": "special_care_home",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/regina-pioneer-village",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Address\n\n 430 Pioneer Drive\n Regina, SK, S4T 6L8",
+          "supports": "Address."
+        },
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/regina-pioneer-village",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Regina Pioneer Village is an SHA owned and operated home in the city of Regina.The home has 93 specialized beds which include: Dementia Unit, Complex Behavioural Unit and Mental Health Unit.",
+          "supports": "Operator and specialized-bed count/types, including the Dementia Unit."
+        },
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/regina-pioneer-village",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "- 24 Hour Nursing Care\n- Dietitian\n- Hairstylist\n- Laundry\n- Physiotherapy\n- Protective Services Support\n- Social Work\n- Spiritual Care",
+          "supports": "Services listed on the SHA facility page."
+        },
+        {
+          "url": "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Regina Pioneer Village (306) 757-5646 Address: 430 Pioneer Dr.",
+          "supports": "Contact number; Spring 2026 local guide (secondary source).",
+          "source_type": "secondary_local_guide"
+        }
+      ],
+      "notes": "A facility-specific palliative/end-of-life service was not established in the reviewed sources."
+    },
+    {
+      "id": "sha-riverbend",
+      "name": "Riverbend Special Care Home",
+      "address": "2235 Heseltine Road, Regina, SK S4V 3G8",
+      "phone": "306-721-2940",
+      "provider_status": "Listed by Saskatchewan Health Authority as a special care home; specific operator/ownership not stated on the retrieved facility page",
+      "beds": null,
+      "services": null,
+      "memory_dementia": "not_verified_in_this_source_review",
+      "palliative_end_of_life": "not_verified_in_this_source_review",
+      "record_type": "special_care_home",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "memory_dementia_note": "Not stated in the cited facility page; unknown, not a negative capability claim.",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/riverbend-special-care-home",
+          "evidence_excerpt": "Phone 306-721-2940. Address 2235 Heseltine Road, Regina, SK, S4V 3G8.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "evidence_excerpt": "Special care homes – also called nursing homes – provide care when your needs can no longer be met in the community. Special care homes are run by the Saskatchewan Health Authority or operated by a provider that has a contract with the health authority.",
+          "retrieved_on": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "santa-maria-senior-citizens-home",
+      "name": "Santa Maria Senior Citizens Home",
+      "address": "4215 Regina Avenue, Regina, SK S4S 0J5",
+      "phone": "639-625-7100",
+      "operator": "Emmanuel Health affiliation is stated by the facility; current legal operating entity is not separately specified.",
+      "provider_status": "Facility says it is affiliated with SHA; SHA provides the majority of operational funding and completes eligibility assessment, approval, and placement for long-term residents.",
+      "beds": null,
+      "rooms": {
+        "private_rooms": 135,
+        "double_rooms": 6
+      },
+      "services": null,
+      "memory_dementia": "not_verified_in_this_source_review",
+      "palliative_end_of_life": "not_verified_in_this_source_review",
+      "record_type": "special_care_home",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "admission_pathway": "Long-term-care admissions are handled by SWADD; the facility says SHA completes eligibility assessment and arranges approval and placement.",
+      "admission_contact": "System Wide Admission Discharge Department (SWADD): 306-766-7200",
+      "source_refs": [
+        {
+          "url": "https://santamariaregina.ca/admissions",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Santa Maria offers 135 private rooms with attached half-baths for the care and comfort of residents and 6 double rooms.",
+          "supports": "Room configuration."
+        },
+        {
+          "url": "https://santamariaregina.ca/admissions",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "We are affiliated with the Saskatchewan Health Authority. They provide the majority of our operational funding, complete eligibility assessments for people considering moving in and arrange the approval and placement for long-term residents.",
+          "supports": "SHA affiliation, operational funding, assessment, approval, and placement."
+        },
+        {
+          "url": "https://santamariaregina.ca/admissions",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "All admissions are handled by the System Wide Admission Discharge Department (SWADD). They can be reached at (306) 766-7200.",
+          "supports": "Admissions pathway and SWADD contact."
+        },
+        {
+          "url": "https://santamariaregina.ca/admissions",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Santa Maria Senior Citizens Home\n\n(639) 625-7100\n\n4215 Regina Avenue Regina, Saskatchewan S4S 0J5",
+          "supports": "Facility name, phone, street address, and postal code."
+        },
+        {
+          "url": "https://santamariaregina.ca/our-history",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "In 2017, Emmanuel Care (Catholic Health Ministry of Saskatchewan Inc.) aligned its twelve hospitals and special care homes to a single organization, Emmanuel Health Incorporated (Emmanuel Health).",
+          "supports": "Facility history identifying Emmanuel Health; does not by itself establish the current legal operating entity."
+        },
+        {
+          "url": "https://santamariaregina.ca/",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "We are a proud member of the Emmanuel Health family",
+          "supports": "Facility-stated Emmanuel Health affiliation."
+        },
+        {
+          "url": "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Santa Maria Senior Citizens Home Inc. 4215 Regina Ave, Regina, SK S4S 0J5",
+          "supports": "Ministry inspection inventory entry and address."
+        }
+      ],
+      "notes": "A previously reported SHA facilities URL redirected to the generic SHA home during this review, so no SHA-postal-code discrepancy or resident-capacity figure from that page is treated as verified here. The facility site and Ministry inspection inventory agree on postal code S4S 0J5."
+    },
+    {
+      "id": "sha-elmview",
+      "name": "Saskatchewan Health Authority Elmview Special Care Home",
+      "address": "4125 Rae Street, Regina, SK S4S 3A5",
+      "phone": "1-306-584-6850",
+      "provider_status": "SHA-owned and operated",
+      "beds": {
+        "long_term_care": 46,
+        "quick_response": 8
+      },
+      "services": [
+        "24-hour nursing care",
+        "dietitian",
+        "hairstylist",
+        "nutrition and food",
+        "recreational activities",
+        "social work"
+      ],
+      "memory_dementia": "not_verified_in_this_source_review",
+      "palliative_end_of_life": "not_verified_in_this_source_review",
+      "record_type": "special_care_home",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "memory_dementia_note": "Not stated in the cited facility page; unknown, not a negative capability claim.",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/saskatchewan-health-authority-elmview-special-care-home",
+          "evidence_excerpt": "Phone 1-306-584-6850. Address 4125 Rae Street, Regina, SK, S4S 3A5. Elmview Special Care Home is an SHA owned and operated home in the city of Regina. The home has 46 long-term care beds and 8 Quick Response Beds.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "evidence_excerpt": "Special care homes – also called nursing homes – provide care when your needs can no longer be met in the community. Special care homes are run by the Saskatchewan Health Authority or operated by a provider that has a contract with the health authority.",
+          "retrieved_on": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "sha-parkside",
+      "name": "Saskatchewan Health Authority Parkside Special Care Home",
+      "address": "4520 Rae Street, Regina, SK S4S 3B4",
+      "phone": "1-306-586-0220",
+      "provider_status": "SHA-owned and operated",
+      "beds": {
+        "long_term_care": 160
+      },
+      "services": [
+        "24-hour nursing care",
+        "dietitian",
+        "hairstylist",
+        "laundry",
+        "nutrition and food",
+        "recreational activities",
+        "social work"
+      ],
+      "memory_dementia": "not_verified_in_this_source_review",
+      "palliative_end_of_life": "not_verified_in_this_source_review",
+      "record_type": "special_care_home",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "memory_dementia_note": "Not stated in the cited facility page; unknown, not a negative capability claim.",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/saskatchewan-health-authority-parkside-special-care-home",
+          "evidence_excerpt": "Phone 1-306-586-0220. Address 4520 Rae Street, Regina, SK, S4S 3B4. Parkside Special Care Home is an SHA owned and operated home in the city of Regina. The home has 160 long-term care beds.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "evidence_excerpt": "Special care homes – also called nursing homes – provide care when your needs can no longer be met in the community. Special care homes are run by the Saskatchewan Health Authority or operated by a provider that has a contract with the health authority.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Parkside Special Care Home 4540 Rae St, Regina, SK S4S 3B4",
+          "source_type": "government",
+          "supports": "Ministry inspection inventory address; conflicts with the SHA page address."
+        },
+        {
+          "url": "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Parkside Special Care Home (306) 586-0220 Address: 4520 Rae St.",
+          "source_type": "secondary_local_guide",
+          "supports": "Spring 2026 local guide address; agrees with SHA page, conflicts with Ministry inventory."
+        }
+      ]
+    },
+    {
+      "id": "sha-sunset",
+      "name": "Saskatchewan Health Authority Sunset Special Care Home",
+      "address": "260 Sunset Drive, Regina, SK S4S 2S3",
+      "phone": "306-584-6520",
+      "provider_status": "SHA-owned and operated",
+      "beds": {
+        "long_term_care": 142
+      },
+      "services": [
+        "24-hour nursing care",
+        "dietitian",
+        "hairstylist",
+        "laundry",
+        "nutrition and food",
+        "recreational activities",
+        "social work"
+      ],
+      "memory_dementia": "not_verified_in_this_source_review",
+      "palliative_end_of_life": "not_verified_in_this_source_review",
+      "record_type": "special_care_home",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "memory_dementia_note": "Not stated in the cited facility page; unknown, not a negative capability claim.",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/saskatchewan-health-authority-sunset-special-care-home",
+          "evidence_excerpt": "Phone 306-584-6520. Address 260 Sunset Drive, Regina, SK, S4S 2S3. Sunset Special Care Home is an SHA owned and operated home in the city of Regina. The home has 142 long-term care beds.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "evidence_excerpt": "Special care homes – also called nursing homes – provide care when your needs can no longer be met in the community. Special care homes are run by the Saskatchewan Health Authority or operated by a provider that has a contract with the health authority.",
+          "retrieved_on": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "william-booth-special-care-home",
+      "name": "William Booth Special Care Home",
+      "address": "50 Angus Road, Regina, SK S4R 8P6",
+      "phone": "1-306-543-0655",
+      "provider_status": "Affiliated with the Saskatchewan Health Authority",
+      "beds": {
+        "long_term_care": 51,
+        "convalescent_care": 18,
+        "palliative_care": 10
+      },
+      "services": [
+        "day program",
+        "recreational therapy",
+        "spiritual care"
+      ],
+      "memory_dementia": "not_verified_in_this_source_review",
+      "palliative_end_of_life": "10 palliative-care beds are documented; dedicated hospice program details are recorded separately",
+      "record_type": "special_care_home",
+      "city": "Regina",
+      "province": "SK",
+      "retrieved_on": "2026-11-25",
+      "memory_dementia_note": "Not stated in the cited facility page; unknown, not a negative capability claim.",
+      "source_refs": [
+        {
+          "url": "https://www.saskhealthauthority.ca/facilities-locations/william-booth-special-care-home",
+          "evidence_excerpt": "Phone 1-306-543-0655. Address 50 Angus Road Regina, SK, S4R 8P6. Affiliated with the Saskatchewan Health Authority, William Booth Special Care Home is an 81-bed special care home with 51 long-term care beds, 18 convalescent care beds, and 10 palliative care beds.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "evidence_excerpt": "Special care homes – also called nursing homes – provide care when your needs can no longer be met in the community. Special care homes are run by the Saskatchewan Health Authority or operated by a provider that has a contract with the health authority.",
+          "retrieved_on": "2026-11-25"
+        },
+        {
+          "url": "https://salvationarmyregina.ca/residential-services/",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "The Salvation Army William Booth Special Care Home is an 81 Bed facility with 53 long term care beds. In addition to our Long-Term Care program, other services include: Convalescent Care (18 beds); Hospice Care (10 beds).",
+          "source_type": "official_facility_or_operator",
+          "supports": "Operator-reported bed counts; conflicts with SHA long-term-care count."
+        },
+        {
+          "url": "https://williamboothregina.ca/admissions/",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "Admissions are handled by the System Wide Admission Discharge Department (SWADD).",
+          "source_type": "official_facility_or_operator",
+          "supports": "Operator admissions page."
+        }
+      ]
+    }
+  ],
+  "related_palliative_programs": [
+    {
+      "id": "regina-wascana-grace-hospice",
+      "name": "Regina Wascana Grace Hospice",
+      "program_type": "residential hospice / palliative care",
+      "parent_facility_id": "william-booth-special-care-home",
+      "address": "50 Angus Road, Regina, SK S4R 8P6",
+      "phone": "306-543-0655",
+      "beds": 10,
+      "source_refs": [
+        {
+          "url": "https://williamboothregina.ca/regina-grace-hospice",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "The Regina Grace Hospice offers specialized and professional attention to residents who are at the final stages of life, in a comfortable residential setting and in a manner that also is considerate of the needs of family members. 10 palliative care beds."
+        }
+      ]
+    }
+  ],
+  "special_care_home_admission_pathway": {
+    "summary": "For special-care-home placement, the Province directs families to contact SHA; an assessor/client-care coordinator reviews needs and approves admission. If a bed is not immediately available, the person may be placed on a wait list.",
+    "source_ref": {
+      "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+      "retrieved_on": "2026-11-25",
+      "evidence_excerpt": "To apply for admission to a special care home, contact the Saskatchewan Health Authority. The health authority contact in your community will assign you an Assessor Coordinator/Client Care Coordinator who will review, determine the type of care you require, and approve admission to a special care home.",
+      "source_type": "government",
+      "supports": "General provincial special-care-home assessment, approval, and wait-list pathway."
+    },
+    "source_ref_waitlist": {
+      "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+      "retrieved_on": "2026-11-25",
+      "evidence_excerpt": "If a bed is not immediately available, you will be placed on a wait list.",
+      "supports": "Provincial wait-list guidance for special-care-home applicants."
+    }
+  },
+  "known_conflicts": [
+    {
+      "topic": "William Booth Special Care Home long-term-care beds",
+      "details": "SHA lists 51 long-term-care beds; The Salvation Army operator page lists 53. Both sources list 18 convalescent and 10 palliative/hospice beds. The dataset uses the SHA figure in its main record and preserves both sources.",
+      "facility_id": "william-booth-special-care-home"
+    },
+    {
+      "topic": "Parkside Special Care Home street number",
+      "details": "The current SHA facility page and Spring 2026 local guide say 4520 Rae Street; the Ministry inspection inventory says 4540 Rae Street. The main record uses the SHA facility page value.",
+      "facility_id": "sha-parkside"
+    },
+    {
+      "topic": "Qu’Appelle House postal code and current operating arrangement",
+      "details": "The Ministry inspection inventory says S4P 1B3; the SHA facility page reports S4P 1B4. The facility site uses the legacy Regina Qu’Appelle Health Region name for funding/affiliation, so current operator and arrangement remain unresolved.",
+      "facility_id": "quappelle-house"
+    },
+    {
+      "topic": "Regina Lutheran Home operating transition",
+      "details": "SHA describes the home as affiliated; the Province’s 2023 notice described Eden Care Communities operating during a transition to SHA ownership. Current operator is not conclusively established by the retrieved sources.",
+      "facility_id": "regina-lutheran-home"
+    }
+  ],
+  "research_gaps": [
+    "No facility was contacted. Availability and current contact details are not independently confirmed.",
+    "Wascana Rehabilitation Centre appears in the Ministry inspection inventory, but this pass did not establish it as a general adult long-term-care placement; it is not counted as a confirmed option.",
+    "Memory-care and palliative/end-of-life care are marked only when specific reviewed sources document them; missing evidence is not a negative claim."
+  ]
+}

@@ -1,0 +1,862 @@
+{
+  "schema_version": "1.0",
+  "retrieved_on": "2026-11-25",
+  "geography": "Regina, Saskatchewan",
+  "record_count": 18,
+  "scope_note": "An initial, partial scan of Regina senior residences and privately operated care options. This is not a complete directory; operating status and vacancy were not independently confirmed by contacting facilities.",
+  "overlap_note": "Some entries are also licensed personal care homes listed in data/licensed-personal-care-homes.json. Use registry_cross_reference to join those records; do not add counts across files as if they were unique facilities.",
+  "data_caveat": "A null memory_care, palliative_end_of_life, services, or price field means the inspected sources did not establish that information; it does not mean the service is unavailable. Prices and vacancies can change and may exclude care or additional fees.",
+  "facilities": [
+    {
+      "name": "Queen Victoria Estates",
+      "address": "2025 Heseltine Rd, Regina, SK S4V 2Z4",
+      "operator": "Atria Retirement Canada",
+      "care_type": [
+        "Independent Living"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": null,
+      "price": "Waitlist: studio starting at $2,945/month; two-bedroom starting at $5,495/month. Rates exclude care and medication-management services.",
+      "contact": "306-790-1900",
+      "sources": [
+        {
+          "url": "https://www.atriaretirement.ca/en/senior-living-communities/saskatchewan",
+          "evidence_excerpt": "Queen Victoria Estates\n\n  Waitlist starting at $2,945 / month\n\n  2025 Heseltine Rd\n  Regina, Saskatchewan S4V 2Z4\n\n  Phone [(306) 790-1900](tel:(306) 790-1900)\n\n  Level of Care Offered\n\n  - Independent Living",
+          "supports": "Official operator listing; name, address, contact, care type, waitlist price.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://www.atriaretirement.ca/en/retirement-communities/atria-canada-queen-victoria-estates-regina-sk/senior-apartments",
+          "evidence_excerpt": "studio\n\n  Independent Living\n\n  Pricing starts at\n\n   $2,945 / month\n\n- Waitlist\n\n  2 bedroom\n\n  Independent Living\n\n  Pricing starts at\n\n   $5,495 / month\n\nSelect apartments only; subject to terms and conditions.\n\nAvailability of a specific apartment cannot be guaranteed prior to the time you make a deposit. Independent and assisted/supportive rental rates do not include care or medication management services and may exclude phone, cable or internet.",
+          "supports": "Official operator; unit prices, waitlist and care-service exclusions.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Current operator listing; availability not independently confirmed. The operator says residents needing personal assistance may hire third-party providers; that does not establish an in-house assisted-living or memory-care service.",
+      "id": "private-queen-victoria-estates",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": null
+    },
+    {
+      "name": "Broadway Terrace",
+      "address": "1150 Broadway Avenue, Regina, SK",
+      "operator": "Eden Care Communities",
+      "care_type": [
+        "Independent senior living"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": "Full-kitchen suites, weekly housekeeping and linen service, recreation, wellness centre access to a registered nurse and nurse practitioner, lab services, lunch and supper options, and LifeAid medical alert system.",
+      "price": "Prices start at $2,950; no effective date shown.",
+      "contact": "306-564-1210",
+      "sources": [
+        {
+          "url": "https://edencare.ca/community/regina/",
+          "evidence_excerpt": "Located in the heart of Regina at 1150 Broadway Avenue, Broadway Terrace is conveniently close to grocery stores, medical facilities, a liquor store, and Wascana Park.\n\nPrices start at $2950\n\nServices and amenities include:\n\n- Spacious suites with full kitchens, ranging from 644 – 1,036 sq ft.\n- Weekly housekeeping and linen service.\n- Engaging recreational programs.\n- On-site wellness center with access to a Registered Nurse, Nurse Practitioner, and lab services.\n- Lunch and supper options available.\n- LifeAid Medical Alert System",
+          "supports": "Official operator; address, services and published starting price.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://edencare.ca/community/regina/",
+          "evidence_excerpt": "Book a tour today by calling us at [(306) 564-1210](tel:3065641210)",
+          "supports": "Official operator; contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf",
+          "evidence_excerpt": "Assisted Living / Enhanced Housing (privately owned)",
+          "supports": "Secondary local guide; classification conflict noted below.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "secondary_local_guide"
+        }
+      ],
+      "notes": "The Spring 2026 local guide places Broadway Terrace under “Assisted Living / Enhanced Housing,” but the operator describes it as independent senior living. Do not treat the guide category as proof of personal-care or dementia-care services.",
+      "id": "private-broadway-terrace",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": null
+    },
+    {
+      "name": "College Park Retirement Residence (College Park I)",
+      "address": "1535 Anson Road, Regina, SK S4P 0C2",
+      "operator": "All Seniors Care",
+      "care_type": [
+        "Independent Living"
+      ],
+      "memory_care": "The operator says residents with early memory loss may opt into BLOSSOM Living; a dedicated dementia-care unit is not established by the cited text.",
+      "palliative_end_of_life": null,
+      "services": null,
+      "price": null,
+      "contact": "306-565-0515; ksimonar@allseniorscare.com",
+      "sources": [
+        {
+          "url": "https://allseniorscare.com/retirement-residences/college-park-retirement-residence/",
+          "evidence_excerpt": "College Park Retirement Residence\n\n##### 1535 Anson Road\n\nRegina, SK S4P 0C2\n\n##### Karen Simonar\n\nExecutive Director\n\nPhone: 306-565-0515 (3065650515)\n\nEmail: ksimonar@allseniorscare.com",
+          "supports": "Official operator page; name, address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://allseniorscare.com/retirement-residences/college-park-retirement-residence/",
+          "evidence_excerpt": "### Independent Living\n\nIdeal for those who are ready to downsize but want the security of knowing that someone is there if needed.",
+          "supports": "Official operator; care type.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://allseniorscare.com/retirement-residences/college-park-retirement-residence/",
+          "evidence_excerpt": "Participation is encouraged and programs are adapted to different energy levels and abilities. Residents living with early memory loss may opt for inclusive programs like BLOSSOM Living.",
+          "supports": "Official operator; early-memory-loss programming.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "The operator page gives postal code S4P 0C2; confirm the full address when contacting. No price or end-of-life service was established in the inspected evidence.",
+      "id": "private-college-park-retirement-residence-college-park-i",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": null
+    },
+    {
+      "name": "College Park II Retirement Residence",
+      "address": "2nd Floor, 1601 Badham Blvd, Regina, SK S4P 0L9",
+      "operator": "All Seniors Care; Saskatchewan registry licensee: College Park GP Inc.",
+      "care_type": [
+        "Assisted Living",
+        "Memory Care",
+        "Convalescent Care"
+      ],
+      "memory_care": "Memory Care is offered; the cited page does not specify Alzheimer’s/dementia eligibility.",
+      "palliative_end_of_life": null,
+      "services": "24-hour health-care support, personalized care plans, regular monitoring, sensory stimulation room, dining and activity spaces, meals and snacks.",
+      "price": null,
+      "contact": "306-924-0515",
+      "sources": [
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "evidence_excerpt": "58\tRegina\tCollege Park II Retirement Residence\t2nd Floor, 1601 Badham Blvd Regina SK S4P 0L9\tCollege Park GP Inc.\t(306) 924-0515\t8457",
+          "supports": "Government personal-care-home registry; listed name, address, licensee and phone.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        },
+        {
+          "url": "https://www.allseniorscare.com/retirement-residences/college-park-ii-retirement-residence/",
+          "evidence_excerpt": "Our secure neighbourhood provides a structured environment for residents who require assisted living, memory care, or convalescent care.",
+          "supports": "Official operator; care types.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://www.allseniorscare.com/retirement-residences/college-park-ii-retirement-residence/",
+          "evidence_excerpt": "Features include:\n\n- 24-hour health care support\n- Smaller neighbourhood environments\n- Personalized care plans\n- Regular monitoring\n- Sensory stimulation room\n- Dedicated dining and activity spaces\n- Three full meals plus snacks",
+          "supports": "Official operator; services.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Registry-listed; facility-specific availability not confirmed.",
+      "id": "private-college-park-ii-retirement-residence",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-8457"
+    },
+    {
+      "name": "Harbour Landing Village",
+      "address": "2nd Floor, 4000 James Hill Rd, Regina, SK S4W 0N1",
+      "operator": "Locally owned; Saskatchewan registry licensee: James Hill Road Villa GP Inc.",
+      "care_type": [
+        "Assisted Services",
+        "Licensed Personal Care Home"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": "Medication administration, shower assistance, morning and evening care, and daily wellness checks.",
+      "price": null,
+      "contact": "306-559-5545; info@hlvillage.ca",
+      "sources": [
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "evidence_excerpt": "45\tRegina\tHarbour Landing Village\t2nd Floor - 4000 James Hill Rd Regina SK S4W 0N1\tJames Hill Road Villa GP Inc.\t(306) 559-5545\t9090",
+          "supports": "Government personal-care-home registry; listing, address, licensee and phone.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        },
+        {
+          "url": "https://harbourlandingvillage.ca/about",
+          "evidence_excerpt": "We are a locally owned senior care and living residence with a unique intergenerational focus and connection to the broader community.",
+          "supports": "Official operator; locally owned status.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://harbourlandingvillage.ca/age-in-place/assisted/",
+          "evidence_excerpt": "Our Assisted Services are designed to help older adults who value their independence but need assistance with daily tasks such as bathing, dressing, transportation, and medication reminders.",
+          "supports": "Official operator; assisted services.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://harbourlandingvillage.ca/age-in-place/assisted/",
+          "evidence_excerpt": "Our Assisted Services include:\n* Medication Administration: Ensuring you take your medications on time and according to your doctor’s instructions.\n* Shower Assistance: Helping you stay safe and comfortable during bathing routines.\n* AM & PM Care: Personalized morning and evening support to help you start and end your day smoothly.\n* Daily Wellness Checks: Routine check-ins to monitor your health and well-being.",
+          "supports": "Official operator; services.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Registry-listed; facility-specific availability not confirmed. No dedicated memory-care or palliative offering was established by the inspected evidence.",
+      "id": "private-harbour-landing-village",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-9090"
+    },
+    {
+      "name": "Mutchmor Lodge",
+      "address": "328 Century Crescent, Regina, SK S4T 6M1",
+      "operator": "Mutchmor Lodge; website describes it as a non-profit charity.",
+      "care_type": [
+        "Supportive independent housing",
+        "Fully independent housing"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": "Three meals and three snacks, daily light housekeeping, weekly linen change and full clean, staff on site 24 hours a day, emergency-response system and laundry facilities.",
+      "price": "Published monthly rents include shared-bath room $1,518; half-bath room $1,821; studios $2,303 or $2,434; one-bedrooms $2,948 or $3,046; larger one-bedroom $3,538 (couple $4,398); one-bedroom $3,046 (couple $3,906). No effective date shown.",
+      "contact": "306-352-8034; mutchmor@sasktel.net",
+      "sources": [
+        {
+          "url": "https://mutchmorlodge.com/",
+          "evidence_excerpt": "More than just a residence, our non-profit charity close to Government House offers affordable homestyle living for those seeking supportive independent or fully independent housing",
+          "supports": "Official facility site; self-described organization type and housing.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://mutchmorlodge.com/services",
+          "evidence_excerpt": "Three nutritious meals and three snacks\n\n- Fresh towels as needed\n- Light housekeeping daily\n- Weekly Bed linen changes with full clean\n- Personnel on-site 24 hours a day\n- Emergency response system (Life Line)\n- Complimentary laundry rooms with detergent",
+          "supports": "Official facility site; services.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://mutchmorlodge.com/suits",
+          "evidence_excerpt": "Room with Shared 3/4 Bath is 128 or 137sq ft. Monthly rent is$ 1,518.00\n\nRoom with a 1/2 bath is 144 sq ft Monthly rent is$ 1,821.00..\n\nStudio features a full bath 216 sq ft Monthly rent is$ 2,303.00.\n\n1 Bedroom is 440 sq ft, full bath, 2 large closets. Monthly rent is $3,046.00. Monthly rent for a couple is $ 3,906.00.",
+          "supports": "Official facility site; room and rent figures.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://mutchmorlodge.com/suits",
+          "evidence_excerpt": "Studio are 220 sq ft. Monthly rent is $ 2,434.00.\n\nSmall One Bedrooms are 245 sq ft. Monthly rent is $2,948.00\n\nLarge One Bedrooms are 375 sq ft and monthly rent is$ 3,538.00. Monthly rent for a couple is $ 4,398.00",
+          "supports": "Official facility site; room and rent figures.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://mutchmorlodge.com/contact",
+          "evidence_excerpt": "Email: mutchmor@sasktel.net\nMain Phone: [306-352-8034](tel:3063528034)\n\nMutchmor Lodge\n328 Century Crescent\nRegina SK S4T 6M1",
+          "supports": "Official facility site; address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf",
+          "evidence_excerpt": "Assisted Living / Enhanced Housing (privately owned)",
+          "supports": "Secondary local guide; classification conflict noted below.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "secondary_local_guide"
+        }
+      ],
+      "notes": "The Spring 2026 local guide groups Mutchmor under “Assisted Living / Enhanced Housing,” while the facility site describes supportive or fully independent housing. Do not infer personal care from the guide category.",
+      "id": "private-mutchmor-lodge",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": null
+    },
+    {
+      "name": "The Williston — Harbour Landing",
+      "address": "The Leasing Centre, 5501 Parliament Ave, Regina, SK S4W 0T5",
+      "operator": "The Williston; its site says it is a joint venture by Porchlight Developments and Marwest Management.",
+      "care_type": [
+        "Independent Senior Apartments",
+        "All Inclusive Senior Living"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": "Two chef-prepared meals daily, transportation, weekly light housekeeping, visiting care professionals, daily wellness check-in, health resources coordinator and recreation programming.",
+      "price": "Conflicting operator pages: independent apartments from $2,125/month and all-inclusive senior living from $2,950/month on one page; Harbour Landing all-inclusive listing says $2,850–$6,950/month.",
+      "contact": "306-209-5414; 877-361-7833",
+      "sources": [
+        {
+          "url": "https://thewilliston.ca/retirement-lifestyle",
+          "evidence_excerpt": "## Independent\nSenior Apartments\n\nStarting from $2125 per month",
+          "supports": "Official operator; independent-apartment starting price.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://thewilliston.ca/retirement-lifestyle",
+          "evidence_excerpt": "## All Inclusive\nSenior Living\n\nStarting from $2950 per month",
+          "supports": "Official operator; all-inclusive starting price.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://www.thewilliston.ca/your-next-home/harbour-landing-regina/",
+          "evidence_excerpt": "## All Inclusive Senior Living\n\n#### *From $2,850 to $6,950 per month*",
+          "supports": "Official operator; conflicting Harbour Landing all-inclusive rates.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://thewilliston.ca/retirement-lifestyle",
+          "evidence_excerpt": "Two Red Seal Chef meals a day\n\n- Transportation service\n- Weekly Light Housekeeping\n- Visiting Care Professionals\n- Daily Wellness Check-in\n- Health Resources Coordinator\n- Daily Waste Collection\n- Dedicated recreation team with independent living programming",
+          "supports": "Official operator; services.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://www.thewilliston.ca/get-in-touch/",
+          "evidence_excerpt": "Harbour Landing, Regina\nThe Leasing Centre\n5501 Parliament Ave\nRegina, SK, S4W 0T5\nGet directions\n(306) 209-5414",
+          "supports": "Official operator; address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://www.thewilliston.ca/get-in-touch/",
+          "evidence_excerpt": "A joint venture by Porchlight Developments and Marwest Management",
+          "supports": "Official operator; joint-venture statement.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Operator pages give different all-inclusive rates; no effective date resolves the discrepancy. Confirm current price and included care in writing.",
+      "id": "private-the-williston-harbour-landing",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": null
+    },
+    {
+      "name": "The Bentley Hillsdale",
+      "address": "3105 Hillsdale Street, Regina, SK S4S 7K8",
+      "operator": "Cogir Senior Living; Venvi-branded residence.",
+      "care_type": [
+        "Independent Living",
+        "Short Term Stay",
+        "Respite Stay"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": null,
+      "price": null,
+      "contact": "306-994-9528; LifestyleBentleyRegina@cogirseniorliving.ca",
+      "sources": [
+        {
+          "url": "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/venvi-the-bentley-regina",
+          "evidence_excerpt": "For availability & to book a tour\ncall (306) 994-9528\n[LifestyleBentleyRegina@cogirseniorliving.ca](mailto:LifestyleBentleyRegina@cogirseniorliving.ca)\n[3105 Hillsdale Street, Regina, Saskatchewan, S4S 7K8](https://maps.app.goo.gl/ncYNZGHCaNb1JEbw9)",
+          "supports": "Official operator page; address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/venvi-the-bentley-regina",
+          "evidence_excerpt": "Independent Living\nShort Term Stay\nRespite Stay",
+          "supports": "Official operator; listed care and stay types.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf",
+          "evidence_excerpt": "Revera The Bentley Regina/Hillsdale\nRetirement Residence",
+          "supports": "Secondary local guide; older branding differs from current Venvi/Cogir page.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "secondary_local_guide"
+        }
+      ],
+      "notes": "The Spring 2026 local guide uses the older Revera name; the current residence page is Venvi/Cogir-branded. The guide’s broad assisted/enhanced classification should not be read as a current assisted-care offer.",
+      "id": "private-the-bentley-hillsdale",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": null
+    },
+    {
+      "name": "Venvi Marian Chateau",
+      "address": "3651 Albert Street, Regina, SK S4S 0A3",
+      "operator": "Cogir Senior Living; Venvi-branded residence.",
+      "care_type": [
+        "Independent Living",
+        "Short Term Stay",
+        "Respite Stay"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": null,
+      "price": null,
+      "contact": "306-988-3659; LifestyleMarianChateau@cogirseniorliving.ca",
+      "sources": [
+        {
+          "url": "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/venvi-marian-chateau",
+          "evidence_excerpt": "Contact us\nFor availability & to book a tour\ncall (306) 988-3659\n[LifestyleMarianChateau@cogirseniorliving.ca](mailto:LifestyleMarianChateau@cogirseniorliving.ca)\n[3651 Albert Street, Regina, Saskatchewan, S4S 0A3](https://maps.app.goo.gl/q7nsM5i8xKDwMT9u5)",
+          "supports": "Official operator page; address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/venvi-marian-chateau",
+          "evidence_excerpt": "Independent Living\nShort Term Stay\nRespite Stay",
+          "supports": "Official operator; listed care and stay types.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf",
+          "evidence_excerpt": "Revera Marian Chateau Retirement\nResidence",
+          "supports": "Secondary local guide; older branding differs from current Venvi/Cogir page.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "secondary_local_guide"
+        }
+      ],
+      "notes": "The Spring 2026 guide uses the older Revera name. Its broad assisted/enhanced classification should not be read as a current assisted-care offer.",
+      "id": "private-venvi-marian-chateau",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": null
+    },
+    {
+      "name": "Venvi Renaissance",
+      "address": "1801 McIntyre Street, Regina, SK S4P 4W8",
+      "operator": "Cogir Senior Living; Venvi-branded residence.",
+      "care_type": [
+        "Independent Living",
+        "Short Term Stay",
+        "Respite Stay"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": null,
+      "price": null,
+      "contact": "306-525-8686; LifestyleRenaissance@cogirseniorliving.ca",
+      "sources": [
+        {
+          "url": "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/venvi-renaissance",
+          "evidence_excerpt": "Contact us\nFor availability & to book a tour\ncall (306) 525-8686\n[LifestyleRenaissance@cogirseniorliving.ca](mailto:LifestyleRenaissance@cogirseniorliving.ca)\n[1801 McIntyre Street, Regina, Saskatchewan, S4P 4W8](https://maps.app.goo.gl/7jZyu4UTzn2gqLwb9)",
+          "supports": "Official operator page; address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/venvi-renaissance",
+          "evidence_excerpt": "Independent Living\nShort Term Stay\nRespite Stay",
+          "supports": "Official operator; listed care and stay types.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf",
+          "evidence_excerpt": "Revera Renaissance Retirement Residence",
+          "supports": "Secondary local guide; older branding differs from current Venvi/Cogir page.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "secondary_local_guide"
+        }
+      ],
+      "notes": "The Spring 2026 guide uses the older Revera name. Its broad assisted/enhanced classification should not be read as a current assisted-care offer.",
+      "id": "private-venvi-renaissance",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": null
+    },
+    {
+      "name": "Green Falls Landing",
+      "address": "3850 Green Falls Dr, Regina, SK; postal code differs: S4V 3N5 on operator page, S4V 3M1 in registry.",
+      "operator": "Cogir-branded residence; Saskatchewan registry licensee: Revera Retirement Genpar Inc.",
+      "care_type": [
+        "Seniors’ Apartments",
+        "Independent Living",
+        "Independent Supportive Living",
+        "Assisted Living",
+        "Memory Care",
+        "Short-Term Stay",
+        "Respite Stay"
+      ],
+      "memory_care": "Memory Care is listed; dementia-specific programming was not established by the cited evidence.",
+      "palliative_end_of_life": null,
+      "services": null,
+      "price": "No assisted-living or memory-care amount published in the inspected operator listing; it says prices and inclusions vary.",
+      "contact": "306-559-5657; lifestylegreenfallslanding@cogirseniorliving.ca",
+      "sources": [
+        {
+          "url": "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/green-falls-landing",
+          "evidence_excerpt": "For availability & to book a tour call 306-559-5657\n\n##### 3850 Green Falls Dr, Regina, Saskatchewan, S4V 3N5",
+          "supports": "Official operator page; address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/green-falls-landing",
+          "evidence_excerpt": "Seniors' Apartments\n\nIndependent Living\n\nIndependent Supportive Living\n\nAssisted Living\n\nMemory Care Reflections\n\nShort Term Stay\nRespite Stay",
+          "supports": "Official operator; listed care types.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/green-falls-landing",
+          "evidence_excerpt": "We also offer Assisted Living and Memory Care at this residence. | Personalized care plans are tailored to needs and prices and inclusions vary. Call us to find out more.",
+          "supports": "Official operator; care offering and pricing qualification.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=3",
+          "evidence_excerpt": "85\tRegina\tGreen Falls Landing\t3850 Green Falls Drive, 1st And 2nd Floor Regina SK S4V 3M1\tRevera Retirement Genpar Inc.\t(306) 559-5657\t9093",
+          "supports": "Government personal-care-home registry; listing, address, licensee and phone.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        }
+      ],
+      "notes": "The operator page is Cogir-branded, while the registry still lists Revera Retirement Genpar Inc. as licensee. Postal code conflicts between the operator page and registry.",
+      "id": "private-green-falls-landing",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-9093"
+    },
+    {
+      "name": "Victoria Park Personal Care Community",
+      "address": "2400 E Arens Road, Regina, SK S4V 3G6",
+      "operator": "Brightwater Senior Living-branded facility; Saskatchewan registry licensee: Regina Assisted Group Ltd.",
+      "care_type": [
+        "Personal Care"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": "Transportation, round-the-clock health-services staff, chef-prepared meals and snacks, and recreational, intellectual and cultural activities.",
+      "price": "Operator page lists starting prices of $4,560 and $5,450, and another starting price of $6,675; the extracted evidence does not identify the unit type for the $6,675 figure.",
+      "contact": "306-522-4300",
+      "sources": [
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina",
+          "evidence_excerpt": "106\tRegina\tVictoria Park Personal Care Community\t2400 E Arens Rd Regina SK S4V 3G6\tRegina Assisted Group Ltd.\t(306) 522-4300\t8221",
+          "supports": "Government personal-care-home registry; listing, address, licensee and phone.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        },
+        {
+          "url": "https://brightwaterseniorliving.com/community/victoria-park/floor-plans/",
+          "evidence_excerpt": "Studio - 1 Bath\n\nStarting at $4,560\n\n \n\n One Bedroom - 1 Bath \n\nStarting at $5,450\n\n\nStarting at $6,675",
+          "supports": "Official operator; displayed starting prices.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://brightwaterseniorliving.com/community/victoria-park/our-community/features-amenities",
+          "evidence_excerpt": "Community Services \n\n- Transportation Services\n- Health Services staff on duty around the clock\n- Three delicious chef-prepared meals served daily\n- Healthy snacks available around the clock\n- Wireless Internet and Cable TV in Common Areas\n- Recreational, intellectual, & cultural activities",
+          "supports": "Official operator; services.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://brightwaterseniorliving.com/community/victoria-park/personal-care",
+          "evidence_excerpt": "Our compassionate team is on-site 24 hours a day, offering gentle, attentive support whenever it is needed.",
+          "supports": "Official operator; personal-care support.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Registry-listed; availability and current fees not independently confirmed.",
+      "id": "private-victoria-park-personal-care-community",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-8221"
+    },
+    {
+      "name": "Trinity Manor at Westerra",
+      "address": "8351 Canola Avenue, Regina, SK S4Y 0E5",
+      "operator": "Trinity Manor at Westerra Inc.",
+      "care_type": [
+        "Memory Care for women"
+      ],
+      "memory_care": "Operator describes specialized memory-care suites for women experiencing memory loss due to Alzheimer’s or other forms of dementia.",
+      "palliative_end_of_life": null,
+      "services": "Meals, social programs, housekeeping, laundry and 24/7 care support in the cited memory-care offering.",
+      "price": null,
+      "contact": "306-522-3135; reginasales@trinitymanor.ca",
+      "sources": [
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "evidence_excerpt": "114\tRegina\tTrinity Manor at Westerra Inc.\t8351 Canola Ave Regina SK S4Y 0E5\tTrinity Manor at Westerra Inc.\t(306) 522-3135\t9118",
+          "supports": "Government personal-care-home registry; listing, address, licensee and phone.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        },
+        {
+          "url": "https://trinitymanorregina.ca/",
+          "evidence_excerpt": "8351 Canola Avenue, Regina, SK, S4Y 0E5\n\nGeneral Inquiries: (306)522-3135\n\nLeasing/Rental Inquiries: reginasales@trinitymanor.ca",
+          "supports": "Official operator; address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://trinitymanorregina.ca/living-options/",
+          "evidence_excerpt": "Our specialized memory care suites offer exceptional, personalized care for women experiencing memory loss due to Alzheimer’s or other forms of dementia.",
+          "supports": "Official operator; memory-care eligibility description.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://trinitymanorregina.ca/living-options/",
+          "evidence_excerpt": "All Inclusive, Specially Designed for Her\n\n- Meals\n- Social programs\n- Housekeeping\n- Laundry\n- 24/7 care support",
+          "supports": "Official operator; services.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Registry-listed; current availability and price not established.",
+      "id": "private-trinity-manor-at-westerra",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-9118"
+    },
+    {
+      "name": "Wintergreene Estates Retirement Residence",
+      "address": "4950 Pasqua Street, Regina, SK S4S 7L2",
+      "operator": "Verve Senior Living; Saskatchewan registry licensee: Wintergreene Development Corporation.",
+      "care_type": [
+        "Retirement Residence",
+        "Memory Care"
+      ],
+      "memory_care": "Operator describes round-the-clock specialized care and programming for seniors with dementia and Alzheimer’s in a secure environment.",
+      "palliative_end_of_life": null,
+      "services": "Residence features include café, library, hair salon, activity room, dining room, fitness and wellness centre, and other common areas.",
+      "price": null,
+      "contact": "306-585-7100",
+      "sources": [
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "evidence_excerpt": "42\tRegina\tWintergreene Development Corporation\t4950 Pasqua St Regina SK S4S 7L2\tWintergreene Development Corporation\t(306) 585-7100\t8399",
+          "supports": "Government personal-care-home registry; listing, address, licensee and phone.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        },
+        {
+          "url": "https://verveseniorliving.com/wintergreene-estates/contact-us/",
+          "evidence_excerpt": "Wintergreene Estates Retirement Residence\n\n 4950 Pasqua Street Regina, SK S4S 7L2 \n\n(306) 585-7100 (+130****7100)",
+          "supports": "Official operator; name, address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://verveseniorliving.com/wintergreene-estates/",
+          "evidence_excerpt": "Gentle, round-the-clock care and specialized programs for seniors with dementia and Alzheimer’s in a safe, secure environment.",
+          "supports": "Official operator; memory-care description.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://verveseniorliving.com/wintergreene-estates/",
+          "evidence_excerpt": "OUR RESIDENCE FEATURES:\n\n- Café\n- Spa tub\n- Library\n- Hair salon\n- Piano lounge\n- Activity room\n- General store\n- Bistro and bar\n- Billiards room\n- Outdoor terrace\n- Main dining room\n- Fireplace lounge\n- Personal mailboxes\n- Private dining room\n- Fitness and wellness centre",
+          "supports": "Official operator; services and amenities.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Registry-listed; availability and price not established.",
+      "id": "private-wintergreene-estates-retirement-residence",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-8399"
+    },
+    {
+      "name": "Harvest Haven",
+      "address": "1150 Broadway Ave, Regina, SK S4P 4V3",
+      "operator": "Eden Care Communities; Saskatchewan registry licensee: Broadway Terrace Inc.",
+      "care_type": [
+        "Licensed Personal Care Home"
+      ],
+      "memory_care": "Not specified in the cited evidence; registry says the home cannot admit or care for residents at risk of wandering.",
+      "palliative_end_of_life": null,
+      "services": "Private bathroom and hospital bed, shared kitchen and living area, access to dining and recreation, care manager and trained personal support workers, 24/7 staffing.",
+      "price": "$4,799/month.",
+      "contact": "306-564-1210",
+      "sources": [
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina",
+          "evidence_excerpt": "15\tRegina\tHarvest Haven\t1150 Broadway Ave Regina SK S4P 4V3\tBroadway Terrace Inc.\t(306) 564-1210\t7960\tCannot admit or care for residents who are at risk of wandering",
+          "supports": "Government personal-care-home registry; listing, address, licensee, phone and wandering-related restriction.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        },
+        {
+          "url": "https://edencare.ca/community/regina/",
+          "evidence_excerpt": "Each suite at Harvest Haven includes a hospital bed, private bathroom, and access to a shared kitchen and living area. Residents also have full access to the dining room and recreational activities offered at Broadway Terrace.",
+          "supports": "Official operator; suite features and services.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://edencare.ca/community/regina/",
+          "evidence_excerpt": "Our Care Partner Team is led by a Care Manager and supported by trained personal support workers and a recreation specialist dedicated to assisting you with daily needs. Staffing is available 24 hours a day, 7 days a week, 365 days a year, in full compliance with Personal Care Home Regulations.\n\nThe monthly cost for residency is $4,799.\n\nFor more information, please call us at [**(306) 564-1210**](http://306-564-1210).",
+          "supports": "Official operator; staffing, price and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Registry-listed; availability not independently confirmed.",
+      "id": "private-harvest-haven",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-7960"
+    },
+    {
+      "name": "Archangels Personal Care Home",
+      "address": "5130 Aviator Place, Regina, SK S4W 0G6",
+      "operator": "Saskatchewan registry licensee: Bujeau Family Foundation Inc.; facility name as listed in registry.",
+      "care_type": [
+        "Personal care; directory describes light, intermediate and heavy care levels."
+      ],
+      "memory_care": "Secondary directory lists heavy care including dementia care.",
+      "palliative_end_of_life": "Secondary directory says it offers end-of-life care with palliative support.",
+      "services": "Secondary directory lists two certified care aides on every shift, mechanical-lift transfers, catheter care, oxygen, wound care and glucose monitoring.",
+      "price": "Secondary directory, dated 2026-11-18, lists light care from $5,300/month, intermediate from $6,500/month, and heavy care including dementia from $7,500/month. Its summary also shows a malformed $5,300–$0 range.",
+      "contact": "306-352-6802",
+      "sources": [
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina",
+          "evidence_excerpt": "10\tRegina\tArchangels Personal Care Home\t5130 Aviator Place Regina SK S4W 0G6\tBujeau Family Foundation Inc.\t(306) 352-6802\t9224",
+          "supports": "Government personal-care-home registry; listing, address, licensee and phone.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        },
+        {
+          "url": "https://carehomes.ca/homes/archangels-personal-care-home/",
+          "evidence_excerpt": "Two Certified Care Aides on every shift, 24×7 — including heavy care and dementia care: mechanical-lift transfers, urinary catheter care, supplemental oxygen, end of life care with palliative support, stable wound care, blood glucose monitoring.",
+          "supports": "Secondary directory; care, dementia and palliative/end-of-life claims.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "secondary_directory"
+        },
+        {
+          "url": "https://carehomes.ca/homes/archangels-personal-care-home/",
+          "evidence_excerpt": "Care levels & monthly rates:\n\n– Light care — from $5,300/month\n – Intermediate care — from $6,500/month\n – Heavy care, including dementia — from $7,500/month",
+          "supports": "Secondary directory; dated care-level rates.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "secondary_directory"
+        },
+        {
+          "url": "https://carehomes.ca/homes/archangels-personal-care-home/",
+          "evidence_excerpt": "Price Range: $5,300.00—$0.00",
+          "supports": "Secondary directory; malformed summary price range, a conflict with its care-level rates.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "secondary_directory"
+        }
+      ],
+      "notes": "Registry-listed. Care details and rates rely on a secondary directory, not an inspected operator page; confirm directly.",
+      "id": "private-archangels-personal-care-home",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-9224"
+    },
+    {
+      "name": "Helping Hands Personal Care Home",
+      "address": "226 Hansen Drive, Regina, SK S4Y 1A7",
+      "operator": "Helping Hands Care Group; Saskatchewan registry licensee: Mr. Babatunde Adejumo.",
+      "care_type": [
+        "Personal care home",
+        "Personal care",
+        "Nursing (operator-listed)"
+      ],
+      "memory_care": "Operator says it provides memory care; dementia-specific provision is not stated in the cited text.",
+      "palliative_end_of_life": null,
+      "services": "Operator describes supervision, socializing, assistance, personal care, memory care or nursing; its site also reports meals, special diets, activities, house calls and transportation.",
+      "price": null,
+      "contact": "Registry: 306-501-3936; operator site: 306-545-7733.",
+      "sources": [
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina",
+          "evidence_excerpt": "10\tRegina\tHelping Hands Personal Care Home Limited\t226 Hansen Drive Regina SK S4Y 1A7\tMr. Babatunde Adejumo\t(306) 501-3936\t9237\tInitial Licence April 1 2026",
+          "supports": "Government personal-care-home registry; listing, address, licensee, phone and initial licence date.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        },
+        {
+          "url": "https://helpinghandscarehome.ca/",
+          "evidence_excerpt": "We provide qualified helping hands to individuals who need supervision, socializing, assistance, personal care, memory care or nursing.",
+          "supports": "Official operator; listed care types.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://helpinghandscarehome.ca/",
+          "evidence_excerpt": "At our Regina Helping Hands Care Home, we have residents from 102 years old to their 70s. We are usually full – 10 out of 10! – based on exceptional service and staff. And over time, we know the more things change, the more they stay the same. We now have a vacancy for an individual or a couple. Please contact us to learn more.\n\nCall the Regina office for info or to arrange a tour\n306-545-7733",
+          "supports": "Official operator; claimed vacancy and a contact number.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Registry and operator website list different Regina phone numbers; confirm which reaches the residence. Vacancy information is the operator’s page statement, not independently confirmed.",
+      "id": "private-helping-hands-personal-care-home",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-9237"
+    },
+    {
+      "name": "Rise Again 3",
+      "address": "2915 Pasqua St, Regina, SK S4S 0J5",
+      "operator": "Rise Again Senior Living website; Saskatchewan registry licensee: Kulvinder Badhan.",
+      "care_type": [
+        "Personal Care Home",
+        "Assistance with activities of daily living"
+      ],
+      "memory_care": null,
+      "palliative_end_of_life": null,
+      "services": "Personal hygiene, grooming, dressing and mobility assistance; medication reminders and administration.",
+      "price": null,
+      "contact": "Registry: 639-571-2700; operator page: 306-559-3290; info@riseagainsl.com",
+      "sources": [
+        {
+          "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+          "evidence_excerpt": "12\tRegina\tRise Again 3\t2915 Pasqua St Regina SK S4S 0J5\tKulvinder Badhan\t+1 (639) 571-2700\t9233\tInitial Licence Date: January 16,2026.",
+          "supports": "Government personal-care-home registry; listing, address, licensee, phone and initial licence date.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "government_registry"
+        },
+        {
+          "url": "https://riseagainsl.com/",
+          "evidence_excerpt": "- info@riseagainsl.com\n- 306-559-3290\n- 2915 Pasqua St Regina",
+          "supports": "Official operator; address and contact.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://riseagainsl.com/",
+          "evidence_excerpt": "Our caregivers help residents with everyday activities such as personal hygiene, grooming, dressing, and mobility.",
+          "supports": "Official operator; care and services.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        },
+        {
+          "url": "https://riseagainsl.com/",
+          "evidence_excerpt": "At Rise Again Senior Living, our caregivers assist residents with medication reminders and proper administration to ensure medications are taken safely and on time.",
+          "supports": "Official operator; medication support.",
+          "retrieved_on": "2026-11-25",
+          "source_type": "official_facility_or_operator"
+        }
+      ],
+      "notes": "Registry and operator page show different phone numbers. The operator site also lists Sunset Place at 4501 Queen St, while the registry separately lists AMA Ventures Inc. at that address; inspected evidence does not establish whether these refer to the same operation.",
+      "id": "private-rise-again-3",
+      "record_type": "supplemental_private_senior_residence",
+      "retrieved_on": "2026-11-25",
+      "registry_cross_reference": "sk-pch-9233"
+    }
+  ],
+  "gaps_and_conflicts": [
+    "This is a partial Regina-proper private-residence scan, not a complete directory. Availability was not independently confirmed for the listed facilities.",
+    "Null memory-care or palliative/end-of-life fields mean the inspected evidence did not establish that offering; they do not establish that a facility does not provide it.",
+    "No private residential hospice option was verified in this partial pass.",
+    "Several facilities did not publish prices in the inspected evidence. Published prices may be selective, dated or subject to additional care fees.",
+    "Clear conflicts include The Williston’s different all-inclusive rates; Green Falls Landing’s operator branding/licensee and postal-code differences; the Spring 2026 local guide’s assisted-living classifications versus Broadway Terrace and Mutchmor Lodge’s operator descriptions; and differing Helping Hands and Rise Again phone numbers.",
+    "Archangels’ palliative-care and care-level details and rates rely on a secondary directory; the directory itself shows a conflicting malformed price range."
+  ]
+}
