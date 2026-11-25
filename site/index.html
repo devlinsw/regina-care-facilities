@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fb">
+  <meta name="description" content="An evidence-first starting point for comparing senior care options and care pathways in Regina, Saskatchewan.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CareMap Regina — a clearer place to start</title>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <style>
+    :root {
+      --ink: #14263f;
+      --muted: #66778a;
+      --line: #dce5ed;
+      --paper: #f5f8fb;
+      --surface: #ffffff;
+      --blue: #286b93;
+      --blue-soft: #e7f2f8;
+      --teal: #148a83;
+      --teal-soft: #e2f5f1;
+      --coral: #d56851;
+      --coral-soft: #fff0eb;
+      --violet: #7058a8;
+      --violet-soft: #f0ecfb;
+      --shadow: 0 14px 36px rgba(29, 55, 79, .08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--blue); }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    :focus-visible { outline: 3px solid #2d94a6; outline-offset: 3px; }
+    .wrap { width: min(1480px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -.035em; font-size: 19px; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--ink); color: white; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .header-note { color: var(--muted); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+    .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(270px, .75fr); gap: 32px; align-items: end; padding: clamp(30px, 5vw, 68px) 0 54px; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; z-index: -1; right: 9%; top: 4%; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(25, 138, 131, .11), rgba(25, 138, 131, 0) 70%); pointer-events: none; }
+    .eyebrow { margin: 0 0 12px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { max-width: 790px; margin: 0; font-size: clamp(38px, 6vw, 76px); line-height: .99; letter-spacing: -.065em; font-weight: 760; }
+    h1 span { color: var(--blue); }
+    .hero-copy > p { max-width: 650px; margin: 24px 0 0; color: #51647a; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.58; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .primary-link { display: inline-flex; align-items: center; gap: 9px; padding: 12px 17px; border-radius: 11px; color: #fff; background: var(--ink); text-decoration: none; font-weight: 700; transition: transform .18s ease, background .18s ease; }
+    .primary-link:hover { background: var(--blue); transform: translateY(-1px); }
+    .snapshot-label { color: var(--muted); font-size: 12px; }
+    .mission-card { padding: 25px; border: 1px solid rgba(40,107,147,.12); border-radius: var(--radius); background: rgba(255,255,255,.86); box-shadow: var(--shadow); }
+    .mission-card .eyebrow { margin-bottom: 10px; }
+    .mission-card h2 { margin: 0; font-size: 23px; line-height: 1.15; letter-spacing: -.045em; }
+    .mission-card p:last-child { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+    .mission-rule { display: flex; gap: 8px; align-items: center; margin-top: 16px; color: #486777; font-size: 12px; font-weight: 700; }
+    .mission-rule::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); }
+
+    .explore { scroll-margin-top: 16px; }
+    .filter-shell { position: sticky; top: 0; z-index: 900; padding: 14px 0; border-top: 1px solid rgba(20,38,63,.08); border-bottom: 1px solid var(--line); background: rgba(245,248,251,.95); backdrop-filter: blur(16px); }
+    .filter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; margin: 0 0 10px; }
+    .filter-top strong { font-size: 13px; letter-spacing: -.01em; }
+    .filter-top span { color: var(--muted); font-size: 12px; }
+    .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-divider { width: 1px; height: 26px; margin: 0 4px; background: var(--line); }
+    .filter-chip { min-height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: #42566d; cursor: pointer; font-weight: 650; font-size: 12px; transition: .18s ease; }
+    .filter-chip:hover { border-color: #afc5d7; transform: translateY(-1px); }
+    .filter-chip[aria-pressed="true"] { color: var(--ink); border-color: transparent; box-shadow: inset 0 0 0 1px rgba(20,38,63,.05); }
+    .filter-chip[data-type="public"][aria-pressed="true"] { background: var(--blue-soft); color: #225b7c; }
+    .filter-chip[data-type="private"][aria-pressed="true"] { background: var(--teal-soft); color: #0c6d67; }
+    .filter-chip[data-type="unclear"][aria-pressed="true"] { background: var(--violet-soft); color: #5b478e; }
+    .filter-chip[data-type="community"][aria-pressed="true"] { background: var(--coral-soft); color: #a64e3b; }
+    .filter-chip[data-feature="memory"][aria-pressed="true"], .filter-chip[data-feature="palliative"][aria-pressed="true"] { background: #e8eefb; color: #405c9a; }
+    .chip-count { min-width: 19px; height: 19px; display: inline-grid; place-items: center; padding-inline: 4px; border-radius: 999px; color: #617488; background: #eef2f6; font-size: 10px; font-weight: 800; }
+    .filter-chip[aria-pressed="true"] .chip-count { color: inherit; background: rgba(255,255,255,.66); }
+    .searchbox { position: relative; min-width: 230px; flex: 1 1 240px; margin-left: auto; }
+    .searchbox svg { position: absolute; left: 13px; top: 50%; width: 16px; height: 16px; color: #77899a; transform: translateY(-50%); pointer-events: none; }
+    .searchbox input { width: 100%; height: 40px; padding: 8px 13px 8px 38px; border: 1px solid var(--line); border-radius: 999px; outline: none; background: white; color: var(--ink); font-size: 12px; }
+    .searchbox input:focus { border-color: #63a5bd; box-shadow: 0 0 0 3px rgba(40,107,147,.13); }
+    .clear-button { height: 38px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--blue); cursor: pointer; font-size: 12px; font-weight: 750; }
+    .filter-explainer { margin: 8px 0 0; color: #738397; font-size: 11px; }
+
+    .results-head { display: flex; justify-content: space-between; align-items: end; gap: 15px; padding: 22px 0 13px; }
+    .results-head h2 { margin: 0; font-size: 22px; letter-spacing: -.045em; }
+    .results-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .map-count { color: var(--muted); text-align: right; font-size: 11px; }
+    .directory-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(360px, .82fr); gap: 18px; align-items: start; }
+    .map-panel, .listing-panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 8px 28px rgba(29,55,79,.055); overflow: hidden; }
+    .map-panel { position: sticky; top: 111px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 17px; border-bottom: 1px solid #edf1f5; }
+    .panel-heading h3 { margin: 0; font-size: 13px; letter-spacing: -.015em; }
+    .map-status { color: var(--muted); font-size: 11px; }
+    #map { width: 100%; height: min(72vh, 740px); min-height: 480px; background: #e7eef2; }
+    .map-legend { display: flex; flex-wrap: wrap; gap: 9px 14px; padding: 12px 16px; border-top: 1px solid #edf1f5; color: #53667a; font-size: 11px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+    .legend-dot.private { background: var(--teal); }
+    .legend-dot.community { background: var(--coral); }
+    .legend-dot.unclear { background: var(--violet); }
+    .map-fineprint { margin: 0; padding: 0 16px 13px; color: #788899; font-size: 10px; }
+    .listing-panel { max-height: calc(72vh + 63px); overflow: auto; scroll-behavior: smooth; }
+    .list-top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 15px; border-bottom: 1px solid #edf1f5; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); }
+    .list-top strong { font-size: 12px; }
+    .list-top span { color: var(--muted); font-size: 11px; }
+    .facility-list { display: grid; gap: 0; }
+    .facility-card { padding: 16px 16px 17px; border-bottom: 1px solid #edf1f5; transition: background .16s ease, box-shadow .16s ease; scroll-margin: 90px; }
+    .facility-card:last-child { border-bottom: 0; }
+    .facility-card.is-highlighted { background: #f1f8fb; box-shadow: inset 3px 0 0 var(--teal); }
+    .card-topline { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .facility-card h3 { margin: 0; font-size: 16px; line-height: 1.22; letter-spacing: -.035em; }
+    .category-tag { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; color: #245b7a; background: var(--blue-soft); font-size: 9px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+    .category-tag.private { color: #0d6e67; background: var(--teal-soft); }
+    .category-tag.unclear { color: #604d90; background: var(--violet-soft); }
+    .category-tag.community { color: #a04d39; background: var(--coral-soft); }
+    .card-address { margin: 7px 0 0; color: #63758a; font-size: 12px; }
+    .card-address svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -2px; color: #8092a3; }
+    .card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 11px 0 0; }
+    .mini-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: 7px; color: #4e6478; background: #f0f4f7; font-size: 10px; font-weight: 650; }
+    .mini-badge.memory { color: #4e5c92; background: #eef0fb; }
+    .mini-badge.palliative { color: #a35341; background: #fff0eb; }
+    .mini-badge.approx { color: #65778a; background: #f1f3f5; }
+    .card-summary { margin: 10px 0 0; color: #52667a; font-size: 12px; line-height: 1.48; }
+    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+    .card-actions a, .source-toggle { color: var(--blue); text-decoration: none; font-size: 11px; font-weight: 750; }
+    .card-actions a:hover, .source-toggle:hover { text-decoration: underline; }
+    .source-details { margin-top: 12px; border-top: 1px solid #edf1f5; }
+    .source-details summary { padding: 10px 0 0; color: #536b7d; cursor: pointer; font-size: 11px; font-weight: 750; }
+    .source-item { padding: 10px 0; border-bottom: 1px dashed #e3eaf0; }
+    .source-item:last-child { border-bottom: 0; }
+    .source-item a { display: inline-block; margin-bottom: 3px; font-size: 11px; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .source-meta { margin: 0 0 5px; color: #8190a0; font-size: 10px; }
+    .source-item blockquote { margin: 5px 0 0; padding-left: 10px; border-left: 2px solid #d9e8ed; color: #607286; font-size: 11px; white-space: pre-wrap; }
+    .claim-note { margin-top: 10px; padding: 9px 10px; border-radius: 9px; color: #637286; background: #f5f7f9; font-size: 10px; }
+    .empty-state { padding: 35px 20px; color: var(--muted); text-align: center; font-size: 13px; }
+    .empty-state strong { display: block; margin-bottom: 6px; color: var(--ink); font-size: 15px; }
+    .skeleton { height: 96px; margin: 12px; border-radius: 12px; background: linear-gradient(90deg,#f0f3f6 25%,#f8fafb 40%,#f0f3f6 60%); background-size: 300% 100%; animation: shimmer 1.7s infinite; }
+    @keyframes shimmer { to { background-position: -150% 0; } }
+
+    .section { padding: 64px 0 20px; }
+    .section-head { display: grid; grid-template-columns: .65fr 1.35fr; gap: 20px; align-items: start; margin-bottom: 22px; }
+    .section-head h2 { margin: 0; font-size: clamp(27px, 3vw, 39px); letter-spacing: -.055em; line-height: 1.04; }
+    .section-head p { max-width: 650px; margin: 3px 0 0; color: var(--muted); }
+    .pathway-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .pathway-card { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; }
+    .pathway-card .number { width: 27px; height: 27px; display: grid; place-items: center; margin-bottom: 12px; border-radius: 9px; color: var(--blue); background: var(--blue-soft); font-size: 11px; font-weight: 800; }
+    .pathway-card:nth-child(2) .number { color: var(--teal); background: var(--teal-soft); }
+    .pathway-card:nth-child(3) .number { color: var(--coral); background: var(--coral-soft); }
+    .pathway-card h3 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
+    .pathway-card p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .pathway-card a { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 750; }
+    .resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .resource-card { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; }
+    .resource-card h3 { margin: 0; font-size: 14px; }
+    .resource-card p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .resource-card a { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 750; }
+    .resource-card .source-mini { display: block; margin-top: 12px; color: #8390a0; font-size: 10px; }
+    .caution-band { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin: 40px 0 54px; padding: 19px 21px; border-radius: var(--radius); color: #496272; background: #eaf2f5; }
+    .caution-band strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 13px; }
+    .caution-band p { margin: 0; font-size: 12px; }
+    .caution-band a { white-space: nowrap; font-size: 11px; font-weight: 750; }
+    footer { padding: 22px 0 32px; border-top: 1px solid var(--line); color: #728195; font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .footer-row p { max-width: 750px; margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 14px; }
+    .footer-links a { white-space: nowrap; }
+    .leaflet-popup-content-wrapper { border-radius: 13px; box-shadow: 0 9px 32px rgba(13,37,57,.17); }
+    .popup-title { margin: 0 0 4px; color: var(--ink); font-size: 13px; font-weight: 800; }
+    .popup-type { margin: 0 0 8px; color: #63758a; font-size: 10px; }
+    .popup-link { padding: 0; border: 0; color: var(--blue); background: none; cursor: pointer; font-size: 11px; font-weight: 750; }
+    .map-marker { background: transparent; border: 0; }
+    .pin { width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50% 50% 50% 8px; box-shadow: 0 3px 11px rgba(16,36,55,.34); color: #fff; font-size: 10px; font-weight: 850; transform: rotate(-45deg); }
+    .pin span { transform: rotate(45deg); }
+    .pin--public { background: var(--blue); }
+    .pin--private { background: var(--teal); }
+    .pin--community { background: var(--coral); }
+    .pin--unclear { background: var(--violet); }
+    .pin--street { border-style: dashed; opacity: .86; }
+    .marker-cluster { background: rgba(20,38,63,.16); }
+    .marker-cluster div { display: grid; place-items: center; width: 31px; height: 31px; margin: 4px; border-radius: 50%; color: white; background: var(--ink); font-size: 11px; font-weight: 800; }
+    .leaflet-container { font: inherit; }
+
+    @media (max-width: 920px) {
+      .wrap { width: min(100% - 32px, 760px); }
+      .hero { grid-template-columns: minmax(0, 1.25fr) minmax(220px, .9fr); gap: 18px; padding: 30px 0; }
+      .mission-card { max-width: 680px; padding: 18px; }
+      .directory-grid { grid-template-columns: 1fr; }
+      .map-panel { position: relative; top: auto; }
+      #map { height: 48vh; min-height: 340px; }
+      .listing-panel { max-height: none; overflow: visible; }
+      .list-top { position: static; }
+      .section-head { grid-template-columns: 1fr; gap: 11px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 24px); }
+      .site-header { padding-top: 13px; }
+      .header-note { max-width: 130px; text-align: right; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; padding-top: 28px; }
+      h1 { font-size: clamp(38px, 10vw, 44px); }
+      .hero-copy > p { margin-top: 17px; font-size: 15px; }
+      .mission-card { padding: 19px; }
+      .filter-shell { padding: 11px 0; }
+      .filter-top { display: block; }
+      .filter-top span { display: block; margin-top: 2px; }
+      .filter-row { gap: 7px; }
+      .filter-group { flex-wrap: nowrap; width: 100%; overflow-x: auto; padding: 2px 1px 5px; scrollbar-width: thin; }
+      .filter-divider { display: none; }
+      .filter-chip { min-height: 44px; white-space: nowrap; padding: 5px 10px; }
+      .searchbox { min-width: 0; flex-basis: 100%; }
+      .searchbox input { height: 44px; }
+      .clear-button { min-height: 44px; margin-left: auto; }
+      .filter-explainer { max-width: 100%; font-size: 10px; }
+      .results-head { align-items: start; }
+      .results-head h2 { font-size: 19px; }
+      #map { height: 42vh; min-height: 290px; }
+      .map-legend { gap: 8px 11px; font-size: 10px; }
+      .facility-card { padding: 14px 12px; }
+      .facility-card h3 { font-size: 15px; }
+      .category-tag { max-width: 130px; white-space: normal; text-align: center; }
+      .section { padding: 45px 0 8px; }
+      .pathway-grid, .resource-grid { grid-template-columns: 1fr; }
+      .caution-band { grid-template-columns: 1fr; padding: 16px; margin: 32px 0 38px; }
+      .caution-band a { white-space: normal; }
+      .footer-row { flex-direction: column; }
+      .footer-links { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap site-header">
+    <a class="brand" href="#top" aria-label="CareMap Regina home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.8"/><path d="m12 3.8 1.1 3.4-1.1 1.1-1.1-1.1L12 3.8Z" fill="#8bd9ca"/></svg></span>
+      <span>CareMap <span style="font-weight:500;color:#6f8092">Regina</span></span>
+    </a>
+    <div class="header-note">A family resource · early draft</div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Regina care · easier to explore</p>
+        <h1 id="hero-title">A clearer place<br>to <span>start looking.</span></h1>
+        <p>Explore Regina care settings, compare what public sources document about memory and end-of-life support, and find the next question to ask.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#explore">Explore care options <span aria-hidden="true">→</span></a>
+          <span id="snapshot-label" class="snapshot-label">Research snapshot · loading</span>
+        </div>
+      </div>
+      <aside class="mission-card" aria-label="Our purpose">
+        <p class="eyebrow">Our purpose</p>
+        <h2>More clarity for families.</h2>
+        <p>A source-backed starting point for care paths; missing details stay unknown, not assumed.</p>
+        <div class="mission-rule">Information, not a placement service</div>
+      </aside>
+    </section>
+
+    <section id="explore" class="explore" aria-labelledby="explore-title">
+      <div class="filter-shell">
+        <div class="filter-top">
+          <strong id="explore-title">Explore the directory</strong>
+          <span>No filters selected shows every listing. Select chips to narrow results.</span>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter care options">
+          <div class="filter-group" aria-label="Care setting">
+            <button class="filter-chip" type="button" data-type="public" aria-pressed="false">Public care <span class="chip-count" data-count="public">0</span></button>
+            <button class="filter-chip" type="button" data-type="private" aria-pressed="false">Private / licensed <span class="chip-count" data-count="private">0</span></button>
+            <button class="filter-chip" type="button" data-type="unclear" aria-pressed="false">Funding to confirm <span class="chip-count" data-count="unclear">0</span></button>
+            <button class="filter-chip" type="button" data-type="community" aria-pressed="false">Hospice / community <span class="chip-count" data-count="community">0</span></button>
+          </div>
+          <span class="filter-divider" aria-hidden="true"></span>
+          <div class="filter-group" aria-label="Care support evidence">
+            <button class="filter-chip" type="button" data-feature="memory" aria-pressed="false">Memory support noted <span class="chip-count" data-count="memory">0</span></button>
+            <button class="filter-chip" type="button" data-feature="palliative" aria-pressed="false">Palliative / end-of-life noted <span class="chip-count" data-count="palliative">0</span></button>
+          </div>
+          <label class="searchbox">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.1 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Search name, address, or care type" autocomplete="off" aria-label="Search care options">
+          </label>
+          <button class="clear-button" id="clear-filters" type="button">Clear filters</button>
+        </div>
+        <p class="filter-explainer">Support chips show only records with a source-backed positive mention. Missing from a result means “not confirmed here,” not “not offered.”</p>
+      </div>
+
+      <div class="results-head">
+        <div><h2 id="result-count">Loading care options…</h2><p id="result-caption">Map pins are approximate address matches; exactness varies by location.</p></div>
+        <div class="map-count" id="map-count" aria-live="polite"></div>
+      </div>
+
+      <div class="directory-grid">
+        <section class="map-panel" aria-label="Map of care locations">
+          <div class="panel-heading"><h3>Care locations in Regina</h3><span class="map-status" id="map-status">Loading map…</span></div>
+          <div id="map" role="application" aria-label="Interactive map with care option markers"></div>
+          <div class="map-legend" aria-label="Map legend">
+            <span class="legend-item"><i class="legend-dot"></i> Public care</span>
+            <span class="legend-item"><i class="legend-dot private"></i> Private / licensed</span>
+            <span class="legend-item"><i class="legend-dot community"></i> Hospice / community</span>
+            <span class="legend-item"><i class="legend-dot unclear"></i> Funding to confirm</span>
+          </div>
+          <p class="map-fineprint" id="map-note">Map location estimates use OpenStreetMap. Some address searches resolve only to a street or area; verify the exact address before travelling.</p>
+        </section>
+        <section class="listing-panel" aria-label="Filtered care option listings">
+          <div class="list-top"><strong>Care options</strong><span id="list-count">Loading…</span></div>
+          <div class="facility-list" id="facility-list" aria-live="polite"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="care-pathways" aria-labelledby="pathways-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Different routes, different rules</p><h2 id="pathways-title">Care types aren’t interchangeable.</h2></div>
+        <p>A personal care home, a publicly funded special care home, a retirement residence, and a hospice program can look similar from the outside—but funding, eligibility, and admission routes differ. Use the original sources and confirm current details with the provider or care team.</p>
+      </div>
+      <div class="pathway-grid">
+        <article class="pathway-card"><div class="number">01</div><h3>Special care homes</h3><p>Publicly funded long-term care for people whose needs can no longer be met safely in the community. Admission is assessed through the Saskatchewan Health Authority; it is not the same as applying to a private residence.</p><a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes" target="_blank" rel="noopener noreferrer">Saskatchewan admission information ↗</a></article>
+        <article class="pathway-card"><div class="number">02</div><h3>Licensed personal care homes</h3><p>Privately operated homes listed in the provincial registry. The registry shows published licensing details, not real-time vacancies or a guarantee about a home’s conditions or services.</p><a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/personal-care-homes" target="_blank" rel="noopener noreferrer">Saskatchewan personal-care-home information ↗</a></article>
+        <article class="pathway-card"><div class="number">03</div><h3>Private senior residences</h3><p>Independent, assisted, and other retirement-living options vary by operator. Pricing, care included, and service eligibility can differ—even within the same building—so confirm what a quoted rate covers.</p><a href="#explore">Compare source notes in the directory ↑</a></article>
+      </div>
+    </section>
+
+    <section class="section" id="navigation" aria-labelledby="navigation-title">
+      <div class="section-head">
+        <div><p class="eyebrow">A next step, not a dead end</p><h2 id="navigation-title">Care navigation resources.</h2></div>
+        <p>These contacts and pathways were found in the research snapshot. Use the linked source to confirm today’s process and availability.</p>
+      </div>
+      <div class="resource-grid" id="resource-grid"><div class="resource-card"><h3>Loading resources…</h3></div></div>
+    </section>
+
+    <aside class="caution-band" aria-label="Important information">
+      <div><strong>A useful starting point—not a live placement service.</strong><p>This is an early research snapshot, not a complete inventory, endorsement, medical assessment, or vacancy list. A missing detail means it wasn’t confirmed in the sources reviewed. Call the home or the care team to confirm current services, eligibility, costs, and space.</p></div>
+      <a href="https://github.com/devlinsw/regina-care-facilities" target="_blank" rel="noopener noreferrer">See the research repository ↗</a>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <p>Research snapshot retrieved <span id="footer-date">—</span>. Source excerpts and retrieval dates are available on each listing. Map data © OpenStreetMap contributors; map pins are approximate and not entrance-verified.</p>
+      <nav class="footer-links" aria-label="Source guides" id="footer-links"></nav>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+    (() => {
+      const state = { all: [], types: new Set(), features: new Set(), query: "", map: null, cluster: null, markers: new Map() };
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+      const safeLink = (value) => { try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; } catch { return ""; } };
+      const typeName = (category) => ({ public: "Public care", private: "Private / licensed", unclear: "Funding to confirm", community: "Hospice / community" }[category] || "Care option");
+      const typeLetter = (category) => ({ public: "S", private: "P", unclear: "?", community: "H" }[category] || "•");
+      const typeClass = (category) => ({ public: "", private: "private", unclear: "unclear", community: "community" }[category] || "");
+      const dateText = (date) => { if (!date) return "Date not recorded"; const d = new Date(`${date}T12:00:00Z`); return Number.isNaN(d.valueOf()) ? date : d.toLocaleDateString("en-CA", {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}); };
+      const toList = (value) => Array.isArray(value) ? value : (value ? [value] : []);
+      const formatCapacity = (value) => {
+        if (value == null) return "";
+        if (typeof value === "number" || typeof value === "string") return `Published capacity: ${escapeHtml(value)}`;
+        if (typeof value === "object") {
+          const parts = Object.entries(value).filter(([,v]) => v != null).map(([k,v]) => `${k.replaceAll("_", " ")}: ${v}`);
+          return parts.length ? `Published beds / capacity: ${escapeHtml(parts.join(" · "))}` : "";
+        }
+        return "";
+      };
+      const sourceLabel = (source) => {
+        const sourceType = (source.source_type || "").toLowerCase();
+        if (sourceType.includes("secondary")) return "Secondary source";
+        if (sourceType.includes("registry")) return "Government registry";
+        if (sourceType.includes("official")) return "Official source";
+        return "Source record";
+      };
+      const sourceDetails = (item) => {
+        const sources = item.sources || [];
+        if (!sources.length) return "";
+        return `<details class="source-details"><summary>Evidence & sources (${sources.length})</summary>${sources.map(source => {
+          const href = safeLink(source.url);
+          const title = escapeHtml(source.name || source.supports || "Source");
+          return `<div class="source-item">${href ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : `<strong>${title}</strong>`}<p class="source-meta">${escapeHtml(sourceLabel(source))}${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}${source.supports ? ` · ${escapeHtml(source.supports)}` : ""}</p>${source.evidence_excerpt ? `<blockquote>${escapeHtml(source.evidence_excerpt)}</blockquote>` : ""}</div>`;
+        }).join("")}</details>`;
+      };
+      const renderCard = (item) => {
+        const address = item.address ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>${escapeHtml(item.address)}</p>` : "";
+        const badges = [
+          ...(item.has_memory_support_evidence ? [`<span class="mini-badge memory">Memory support noted</span>`] : []),
+          ...(item.has_end_of_life_evidence ? [`<span class="mini-badge palliative">Palliative / end-of-life noted</span>`] : []),
+          ...(item.coordinates?.precision === "street_or_area_approximation" ? [`<span class="mini-badge approx">Approx. map match</span>`] : []),
+          ...toList(item.care_types).slice(0, 2).map(x => `<span class="mini-badge">${escapeHtml(x)}</span>`),
+        ].join("");
+        const summaryParts = [];
+        if (item.memory_support_evidence) summaryParts.push(`<strong>Memory support:</strong> ${escapeHtml(item.memory_support_evidence)}`);
+        if (item.end_of_life_evidence) summaryParts.push(`<strong>Palliative / end-of-life:</strong> ${escapeHtml(item.end_of_life_evidence)}`);
+        if (item.services) summaryParts.push(`<strong>Services:</strong> ${escapeHtml(toList(item.services).slice(0, 3).join(" · "))}${toList(item.services).length > 3 ? " …" : ""}`);
+        if (item.operator) summaryParts.push(`<strong>Operator / status:</strong> ${escapeHtml(item.operator)}`);
+        if (item.price_as_published) summaryParts.push(`<strong>Price published:</strong> ${escapeHtml(item.price_as_published)} <span>(confirm current rates and inclusions)</span>`);
+        if (item.capacity_as_published != null) summaryParts.push(`<span>${formatCapacity(item.capacity_as_published)}</span>`);
+        if (item.admission_pathway) summaryParts.push(`<strong>Access:</strong> ${escapeHtml(item.admission_pathway)}`);
+        if (item.registry_notes) summaryParts.push(`<strong>Registry notes:</strong> ${escapeHtml(item.registry_notes)}`);
+        if (item.notes) summaryParts.push(`<strong>Research note:</strong> ${escapeHtml(item.notes)}`);
+        if (!item.has_memory_support_evidence && !item.has_end_of_life_evidence) summaryParts.push(`<span class="claim-note">Memory and end-of-life support were not confirmed in this snapshot. That is an unknown, not a claim that these services are unavailable.</span>`);
+        if (item.mapping_note) summaryParts.push(`<span class="claim-note">${escapeHtml(item.mapping_note)}</span>`);
+        const summary = summaryParts.length ? `<p class="card-summary">${summaryParts.join("<br>")}</p>` : "";
+        const phone = item.phone ? `<a href="tel:${escapeHtml(String(item.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(item.phone)}</a>` : "";
+        const mapLink = item.coordinates ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer">Open map ↗</a>` : "";
+        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3>${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item)}</article>`;
+      };
+      const currentItems = () => state.all.filter(item => {
+        if (state.types.size && !state.types.has(item.category)) return false;
+        if (state.features.has("memory") && !item.has_memory_support_evidence) return false;
+        if (state.features.has("palliative") && !item.has_end_of_life_evidence) return false;
+        if (state.query) {
+          const text = [item.name, item.address, item.category_label, ...(item.care_types || [])].join(" ").toLocaleLowerCase();
+          if (!text.includes(state.query)) return false;
+        }
+        return true;
+      });
+      const updateFilterCounts = () => {
+        const counts = { public: 0, private: 0, unclear: 0, community: 0, memory: 0, palliative: 0 };
+        for (const item of state.all) {
+          if (counts[item.category] != null) counts[item.category]++;
+          if (item.has_memory_support_evidence) counts.memory++;
+          if (item.has_end_of_life_evidence) counts.palliative++;
+        }
+        for (const [key, value] of Object.entries(counts)) { const el = $(`[data-count="${key}"]`); if (el) el.textContent = value; }
+      };
+      const popupContent = (item) => {
+        const root = document.createElement("div");
+        const title = document.createElement("p"); title.className = "popup-title"; title.textContent = item.name; root.appendChild(title);
+        const type = document.createElement("p"); type.className = "popup-type"; type.textContent = `${typeName(item.category)}${item.address ? ` · ${item.address.split("(")[0].trim()}` : ""}`; root.appendChild(type);
+        if (item.coordinates?.precision === "street_or_area_approximation") { const note = document.createElement("p"); note.className="popup-type"; note.textContent="Approximate street/area map match"; root.appendChild(note); }
+        const button = document.createElement("button"); button.type="button"; button.className="popup-link"; button.textContent="View listing →"; button.addEventListener("click", () => focusCard(item.id)); root.appendChild(button);
+        return root;
+      };
+      const initMap = () => {
+        const points = state.all.filter(item => item.coordinates).map(item => [item.coordinates.lat, item.coordinates.lon]);
+        if (!window.L) { $("#map-status").textContent = "Map library unavailable"; $("#map").innerHTML = "<div class='empty-state'><strong>Interactive map could not load.</strong>The searchable directory still works below.</div>"; return; }
+        if (!points.length) { $("#map-status").textContent = "No reliable map matches"; return; }
+        state.map = L.map("map", { zoomControl: true, scrollWheelZoom: false, preferCanvas: true });
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(state.map);
+        state.cluster = L.markerClusterGroup ? L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 42, iconCreateFunction: cluster => L.divIcon({ html: `<div><span>${cluster.getChildCount()}</span></div>`, className: "marker-cluster", iconSize: L.point(39, 39) }) }) : L.layerGroup();
+        state.map.addLayer(state.cluster);
+        state.map.fitBounds(L.latLngBounds(points), { padding: [24, 24], maxZoom: 12 });
+        $("#map-status").textContent = `${points.length} approximate address matches`;
+      };
+      const drawMarkers = (items) => {
+        if (!state.map || !state.cluster) return;
+        state.cluster.clearLayers(); state.markers.clear();
+        const points = [];
+        for (const item of items) {
+          if (!item.coordinates) continue;
+          const c = item.coordinates;
+          const rough = c.precision === "street_or_area_approximation";
+          const icon = L.divIcon({ className: "map-marker", html: `<div class="pin pin--${escapeHtml(item.category)}${rough ? " pin--street" : ""}"><span>${typeLetter(item.category)}</span></div>`, iconSize: [34, 38], iconAnchor: [17, 34], popupAnchor: [0, -31] });
+          const marker = L.marker([c.lat, c.lon], { icon, title: `${item.name} — ${typeName(item.category)}`, alt: `Map pin for ${item.name}` });
+          marker.bindPopup(popupContent(item));
+          state.cluster.addLayer(marker); state.markers.set(item.id, marker); points.push([c.lat, c.lon]);
+        }
+        if (points.length) state.map.fitBounds(L.latLngBounds(points), { padding: [25, 25], maxZoom: 12, animate: false });
+        $("#map-status").textContent = `${points.length} of ${items.length} results mapped`;
+        $("#map-count").textContent = `${points.length} of ${items.length} shown have map pins`;
+        window.setTimeout(() => state.map && state.map.invalidateSize(), 120);
+      };
+      const focusCard = (id) => {
+        const card = $(`#card-${CSS.escape(id)}`);
+        if (card) { card.scrollIntoView({ behavior: "smooth", block: "nearest" }); card.classList.add("is-highlighted"); window.setTimeout(() => card.classList.remove("is-highlighted"), 1800); }
+        if (state.map && state.markers.has(id)) { const marker = state.markers.get(id); state.map.setView(marker.getLatLng(), Math.max(state.map.getZoom(), 14), { animate: true }); marker.openPopup(); }
+      };
+      const render = () => {
+        const items = currentItems();
+        const list = $("#facility-list");
+        list.innerHTML = items.length ? items.map(renderCard).join("") : `<div class="empty-state"><strong>No matches in this snapshot.</strong>Clear a filter or try a broader search. Capability filters show documented mentions only.</div>`;
+        $("#result-count").textContent = `${items.length} ${items.length === 1 ? "care option" : "care options"}`;
+        $("#result-caption").textContent = state.types.size || state.features.size || state.query ? "Filtered from the current research snapshot." : "Select a map pin or listing to explore source-backed details.";
+        $("#list-count").textContent = `${items.length} shown`;
+        drawMarkers(items);
+      };
+      const renderResources = (resources) => {
+        const grid = $("#resource-grid");
+        grid.innerHTML = resources.map(resource => {
+          const source = resource.source_refs?.[0];
+          const url = safeLink(source?.url);
+          const phone = resource.phone ? `<a href="tel:${escapeHtml(String(resource.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(resource.phone)}</a>` : "";
+          const fax = resource.fax ? `<span class="source-mini">Fax: ${escapeHtml(resource.fax)}</span>` : "";
+          return `<article class="resource-card"><h3>${escapeHtml(resource.name)}</h3><p>${escapeHtml(resource.service_description || resource.eligibility_or_access || "Confirm details with the care team.")}</p>${phone}${fax}${url ? `<span class="source-mini">Source: <a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.source_name || "Official information")} ↗</a>${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}</span>` : ""}</article>`;
+        }).join("");
+      };
+      const renderGuides = (sources) => {
+        $("#footer-links").innerHTML = sources.map(source => `<a href="${safeLink(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join("");
+      };
+      const bindFilters = () => {
+        $$('[data-type]').forEach(button => button.addEventListener("click", () => {
+          const key = button.dataset.type;
+          if (state.types.has(key)) state.types.delete(key); else state.types.add(key);
+          button.setAttribute("aria-pressed", String(state.types.has(key)));
+          render();
+        }));
+        $$('[data-feature]').forEach(button => button.addEventListener("click", () => {
+          const key = button.dataset.feature;
+          if (state.features.has(key)) state.features.delete(key); else state.features.add(key);
+          button.setAttribute("aria-pressed", String(state.features.has(key)));
+          render();
+        }));
+        $("#search").addEventListener("input", event => { state.query = event.target.value.trim().toLocaleLowerCase(); render(); });
+        $("#clear-filters").addEventListener("click", () => {
+          state.types.clear(); state.features.clear(); state.query = ""; $("#search").value = "";
+          $$('[data-type],[data-feature]').forEach(button => button.setAttribute("aria-pressed", "false")); render();
+        });
+      };
+      const load = async () => {
+        try {
+          const response = await fetch("./facilities.json", { cache: "no-cache" });
+          if (!response.ok) throw new Error(`Directory data returned ${response.status}`);
+          const data = await response.json();
+          state.all = data.facilities || [];
+          $("#snapshot-label").textContent = `Research snapshot · ${dateText(data.retrieved_on)}`;
+          $("#footer-date").textContent = dateText(data.retrieved_on);
+          $("#map-note").textContent = data.map_note || "Map pins are approximate address matches from OpenStreetMap.";
+          updateFilterCounts(); bindFilters(); initMap(); render();
+          renderResources(data.navigation_resources || []); renderGuides(data.source_guides || []);
+          document.documentElement.dataset.ready = "true";
+        } catch (error) {
+          $("#result-count").textContent = "Directory data could not be loaded";
+          $("#result-caption").textContent = error.message;
+          $("#facility-list").innerHTML = `<div class="empty-state"><strong>We couldn’t load the research snapshot.</strong>Try refreshing. If the problem continues, check the site’s data file.</div>`;
+          $("#map-status").textContent = "Data unavailable";
+        }
+      };
+      load();
+    })();
+  </script>
+</body>
+</html>
