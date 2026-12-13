@@ -77,9 +77,24 @@ def supported_claim(value: Any) -> str | None:
     return value.strip()
 
 
+def unique_terms(values: list[str], *, exclude: str = "") -> list[str]:
+    seen = {exclude.strip().casefold()}
+    terms = []
+    for value in values:
+        if not isinstance(value, str):
+            continue
+        term = value.strip()
+        key = term.casefold()
+        if key not in seen:
+            seen.add(key)
+            terms.append(term)
+    return terms
+
+
 def make_record(*, identifier: str, name: str, kind: str, category: str,
                 care_label: str, address: str | None, phone: str | None,
                 sources: list[dict[str, Any]], care_types: list[str] | None = None,
+                aliases: list[str] | None = None, features: list[str] | None = None,
                 memory: Any = None, end_of_life: Any = None, services: Any = None,
                 price: Any = None, capacity: Any = None, notes: Any = None,
                 registry_notes: Any = None, operator: Any = None,
@@ -90,6 +105,8 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
     record = {
         "id": identifier,
         "name": name,
+        "aliases": unique_terms(aliases or [], exclude=name),
+        "features": unique_terms(features or []),
         "category": category,
         "category_label": care_label,
         "record_type": kind,
@@ -133,7 +150,7 @@ def main() -> None:
     records: list[dict[str, Any]] = []
 
     for item in pch_doc["facilities"]:
-        profile = private_by_registry.get(item["id"])
+        profile = private_by_registry.get(item["id"], {})
         if profile:
             used_private_ids.add(profile["id"])
         loc = item.get("location", {})
@@ -148,6 +165,9 @@ def main() -> None:
             identifier=item["id"], name=item["name"], kind="licensed_personal_care_home",
             category="private", care_label="Licensed personal care home · private setting",
             address=addr, phone=contact.get("phone_as_published"), sources=sources,
+            aliases=[*(item.get("aliases") or []), *(profile.get("aliases") or []),
+                     *([profile["name"]] if profile else [])],
+            features=[*(item.get("features") or []), *(profile.get("features") or [])],
             care_types=profile.get("care_type", []) if profile else ["Licensed personal care home"],
             memory=profile.get("memory_care") if profile else options.get("memory_or_dementia_care"),
             end_of_life=profile.get("palliative_end_of_life") if profile else options.get("palliative_or_end_of_life_care"),
@@ -166,6 +186,8 @@ def main() -> None:
             identifier=item["id"], name=item["name"], kind=item.get("record_type", "special_care_home"),
             category=category, care_label=label, address=item.get("address"), phone=item.get("phone"),
             sources=normalize_sources(item, "public"),
+            aliases=item.get("aliases"),
+            features=[*(item.get("features") or []), *(item.get("specialized_bed_types") or [])],
             care_types=[item.get("record_type", "Special care home")],
             memory=item.get("memory_dementia"), end_of_life=item.get("palliative_end_of_life"),
             services=item.get("services"), capacity=item.get("beds"), notes=item.get("notes"),
@@ -180,6 +202,7 @@ def main() -> None:
             identifier=item["id"], name=item["name"], kind=item.get("record_type", "private_senior_residence"),
             category="private", care_label="Private senior residence",
             address=item.get("address"), phone=item.get("contact"), sources=normalize_sources(item, "private"),
+            aliases=item.get("aliases"), features=item.get("features"),
             care_types=item.get("care_type", []), memory=item.get("memory_care"),
             end_of_life=item.get("palliative_end_of_life"), services=item.get("services"),
             price=item.get("price"), notes=item.get("notes"), operator=item.get("operator"),
@@ -190,6 +213,7 @@ def main() -> None:
             identifier=item["id"], name=item["name"], kind="residential_hospice",
             category="community", care_label="Residential hospice · community program",
             address=item.get("address"), phone=item.get("phone"), sources=normalize_sources(item, "public"),
+            aliases=item.get("aliases"), features=item.get("features"),
             care_types=[item.get("program_type", "Residential hospice")],
             end_of_life="Residential hospice with documented palliative-care beds.",
             capacity=item.get("beds"), parent_facility_id=item.get("parent_facility_id"),

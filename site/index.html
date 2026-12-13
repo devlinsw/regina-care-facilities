@@ -285,16 +285,17 @@
           </div>
           <label class="searchbox">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.1 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <input id="search" type="search" placeholder="Search name, address, or care type" autocomplete="off" aria-label="Search care options">
+            <input id="search" type="search" placeholder="Search names, addresses, care types, or services" autocomplete="off" aria-label="Search care options">
           </label>
+          <button class="clear-button" id="clear-search" type="button">Clear search</button>
           <button class="clear-button" id="clear-filters" type="button">Clear filters</button>
         </div>
         <p class="filter-explainer">Support chips show only records with a source-backed positive mention. Missing from a result means “not confirmed here,” not “not offered.”</p>
       </div>
 
       <div class="results-head">
-        <div><h2 id="result-count">Loading care options…</h2><p id="result-caption">Map pins are approximate address matches; exactness varies by location.</p></div>
-        <div class="map-count" id="map-count" aria-live="polite"></div>
+        <div><h2 id="result-count" aria-live="polite" aria-atomic="true">Loading care options…</h2><p id="result-caption">Map pins are approximate address matches; exactness varies by location.</p></div>
+        <div class="map-count" id="map-count"></div>
       </div>
 
       <div class="directory-grid">
@@ -311,7 +312,7 @@
         </section>
         <section class="listing-panel" aria-label="Filtered care option listings">
           <div class="list-top"><strong>Care options</strong><span id="list-count">Loading…</span></div>
-          <div class="facility-list" id="facility-list" aria-live="polite"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
+          <div class="facility-list" id="facility-list"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
         </section>
       </div>
     </section>
@@ -353,7 +354,7 @@
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script>
     (() => {
-      const state = { all: [], types: new Set(), features: new Set(), query: "", map: null, cluster: null, markers: new Map() };
+      const state = { all: [], searchIndex: new Map(), types: new Set(), features: new Set(), query: "", map: null, cluster: null, markers: new Map() };
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -413,15 +414,20 @@
         const mapLink = item.coordinates ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer">Open map ↗</a>` : "";
         return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3>${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item)}</article>`;
       };
+      const normalizeSearch = value => value.normalize("NFC").toLowerCase()
+        .replace(/['’]/g, "").replace(/[\p{Dash_Punctuation}−_,/]+/gu, " ")
+        .replace(/\s+/g, " ").trim();
+      const searchableValues = item => [
+        item.name, ...toList(item.aliases),
+        typeof item.address === "string" ? item.address.replace(/\s+\([^()]*\)\.?\s*$/, "") : null,
+        item.category_label, typeName(item.category), ...toList(item.care_types),
+        ...toList(item.features), ...toList(item.services),
+      ].filter(value => typeof value === "string").map(normalizeSearch).filter(Boolean);
       const currentItems = () => state.all.filter(item => {
         if (state.types.size && !state.types.has(item.category)) return false;
         if (state.features.has("memory") && !item.has_memory_support_evidence) return false;
         if (state.features.has("palliative") && !item.has_end_of_life_evidence) return false;
-        if (state.query) {
-          const text = [item.name, item.address, item.category_label, ...(item.care_types || [])].join(" ").toLocaleLowerCase();
-          if (!text.includes(state.query)) return false;
-        }
-        return true;
+        return !state.query || state.searchIndex.get(item.id).some(value => value.includes(state.query));
       });
       const updateFilterCounts = () => {
         const counts = { public: 0, private: 0, unclear: 0, community: 0, memory: 0, palliative: 0 };
@@ -466,7 +472,6 @@
         }
         if (points.length) state.map.fitBounds(L.latLngBounds(points), { padding: [25, 25], maxZoom: 12, animate: false });
         $("#map-status").textContent = `${points.length} of ${items.length} results mapped`;
-        $("#map-count").textContent = `${points.length} of ${items.length} shown have map pins`;
         window.setTimeout(() => state.map && state.map.invalidateSize(), 120);
       };
       const focusCard = (id) => {
@@ -477,10 +482,18 @@
       const render = () => {
         const items = currentItems();
         const list = $("#facility-list");
-        list.innerHTML = items.length ? items.map(renderCard).join("") : `<div class="empty-state"><strong>No matches in this snapshot.</strong>Clear a filter or try a broader search. Capability filters show documented mentions only.</div>`;
-        $("#result-count").textContent = `${items.length} ${items.length === 1 ? "care option" : "care options"}`;
-        $("#result-caption").textContent = state.types.size || state.features.size || state.query ? "Filtered from the current research snapshot." : "Select a map pin or listing to explore source-backed details.";
+        const hasFilters = state.types.size > 0 || state.features.size > 0;
+        const emptyHint = state.query
+          ? (hasFilters ? "Try a broader search or clear a filter." : "Try a broader search.")
+          : (hasFilters ? "Clear a filter." : "");
+        list.innerHTML = items.length ? items.map(renderCard).join("") : `<div class="empty-state"><strong>No matches in this snapshot.</strong>${emptyHint}</div>`;
+        const count = `${items.length} ${items.length === 1 ? "care option" : "care options"}`;
+        const resultCount = $("#result-count");
+        if (resultCount.textContent !== count) resultCount.textContent = count;
+        $("#result-caption").textContent = hasFilters || state.query ? "Filtered from the current research snapshot." : "Select a map pin or listing to explore source-backed details.";
         $("#list-count").textContent = `${items.length} shown`;
+        const mapped = items.filter(item => item.coordinates).length;
+        $("#map-count").textContent = `${mapped} of ${items.length} shown have map pins`;
         drawMarkers(items);
       };
       const renderResources = (resources) => {
@@ -509,9 +522,16 @@
           button.setAttribute("aria-pressed", String(state.features.has(key)));
           render();
         }));
-        $("#search").addEventListener("input", event => { state.query = event.target.value.trim().toLocaleLowerCase(); render(); });
+        const search = $("#search");
+        const updateSearch = () => { state.query = normalizeSearch(search.value); render(); };
+        search.addEventListener("input", updateSearch);
+        $("#clear-search").addEventListener("click", () => {
+          search.value = "";
+          search.focus();
+          updateSearch();
+        });
         $("#clear-filters").addEventListener("click", () => {
-          state.types.clear(); state.features.clear(); state.query = ""; $("#search").value = "";
+          state.types.clear(); state.features.clear(); state.query = ""; search.value = "";
           $$('[data-type],[data-feature]').forEach(button => button.setAttribute("aria-pressed", "false")); render();
         });
       };
@@ -521,10 +541,13 @@
           if (!response.ok) throw new Error(`Directory data returned ${response.status}`);
           const data = await response.json();
           state.all = data.facilities || [];
+          state.searchIndex = new Map(state.all.map(item => [item.id, searchableValues(item)]));
           $("#snapshot-label").textContent = `Research snapshot · ${dateText(data.retrieved_on)}`;
           $("#footer-date").textContent = dateText(data.retrieved_on);
           $("#map-note").textContent = data.map_note || "Map pins are approximate address matches from OpenStreetMap.";
-          updateFilterCounts(); bindFilters(); initMap(); render();
+          updateFilterCounts(); bindFilters(); initMap();
+          state.query = normalizeSearch($("#search").value);
+          render();
           renderResources(data.navigation_resources || []); renderGuides(data.source_guides || []);
           document.documentElement.dataset.ready = "true";
         } catch (error) {

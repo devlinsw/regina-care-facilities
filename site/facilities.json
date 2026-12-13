@@ -12,6 +12,8 @@
     {
       "id": "sk-pch-8401",
       "name": "Albert Park Senior Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -59,6 +61,8 @@
     {
       "id": "sk-pch-9113",
       "name": "Allegro Seniors Home Incorporated",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -106,6 +110,8 @@
     {
       "id": "sk-pch-9230",
       "name": "AMA Ventures Inc.",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -153,6 +159,8 @@
     {
       "id": "sk-pch-7792",
       "name": "Arbor Oaks Manor",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -200,6 +208,14 @@
     {
       "id": "sk-pch-9224",
       "name": "Archangels Personal Care Home",
+      "aliases": [],
+      "features": [
+        "mechanical-lift transfers",
+        "catheter care",
+        "oxygen",
+        "wound care",
+        "glucose monitoring"
+      ],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -279,6 +295,8 @@
     {
       "id": "sk-pch-8389",
       "name": "Ashton Manor",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -326,6 +344,8 @@
     {
       "id": "sk-pch-8422",
       "name": "Autumn Personal Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -373,6 +393,8 @@
     {
       "id": "sk-pch-8365",
       "name": "Bethel Manor",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -420,6 +442,8 @@
     {
       "id": "private-broadway-terrace",
       "name": "Broadway Terrace",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Private senior residence",
       "record_type": "supplemental_private_senior_residence",
@@ -483,6 +507,8 @@
     {
       "id": "sk-pch-8377",
       "name": "Campbell Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -520,6 +546,8 @@
     {
       "id": "sk-pch-8397",
       "name": "Casabella Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -567,6 +595,8 @@
     {
       "id": "sk-pch-8203",
       "name": "Cherished Hearts Personal Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -614,6 +644,8 @@
     {
       "id": "sk-pch-8457",
       "name": "College Park II Retirement Residence",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -687,6 +719,8 @@
     {
       "id": "private-college-park-retirement-residence-college-park-i",
       "name": "College Park Retirement Residence (College Park I)",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Private senior residence",
       "record_type": "supplemental_private_senior_residence",
@@ -750,6 +784,8 @@
     {
       "id": "sk-pch-8077",
       "name": "Courtesy Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -797,6 +833,8 @@
     {
       "id": "sk-pch-8347",
       "name": "Dunsmore Villa",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -844,6 +882,8 @@
     {
       "id": "sk-pch-9238",
       "name": "Everkind Care Home Incorporated",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -891,6 +931,8 @@
     {
       "id": "sk-pch-9020",
       "name": "Four Seasons Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -938,6 +980,8 @@
     {
       "id": "sk-pch-9188",
       "name": "Gardiner Point Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -985,6 +1029,8 @@
     {
       "id": "sk-pch-9015",
       "name": "Golden Heart",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1032,6 +1078,8 @@
     {
       "id": "sk-pch-9093",
       "name": "Green Falls Landing",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1117,6 +1165,8 @@
     {
       "id": "sk-pch-9090",
       "name": "Harbour Landing Village",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1197,6 +1247,10 @@
     {
       "id": "sha-harmony-meadows",
       "name": "Harmony Meadows Special Care Home",
+      "aliases": [
+        "Brightwater Capital Crossing Senior Living"
+      ],
+      "features": [],
       "category": "public",
       "category_label": "Public special care home",
       "record_type": "special_care_home",
@@ -1261,6 +1315,10 @@
     {
       "id": "sk-pch-7960",
       "name": "Harvest Haven",
+      "aliases": [],
+      "features": [
+        "hospital bed"
+      ],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1322,6 +1380,10 @@
     {
       "id": "sk-pch-9237",
       "name": "Helping Hands Personal Care Home Limited",
+      "aliases": [
+        "Helping Hands Personal Care Home"
+      ],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1395,6 +1457,8 @@
     {
       "id": "sk-pch-8230",
       "name": "Highland Park Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1442,6 +1506,8 @@
     {
       "id": "sk-pch-8026",
       "name": "Hope & Charity Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1489,6 +1555,8 @@
     {
       "id": "sk-pch-3735",
       "name": "It's Home At Kathy's",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1526,6 +1594,8 @@
     {
       "id": "sk-pch-9220",
       "name": "J and C Personal Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1573,6 +1643,8 @@
     {
       "id": "sk-pch-9131",
       "name": "J and C Personal Care Home Green Water Dr.",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1620,6 +1692,8 @@
     {
       "id": "sk-pch-9103",
       "name": "JD and C Care Home, Inc.",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1667,6 +1741,8 @@
     {
       "id": "sk-pch-8341",
       "name": "Joyti Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1714,6 +1790,8 @@
     {
       "id": "sk-pch-8386",
       "name": "Kennedy Manor Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1761,6 +1839,8 @@
     {
       "id": "sk-pch-8430",
       "name": "Kozy Korner Personal Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1798,6 +1878,8 @@
     {
       "id": "sk-pch-9167",
       "name": "L & S Lifestyle Support Inc.",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1845,6 +1927,8 @@
     {
       "id": "sk-pch-9112",
       "name": "Lilian Valley Retirement Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1892,6 +1976,8 @@
     {
       "id": "sk-pch-8395",
       "name": "Majestic Manor Personal Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1939,6 +2025,8 @@
     {
       "id": "sk-pch-8374",
       "name": "Marie Manor",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -1976,6 +2064,8 @@
     {
       "id": "sk-pch-8456",
       "name": "McMurchy Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -2023,6 +2113,8 @@
     {
       "id": "private-mutchmor-lodge",
       "name": "Mutchmor Lodge",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Private senior residence",
       "record_type": "supplemental_private_senior_residence",
@@ -2111,6 +2203,8 @@
     {
       "id": "sk-pch-9082",
       "name": "Noonan Villa",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -2158,6 +2252,8 @@
     {
       "id": "sk-pch-9017",
       "name": "Parliament Place Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -2205,6 +2301,8 @@
     {
       "id": "sk-pch-9126",
       "name": "Queen City Manor",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -2252,6 +2350,8 @@
     {
       "id": "private-queen-victoria-estates",
       "name": "Queen Victoria Estates",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Private senior residence",
       "record_type": "supplemental_private_senior_residence",
@@ -2307,6 +2407,8 @@
     {
       "id": "quappelle-house",
       "name": "Qu’Appelle House",
+      "aliases": [],
+      "features": [],
       "category": "unclear",
       "category_label": "Special care home · funding details to confirm",
       "record_type": "special_care_home_and_assisted_living",
@@ -2390,6 +2492,8 @@
     {
       "id": "regina-lutheran-home",
       "name": "Regina Lutheran Home (Eden Care Community)",
+      "aliases": [],
+      "features": [],
       "category": "public",
       "category_label": "Public special care home",
       "record_type": "special_care_home",
@@ -2460,6 +2564,12 @@
     {
       "id": "sha-regina-pioneer-village",
       "name": "Regina Pioneer Village",
+      "aliases": [],
+      "features": [
+        "Dementia Unit",
+        "Complex Behavioural Unit",
+        "Mental Health Unit"
+      ],
       "category": "public",
       "category_label": "Public special care home",
       "record_type": "special_care_home",
@@ -2542,6 +2652,8 @@
     {
       "id": "regina-wascana-grace-hospice",
       "name": "Regina Wascana Grace Hospice",
+      "aliases": [],
+      "features": [],
       "category": "community",
       "category_label": "Residential hospice · community program",
       "record_type": "residential_hospice",
@@ -2589,6 +2701,8 @@
     {
       "id": "sk-pch-9233",
       "name": "Rise Again 3",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -2669,6 +2783,8 @@
     {
       "id": "sha-riverbend",
       "name": "Riverbend Special Care Home",
+      "aliases": [],
+      "features": [],
       "category": "public",
       "category_label": "Public special care home",
       "record_type": "special_care_home",
@@ -2724,6 +2840,8 @@
     {
       "id": "sk-pch-9201",
       "name": "Royal Oaks Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -2771,6 +2889,8 @@
     {
       "id": "santa-maria-senior-citizens-home",
       "name": "Santa Maria Senior Citizens Home",
+      "aliases": [],
+      "features": [],
       "category": "public",
       "category_label": "Public special care home",
       "record_type": "special_care_home",
@@ -2866,6 +2986,8 @@
     {
       "id": "sha-elmview",
       "name": "Saskatchewan Health Authority Elmview Special Care Home",
+      "aliases": [],
+      "features": [],
       "category": "public",
       "category_label": "Public special care home",
       "record_type": "special_care_home",
@@ -2931,6 +3053,8 @@
     {
       "id": "sha-parkside",
       "name": "Saskatchewan Health Authority Parkside Special Care Home",
+      "aliases": [],
+      "features": [],
       "category": "public",
       "category_label": "Public special care home",
       "record_type": "special_care_home",
@@ -3012,6 +3136,8 @@
     {
       "id": "sha-sunset",
       "name": "Saskatchewan Health Authority Sunset Special Care Home",
+      "aliases": [],
+      "features": [],
       "category": "public",
       "category_label": "Public special care home",
       "record_type": "special_care_home",
@@ -3077,6 +3203,8 @@
     {
       "id": "sk-pch-8291",
       "name": "Selo Gardens Personal Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -3124,6 +3252,8 @@
     {
       "id": "sk-pch-9035",
       "name": "Shady Pines Personal Care Home",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -3161,6 +3291,8 @@
     {
       "id": "sk-pch-8477",
       "name": "Spruce Lane",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -3198,6 +3330,8 @@
     {
       "id": "private-the-bentley-hillsdale",
       "name": "The Bentley Hillsdale",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Private senior residence",
       "record_type": "supplemental_private_senior_residence",
@@ -3263,6 +3397,8 @@
     {
       "id": "sk-pch-9229",
       "name": "The Victorian",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -3310,6 +3446,8 @@
     {
       "id": "private-the-williston-harbour-landing",
       "name": "The Williston — Harbour Landing",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Private senior residence",
       "record_type": "supplemental_private_senior_residence",
@@ -3388,6 +3526,10 @@
     {
       "id": "sk-pch-9118",
       "name": "Trinity Manor at Westerra Inc.",
+      "aliases": [
+        "Trinity Manor at Westerra"
+      ],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -3467,6 +3609,8 @@
     {
       "id": "private-venvi-marian-chateau",
       "name": "Venvi Marian Chateau",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Private senior residence",
       "record_type": "supplemental_private_senior_residence",
@@ -3532,6 +3676,8 @@
     {
       "id": "private-venvi-renaissance",
       "name": "Venvi Renaissance",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Private senior residence",
       "record_type": "supplemental_private_senior_residence",
@@ -3597,6 +3743,8 @@
     {
       "id": "sk-pch-8221",
       "name": "Victoria Park Personal Care Community",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -3676,6 +3824,8 @@
     {
       "id": "sk-pch-8289",
       "name": "Walsh Acres Manor Ltd.",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -3723,6 +3873,8 @@
     {
       "id": "sk-pch-9234",
       "name": "Westhill Manor",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -3770,6 +3922,8 @@
     {
       "id": "sk-pch-9058",
       "name": "Westminster Care Home Ltd.",
+      "aliases": [],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
@@ -3817,6 +3971,8 @@
     {
       "id": "william-booth-special-care-home",
       "name": "William Booth Special Care Home",
+      "aliases": [],
+      "features": [],
       "category": "public",
       "category_label": "Public special care home",
       "record_type": "special_care_home",
@@ -3896,6 +4052,10 @@
     {
       "id": "sk-pch-8399",
       "name": "Wintergreene Development Corporation",
+      "aliases": [
+        "Wintergreene Estates Retirement Residence"
+      ],
+      "features": [],
       "category": "private",
       "category_label": "Licensed personal care home · private setting",
       "record_type": "licensed_personal_care_home",
