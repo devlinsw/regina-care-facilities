@@ -1,17 +1,49 @@
 #!/usr/bin/env python3
-"""Validate the generated public directory snapshot before local checks/deploy."""
+"""Validate the generated v1 directory against the local research snapshots."""
 from __future__ import annotations
 
+import argparse
+from collections import Counter
+from datetime import date
 import json
 import re
 from datetime import date
 from pathlib import Path
+import re
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "site" / "facilities.json"
+SNAPSHOTS = (
+    "licensed-personal-care-homes.json",
+    "public-special-care-homes.json",
+    "private-senior-residences.json",
+    "care-navigation-resources.json",
+)
+GEOCODES = "osm-geocodes.json"
+CATEGORIES = {"private", "public", "unclear", "community"}
+HELPING_HANDS = "sk-pch-9237"
+QUEEN_VICTORIA = "private-queen-victoria-estates"
+ADMISSION = "saskatchewan-special-care-home-admission"
+HOSPICE = "regina-wascana-grace-hospice"
+WILLISTON = "private-the-williston-harbour-landing"
+STATUS_CLAIMS = {
+    HELPING_HANDS: ("https://helpinghandscarehome.ca/", "We now have a vacancy for an individual or a couple."),
+    QUEEN_VICTORIA: (
+        "https://www.atriaretirement.ca/en/senior-living-communities/saskatchewan",
+        "Waitlist starting at $2,945 / month",
+    ),
+}
+MEMORY_QUALIFIER = "Operator says it provides memory care; dementia-specific provision is not stated in the cited text."
+VACANCY_CAVEAT = "Vacancy information is the operator’s page statement, not independently confirmed."
+WAITLIST_CAVEAT = "A wait list may apply when no bed is immediately available."
+PRICE = (
+    "Waitlist: studio starting at $2,945/month; two-bedroom starting at $5,495/month. "
+    "Rates exclude care and medication-management services."
+)
 
 
-def require(condition: bool, message: str) -> None:
+def require(condition, message):
     if not condition:
         raise SystemExit(f"FAIL: {message}")
 
