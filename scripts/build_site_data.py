@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from validate_site_data import validate_navigation, validate_reports, validate_sources
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SITE = ROOT / "site"
@@ -38,12 +40,14 @@ def clean_map_query(address: str | None, name: str) -> str | None:
     return text
 
 
-def normalize_sources(record: dict[str, Any], kind: str) -> list[dict[str, Any]]:
-    raw = record.get("sources") if kind == "private" else record.get("source_refs")
-    if kind == "pch":
-        raw = record.get("sources", [])
+def normalize_evidence(record: dict[str, Any], kind: str) -> dict[str, Any]:
+    raw = record.get("source_refs" if kind == "public" else "sources", []) or []
+    source_ids = validate_sources(raw, record["id"])
+    reports = record.get("availability_reports", [])
+    validate_reports(reports, source_ids, record["id"])
+    qualified = {ref: f"{kind}:{record['id']}:{ref}" for ref in source_ids}
     result = []
-    for source in raw or []:
+    for source in raw:
         if kind == "pch":
             result.append({
                 "name": source.get("source_name", "Saskatchewan Personal Care Homes Registry"),
@@ -62,7 +66,16 @@ def normalize_sources(record: dict[str, Any], kind: str) -> list[dict[str, Any]]
                 "evidence_excerpt": source.get("evidence_excerpt"),
                 "source_type": source.get("source_type", "official_or_unspecified"),
             })
-    return result
+        if "id" in source:
+            result[-1]["id"] = qualified[source["id"]]
+    return {
+        "sources": result,
+        "availability_reports": [
+            {**report, "source_refs": [qualified[ref] for ref in report["source_refs"]]}
+            if "source_refs" in report else report
+            for report in reports
+        ],
+    }
 
 
 def supported_claim(value: Any) -> str | None:
@@ -79,7 +92,8 @@ def supported_claim(value: Any) -> str | None:
 
 def make_record(*, identifier: str, name: str, kind: str, category: str,
                 care_label: str, address: str | None, phone: str | None,
-                sources: list[dict[str, Any]], care_types: list[str] | None = None,
+                sources: list[dict[str, Any]], availability_reports: list[dict[str, Any]],
+                care_types: list[str] | None = None,
                 memory: Any = None, end_of_life: Any = None, services: Any = None,
                 price: Any = None, capacity: Any = None, notes: Any = None,
                 registry_notes: Any = None, operator: Any = None,
@@ -113,6 +127,8 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
         "sources": sources,
         "coordinates": None,
     }
+    if availability_reports:
+        record["availability_reports"] = availability_reports
     return record
 
 
@@ -121,6 +137,8 @@ def main() -> None:
     public_doc = load("public-special-care-homes.json")
     private_doc = load("private-senior-residences.json")
     nav_doc = load("care-navigation-resources.json")
+    for resource in nav_doc["resources"]:
+        validate_navigation(resource)
     geocode_file = DATA / "osm-geocodes.json"
     geocodes = json.loads(geocode_file.read_text(encoding="utf-8")) if geocode_file.exists() else {}
 
@@ -141,13 +159,14 @@ def main() -> None:
         contact = item.get("contact", {})
         registry = item.get("registry", {})
         options = item.get("care_options", {})
-        sources = normalize_sources(item, "pch")
+        evidence = normalize_evidence(item, "pch")
         if profile:
-            sources.extend(normalize_sources(profile, "private"))
+            for key, values in normalize_evidence(profile, "private").items():
+                evidence[key].extend(values)
         records.append(make_record(
             identifier=item["id"], name=item["name"], kind="licensed_personal_care_home",
             category="private", care_label="Licensed personal care home · private setting",
-            address=addr, phone=contact.get("phone_as_published"), sources=sources,
+            address=addr, phone=contact.get("phone_as_published"), **evidence,
             care_types=profile.get("care_type", []) if profile else ["Licensed personal care home"],
             memory=profile.get("memory_care") if profile else options.get("memory_or_dementia_care"),
             end_of_life=profile.get("palliative_end_of_life") if profile else options.get("palliative_or_end_of_life_care"),
@@ -165,7 +184,7 @@ def main() -> None:
         records.append(make_record(
             identifier=item["id"], name=item["name"], kind=item.get("record_type", "special_care_home"),
             category=category, care_label=label, address=item.get("address"), phone=item.get("phone"),
-            sources=normalize_sources(item, "public"),
+            **normalize_evidence(item, "public"),
             care_types=[item.get("record_type", "Special care home")],
             memory=item.get("memory_dementia"), end_of_life=item.get("palliative_end_of_life"),
             services=item.get("services"), capacity=item.get("beds"), notes=item.get("notes"),
@@ -179,7 +198,7 @@ def main() -> None:
         records.append(make_record(
             identifier=item["id"], name=item["name"], kind=item.get("record_type", "private_senior_residence"),
             category="private", care_label="Private senior residence",
-            address=item.get("address"), phone=item.get("contact"), sources=normalize_sources(item, "private"),
+            address=item.get("address"), phone=item.get("contact"), **normalize_evidence(item, "private"),
             care_types=item.get("care_type", []), memory=item.get("memory_care"),
             end_of_life=item.get("palliative_end_of_life"), services=item.get("services"),
             price=item.get("price"), notes=item.get("notes"), operator=item.get("operator"),
@@ -189,7 +208,7 @@ def main() -> None:
         records.append(make_record(
             identifier=item["id"], name=item["name"], kind="residential_hospice",
             category="community", care_label="Residential hospice · community program",
-            address=item.get("address"), phone=item.get("phone"), sources=normalize_sources(item, "public"),
+            address=item.get("address"), phone=item.get("phone"), **normalize_evidence(item, "public"),
             care_types=[item.get("program_type", "Residential hospice")],
             end_of_life="Residential hospice with documented palliative-care beds.",
             capacity=item.get("beds"), parent_facility_id=item.get("parent_facility_id"),
