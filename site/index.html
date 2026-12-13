@@ -138,6 +138,12 @@
     .source-item:last-child { border-bottom: 0; }
     .source-item a { display: inline-block; margin-bottom: 3px; font-size: 11px; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 2px; }
     .source-meta { margin: 0 0 5px; color: #8190a0; font-size: 10px; }
+    .availability-report { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 12px; }
+    .availability-report p { margin: 0 0 5px; }
+    .availability-report p:last-child { margin-bottom: 0; }
+    .availability-citation { display: block; overflow-wrap: anywhere; }
+    .availability-citation time { white-space: nowrap; }
+    .resource-card .availability-citation a { display: inline; }
     .source-item blockquote { margin: 5px 0 0; padding-left: 10px; border-left: 2px solid #d9e8ed; color: #607286; font-size: 11px; white-space: pre-wrap; }
     .claim-note { margin-top: 10px; padding: 9px 10px; border-radius: 9px; color: #637286; background: #f5f7f9; font-size: 10px; }
     .empty-state { padding: 35px 20px; color: var(--muted); text-align: center; font-size: 13px; }
@@ -363,6 +369,32 @@
       const typeLetter = (category) => ({ public: "S", private: "P", unclear: "?", community: "H" }[category] || "•");
       const typeClass = (category) => ({ public: "", private: "private", unclear: "unclear", community: "community" }[category] || "");
       const dateText = (date) => { if (!date) return "Date not recorded"; const d = new Date(`${date}T12:00:00Z`); return Number.isNaN(d.valueOf()) ? date : d.toLocaleDateString("en-CA", {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}); };
+      const dateLabel = (label, date) => {
+        if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) return "";
+        const day = new Date(`${date}T00:00:00Z`);
+        if (!Number.isFinite(day.valueOf()) || !day.getUTCFullYear() || day.toISOString().slice(0, 10) !== date) return "";
+        return `<time datetime="${date}">${label} ${escapeHtml(dateText(date))}</time>`;
+      };
+      const availabilityCaveat = "Availability can change. Confirm current details with the provider.";
+      const availabilityCitation = (source) => {
+        const name = escapeHtml(source?.name || source?.source_name || "Source unknown");
+        const href = safeLink(source?.url);
+        const title = href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${name} ↗</a>` : name;
+        return `<span class="availability-citation">${title} · ${dateLabel("Checked", source?.retrieved_on) || "Date checked unknown"}</span>`;
+      };
+      const availabilityReports = (item) => (item.availability_reports || []).filter(
+        report => typeof report?.text === "string" && report.text.trim()
+      );
+      const renderAvailability = (item, reports) => reports.map(report => {
+        const reported = dateLabel("Reported", report.reported_on);
+        const refs = report.source_refs?.length ? report.source_refs : [null];
+        const citations = refs.map(ref => availabilityCitation(
+          ref ? item.sources?.find(source => source.id === ref) : undefined
+        ));
+        const price = report.includes_published_price && item.price_as_published
+          ? `<p><strong>Price published:</strong> ${escapeHtml(item.price_as_published)}</p>` : "";
+        return `<div class="availability-report"><p><strong>${escapeHtml(report.text)}</strong></p>${price}${reported ? `<p>${reported}</p>` : ""}<p>${citations.join("")}</p><p>${availabilityCaveat}</p></div>`;
+      }).join("");
       const toList = (value) => Array.isArray(value) ? value : (value ? [value] : []);
       const formatCapacity = (value) => {
         if (value == null) return "";
@@ -380,16 +412,22 @@
         if (sourceType.includes("official")) return "Official source";
         return "Source record";
       };
-      const sourceDetails = (item) => {
+      const sourceDetails = (item, reports) => {
         const sources = item.sources || [];
         if (!sources.length) return "";
+        const availabilityRefs = new Set(reports.flatMap(report => report.source_refs || []));
         return `<details class="source-details"><summary>Evidence & sources (${sources.length})</summary>${sources.map(source => {
+          const isAvailability = availabilityRefs.has(source.id);
           const href = safeLink(source.url);
           const title = escapeHtml(source.name || source.supports || "Source");
-          return `<div class="source-item">${href ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : `<strong>${title}</strong>`}<p class="source-meta">${escapeHtml(sourceLabel(source))}${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}${source.supports ? ` · ${escapeHtml(source.supports)}` : ""}</p>${source.evidence_excerpt ? `<blockquote>${escapeHtml(source.evidence_excerpt)}</blockquote>` : ""}</div>`;
+          const heading = isAvailability ? availabilityCitation(source)
+            : href ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : `<strong>${title}</strong>`;
+          const date = !isAvailability && source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : "";
+          return `<div class="source-item">${heading}<p class="source-meta">${escapeHtml(sourceLabel(source))}${date}${source.supports ? ` · ${escapeHtml(source.supports)}` : ""}</p>${source.evidence_excerpt ? `<blockquote>${escapeHtml(source.evidence_excerpt)}</blockquote>` : ""}${isAvailability ? `<p class="source-meta">${availabilityCaveat}</p>` : ""}</div>`;
         }).join("")}</details>`;
       };
       const renderCard = (item) => {
+        const reports = availabilityReports(item);
         const address = item.address ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>${escapeHtml(item.address)}</p>` : "";
         const badges = [
           ...(item.has_memory_support_evidence ? [`<span class="mini-badge memory">Memory support noted</span>`] : []),
@@ -402,7 +440,7 @@
         if (item.end_of_life_evidence) summaryParts.push(`<strong>Palliative / end-of-life:</strong> ${escapeHtml(item.end_of_life_evidence)}`);
         if (item.services) summaryParts.push(`<strong>Services:</strong> ${escapeHtml(toList(item.services).slice(0, 3).join(" · "))}${toList(item.services).length > 3 ? " …" : ""}`);
         if (item.operator) summaryParts.push(`<strong>Operator / status:</strong> ${escapeHtml(item.operator)}`);
-        if (item.price_as_published) summaryParts.push(`<strong>Price published:</strong> ${escapeHtml(item.price_as_published)} <span>(confirm current rates and inclusions)</span>`);
+        if (item.price_as_published && !reports.some(report => report.includes_published_price)) summaryParts.push(`<strong>Price published:</strong> ${escapeHtml(item.price_as_published)} <span>(confirm current rates and inclusions)</span>`);
         if (item.capacity_as_published != null) summaryParts.push(`<span>${formatCapacity(item.capacity_as_published)}</span>`);
         if (item.admission_pathway) summaryParts.push(`<strong>Access:</strong> ${escapeHtml(item.admission_pathway)}`);
         if (item.registry_notes) summaryParts.push(`<strong>Registry notes:</strong> ${escapeHtml(item.registry_notes)}`);
@@ -412,7 +450,7 @@
         const summary = summaryParts.length ? `<p class="card-summary">${summaryParts.join("<br>")}</p>` : "";
         const phone = item.phone ? `<a href="tel:${escapeHtml(String(item.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(item.phone)}</a>` : "";
         const mapLink = item.coordinates ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer">Open map ↗</a>` : "";
-        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3>${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item)}</article>`;
+        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3>${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${renderAvailability(item, reports)}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item, reports)}</article>`;
       };
       const normalizeSearch = value => value.normalize("NFC").toLowerCase()
         .replace(/['’]/g, "").replace(/[\p{Dash_Punctuation}−_,/]+/gu, " ")
@@ -503,7 +541,11 @@
           const url = safeLink(source?.url);
           const phone = resource.phone ? `<a href="tel:${escapeHtml(String(resource.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(resource.phone)}</a>` : "";
           const fax = resource.fax ? `<span class="source-mini">Fax: ${escapeHtml(resource.fax)}</span>` : "";
-          return `<article class="resource-card"><h3>${escapeHtml(resource.name)}</h3><p>${escapeHtml(resource.service_description || resource.eligibility_or_access || "Confirm details with the care team.")}</p>${phone}${fax}${url ? `<span class="source-mini">Source: <a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.source_name || "Official information")} ↗</a>${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}</span>` : ""}</article>`;
+          const guidanceSource = resource.waitlist_source_ref
+            ? resource.source_refs?.find(entry => entry.id === resource.waitlist_source_ref) : undefined;
+          const guidance = resource.waitlist_guidance
+            ? `<p>${escapeHtml(resource.waitlist_guidance)} ${availabilityCitation(guidanceSource)}</p>` : "";
+          return `<article class="resource-card"><h3>${escapeHtml(resource.name)}</h3><p>${escapeHtml(resource.service_description || resource.eligibility_or_access || "Confirm details with the care team.")}</p>${guidance}${phone}${fax}${url ? `<span class="source-mini">Source: <a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.source_name || "Official information")} ↗</a>${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}</span>` : ""}</article>`;
         }).join("");
       };
       const renderGuides = (sources) => {
