@@ -207,13 +207,14 @@
       h1 { font-size: clamp(38px, 10vw, 44px); }
       .hero-copy > p { margin-top: 17px; font-size: 15px; }
       .mission-card { padding: 19px; }
-      .filter-shell { padding: 11px 0; }
+      .filter-shell { position: static; padding: 11px 0; }
       .filter-top { display: block; }
       .filter-top span { display: block; margin-top: 2px; }
       .filter-row { gap: 7px; }
-      .filter-group { flex-wrap: nowrap; width: 100%; overflow-x: auto; padding: 2px 1px 5px; scrollbar-width: thin; }
+      .filter-group { width: 100%; padding: 2px 1px 5px; }
       .filter-divider { display: none; }
-      .filter-chip { min-height: 44px; white-space: nowrap; padding: 5px 10px; }
+      .filter-chip { min-height: 44px; max-width: 100%; white-space: normal; padding: 5px 10px; }
+      .chip-count { flex-shrink: 0; }
       .searchbox { min-width: 0; flex-basis: 100%; }
       .searchbox input { height: 44px; }
       .clear-button { min-height: 44px; margin-left: auto; }
@@ -272,14 +273,14 @@
           <span>No filters selected shows every listing. Select chips to narrow results.</span>
         </div>
         <div class="filter-row" role="group" aria-label="Filter care options">
-          <div class="filter-group" aria-label="Care setting">
+          <div class="filter-group" role="group" aria-label="Care setting">
             <button class="filter-chip" type="button" data-type="public" aria-pressed="false">Public care <span class="chip-count" data-count="public">0</span></button>
             <button class="filter-chip" type="button" data-type="private" aria-pressed="false">Private / licensed <span class="chip-count" data-count="private">0</span></button>
             <button class="filter-chip" type="button" data-type="unclear" aria-pressed="false">Funding to confirm <span class="chip-count" data-count="unclear">0</span></button>
             <button class="filter-chip" type="button" data-type="community" aria-pressed="false">Hospice / community <span class="chip-count" data-count="community">0</span></button>
           </div>
           <span class="filter-divider" aria-hidden="true"></span>
-          <div class="filter-group" aria-label="Care support evidence">
+          <div class="filter-group" role="group" aria-label="Care support evidence">
             <button class="filter-chip" type="button" data-feature="memory" aria-pressed="false">Memory support noted <span class="chip-count" data-count="memory">0</span></button>
             <button class="filter-chip" type="button" data-feature="palliative" aria-pressed="false">Palliative / end-of-life noted <span class="chip-count" data-count="palliative">0</span></button>
           </div>
