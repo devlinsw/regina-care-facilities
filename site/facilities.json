@@ -1344,7 +1344,7 @@
       "has_memory_support_evidence": true,
       "has_end_of_life_evidence": false,
       "registry_notes": "Initial Licence April 1 2026",
-      "notes": "Registry and operator website list different Regina phone numbers; confirm which reaches the residence. Vacancy information is the operator’s page statement, not independently confirmed.",
+      "notes": "Registry and operator website list different Regina phone numbers; confirm which reaches the residence.",
       "parent_facility_id": null,
       "sources": [
         {
@@ -1372,12 +1372,13 @@
           "source_type": "official_facility_or_operator"
         },
         {
-          "name": "Official operator; claimed vacancy and a contact number.",
+          "name": "Helping Hands Care Group",
           "url": "https://helpinghandscarehome.ca/",
           "retrieved_on": "2026-11-25",
           "supports": "Official operator; claimed vacancy and a contact number.",
           "evidence_excerpt": "At our Regina Helping Hands Care Home, we have residents from 102 years old to their 70s. We are usually full – 10 out of 10! – based on exceptional service and staff. And over time, we know the more things change, the more they stay the same. We now have a vacancy for an individual or a couple. Please contact us to learn more.\n\nCall the Regina office for info or to arrange a tour\n306-545-7733",
-          "source_type": "official_facility_or_operator"
+          "source_type": "official_facility_or_operator",
+          "id": "private:private-helping-hands-personal-care-home:operator-vacancy"
         }
       ],
       "coordinates": {
@@ -1390,7 +1391,16 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 373423847
-      }
+      },
+      "availability_reports": [
+        {
+          "kind": "vacancy",
+          "text": "Reported vacancy for an individual or a couple. The report was not independently confirmed.",
+          "source_refs": [
+            "private:private-helping-hands-personal-care-home:operator-vacancy"
+          ]
+        }
+      ]
     },
     {
       "id": "sk-pch-8230",
@@ -2272,24 +2282,26 @@
       "has_memory_support_evidence": false,
       "has_end_of_life_evidence": false,
       "registry_notes": null,
-      "notes": "Current operator listing; availability not independently confirmed. The operator says residents needing personal assistance may hire third-party providers; that does not establish an in-house assisted-living or memory-care service.",
+      "notes": "The operator says residents needing personal assistance may hire third-party providers; that does not establish an in-house assisted-living or memory-care service.",
       "parent_facility_id": null,
       "sources": [
         {
-          "name": "Official operator listing; name, address, contact, care type, waitlist price.",
+          "name": "Atria Retirement Canada (Saskatchewan listing)",
           "url": "https://www.atriaretirement.ca/en/senior-living-communities/saskatchewan",
           "retrieved_on": "2026-11-25",
           "supports": "Official operator listing; name, address, contact, care type, waitlist price.",
           "evidence_excerpt": "Queen Victoria Estates\n\n  Waitlist starting at $2,945 / month\n\n  2025 Heseltine Rd\n  Regina, Saskatchewan S4V 2Z4\n\n  Phone [(306) 790-1900](tel:(306) 790-1900)\n\n  Level of Care Offered\n\n  - Independent Living",
-          "source_type": "official_facility_or_operator"
+          "source_type": "official_facility_or_operator",
+          "id": "private:private-queen-victoria-estates:saskatchewan-listing"
         },
         {
-          "name": "Official operator; unit prices, waitlist and care-service exclusions.",
+          "name": "Atria Retirement Canada (apartment details)",
           "url": "https://www.atriaretirement.ca/en/retirement-communities/atria-canada-queen-victoria-estates-regina-sk/senior-apartments",
           "retrieved_on": "2026-11-25",
           "supports": "Official operator; unit prices, waitlist and care-service exclusions.",
           "evidence_excerpt": "studio\n\n  Independent Living\n\n  Pricing starts at\n\n   $2,945 / month\n\n- Waitlist\n\n  2 bedroom\n\n  Independent Living\n\n  Pricing starts at\n\n   $5,495 / month\n\nSelect apartments only; subject to terms and conditions.\n\nAvailability of a specific apartment cannot be guaranteed prior to the time you make a deposit. Independent and assisted/supportive rental rates do not include care or medication management services and may exclude phone, cable or internet.",
-          "source_type": "official_facility_or_operator"
+          "source_type": "official_facility_or_operator",
+          "id": "private:private-queen-victoria-estates:apartment-details"
         }
       ],
       "coordinates": {
@@ -2302,7 +2314,18 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 249654305
-      }
+      },
+      "availability_reports": [
+        {
+          "kind": "waitlist",
+          "text": "Waitlist listed for select apartments. The estimated wait and whether families can join are unknown.",
+          "source_refs": [
+            "private:private-queen-victoria-estates:saskatchewan-listing",
+            "private:private-queen-victoria-estates:apartment-details"
+          ],
+          "includes_published_price": true
+        }
+      ]
     },
     {
       "id": "quappelle-house",
@@ -4014,7 +4037,7 @@
       "resource_type": "provincial admission and eligibility pathway",
       "city": "Regina (province-wide process)",
       "phone": null,
-      "service_description": "The Province directs families to contact SHA; an assessor/client-care coordinator reviews care needs and approves admission. A wait list may apply when no bed is immediately available.",
+      "service_description": "The Province directs families to contact SHA; an assessor/client-care coordinator reviews care needs and approves admission.",
       "eligibility_or_access": "Contact SHA for an assessment. The general pathway applies to special-care-home placements; independently marketed assisted-living suites may have separate terms.",
       "source_refs": [
         {
@@ -4028,9 +4051,13 @@
           "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
           "retrieved_on": "2026-11-25",
           "evidence_excerpt": "If a bed is not immediately available, you will be placed on a wait list.",
-          "supports": "Provincial wait-list guidance for special-care-home applicants."
+          "supports": "Provincial wait-list guidance for special-care-home applicants.",
+          "id": "provincial-waitlist",
+          "source_name": "Government of Saskatchewan"
         }
-      ]
+      ],
+      "waitlist_guidance": "A wait list may apply when no bed is immediately available. Confirm the current process with SHA.",
+      "waitlist_source_ref": "provincial-waitlist"
     }
   ],
   "source_guides": [
