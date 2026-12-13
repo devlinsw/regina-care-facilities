@@ -54,7 +54,7 @@ dangling registry cross-reference (exit 1) — FAIL: private-helping-hands-perso
 broken filter reset (exit 1)
 FAIL: Clear filters must reset search input
 Expected value: '<None>'
-Actual value: no-such-regina-record 
+Actual value: no-such-regina-record [trailing space]
 Call log:
   - LocatorAssertions.to_have_value with timeout 5000ms
   -   - waiting for get_by_role("searchbox")
