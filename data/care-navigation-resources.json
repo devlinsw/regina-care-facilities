@@ -42,7 +42,7 @@
       "resource_type": "provincial admission and eligibility pathway",
       "city": "Regina (province-wide process)",
       "phone": null,
-      "service_description": "The Province directs families to contact SHA; an assessor/client-care coordinator reviews care needs and approves admission. A wait list may apply when no bed is immediately available.",
+      "service_description": "The Province directs families to contact SHA; an assessor/client-care coordinator reviews care needs and approves admission.",
       "eligibility_or_access": "Contact SHA for an assessment. The general pathway applies to special-care-home placements; independently marketed assisted-living suites may have separate terms.",
       "source_refs": [
         {
@@ -56,9 +56,13 @@
           "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
           "retrieved_on": "2026-11-25",
           "evidence_excerpt": "If a bed is not immediately available, you will be placed on a wait list.",
-          "supports": "Provincial wait-list guidance for special-care-home applicants."
+          "supports": "Provincial wait-list guidance for special-care-home applicants.",
+          "id": "provincial-waitlist",
+          "source_name": "Government of Saskatchewan"
         }
-      ]
+      ],
+      "waitlist_guidance": "A wait list may apply when no bed is immediately available. Confirm the current process with SHA.",
+      "waitlist_source_ref": "provincial-waitlist"
     }
   ],
   "caveat": "These are service-navigation leads, not a bed-availability feed or eligibility decision. Confirm current contact and referral processes with the Saskatchewan Health Authority.",
