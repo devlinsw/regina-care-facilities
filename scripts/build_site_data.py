@@ -90,6 +90,20 @@ def supported_claim(value: Any) -> str | None:
     return value.strip()
 
 
+def unique_terms(values: list[str], *, exclude: str = "") -> list[str]:
+    seen = {exclude.strip().casefold()}
+    terms = []
+    for value in values:
+        if not isinstance(value, str):
+            continue
+        term = value.strip()
+        key = term.casefold()
+        if key not in seen:
+            seen.add(key)
+            terms.append(term)
+    return terms
+
+
 def make_record(*, identifier: str, name: str, kind: str, category: str,
                 care_label: str, address: str | None, phone: str | None,
                 sources: list[dict[str, Any]], availability_reports: list[dict[str, Any]],
@@ -104,6 +118,8 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
     record = {
         "id": identifier,
         "name": name,
+        "aliases": unique_terms(aliases or [], exclude=name),
+        "features": unique_terms(features or []),
         "category": category,
         "category_label": care_label,
         "record_type": kind,
@@ -151,7 +167,7 @@ def main() -> None:
     records: list[dict[str, Any]] = []
 
     for item in pch_doc["facilities"]:
-        profile = private_by_registry.get(item["id"])
+        profile = private_by_registry.get(item["id"], {})
         if profile:
             used_private_ids.add(profile["id"])
         loc = item.get("location", {})

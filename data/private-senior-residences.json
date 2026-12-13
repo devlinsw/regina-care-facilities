@@ -686,6 +686,7 @@
     },
     {
       "name": "Harvest Haven",
+      "features": ["hospital bed"],
       "address": "1150 Broadway Ave, Regina, SK S4P 4V3",
       "operator": "Eden Care Communities; Saskatchewan registry licensee: Broadway Terrace Inc.",
       "care_type": [
@@ -727,6 +728,7 @@
     },
     {
       "name": "Archangels Personal Care Home",
+      "features": ["mechanical-lift transfers", "catheter care", "oxygen", "wound care", "glucose monitoring"],
       "address": "5130 Aviator Place, Regina, SK S4W 0G6",
       "operator": "Saskatchewan registry licensee: Bujeau Family Foundation Inc.; facility name as listed in registry.",
       "care_type": [

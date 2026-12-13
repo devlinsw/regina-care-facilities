@@ -120,6 +120,17 @@ def main() -> None:
     source_count = 0
     for item in facilities:
         require(item.get("name") and item.get("category_label"), f"record {item['id']} needs a name and category")
+        for field in ("aliases", "features"):
+            terms = item.get(field)
+            label = f"{item['id']} {field}"
+            require(isinstance(terms, list), f"{label} must be an array")
+            require(all(isinstance(term, str) and term and term == term.strip() for term in terms),
+                    f"{label} must contain only nonempty trimmed strings")
+            normalized = {term.casefold() for term in terms}
+            require(len(normalized) == len(terms), f"{label} contains duplicates")
+            if field == "aliases":
+                require(item["name"].strip().casefold() not in normalized,
+                        f"{label} duplicates the canonical name")
         require(item["category"] in {"private", "public", "unclear", "community"}, f"invalid category for {item['id']}")
         require(isinstance(item.get("sources"), list) and item["sources"], f"record {item['id']} needs source evidence")
         require(item.get("has_memory_support_evidence") == bool(item.get("memory_support_evidence")), f"memory flag/evidence mismatch for {item['id']}")
