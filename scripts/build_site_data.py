@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Build the normalized, source-backed JSON consumed by the static directory."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from validate_site_data import validate_navigation, validate_reports, validate_sources
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+SITE = ROOT / "site"
+
+
+def load(name: str) -> dict[str, Any]:
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def clean_map_query(address: str | None, name: str) -> str | None:
+    if not address:
+        return None
+    if name == "The Williston — Harbour Landing" or address.lstrip().lower().startswith("the leasing centre"):
+        return None  # Published address is a leasing centre, not a verified residence location.
+    # Remove address annotations before the source's conflicting postal note.
+    text = address.split(" (", 1)[0].split(";", 1)[0]
+    text = re.sub(r",?\s*\d+(?:st|nd|rd|th)\s+and\s+\d+(?:st|nd|rd|th)\s+floor\b", ",", text, flags=re.I)
+    text = re.sub(r",?\s*\d+(?:st|nd|rd|th)\s+floor\b", ",", text, flags=re.I)
+    text = re.sub(r"^(?:\d+(?:st|nd|rd|th)\s+floor\s*[-,]?\s*)", "", text, flags=re.I)
+    text = re.sub(r"\s+", " ", text).strip(" ,")
+    if not text:
+        return None
+    if "regina" not in text.lower():
+        text += ", Regina, Saskatchewan"
+    elif "saskatchewan" not in text.lower() and not re.search(r"\bSK\b", text, flags=re.I):
+        text += ", Saskatchewan"
+    if "canada" not in text.lower():
+        text += ", Canada"
+    return text
+
+
+def normalize_evidence(record: dict[str, Any], kind: str) -> dict[str, Any]:
+    raw = record.get("source_refs" if kind == "public" else "sources", []) or []
+    source_ids = validate_sources(raw, record["id"])
+    reports = record.get("availability_reports", [])
+    validate_reports(reports, source_ids, record["id"])
+    qualified = {ref: f"{kind}:{record['id']}:{ref}" for ref in source_ids}
+    result = []
+    for source in raw:
+        if kind == "pch":
+            result.append({
+                "name": source.get("source_name", "Saskatchewan Personal Care Homes Registry"),
+                "url": source.get("url"),
+                "retrieved_on": source.get("retrieved_on"),
+                "supports": "Registry listing and published details",
+                "evidence_excerpt": source.get("evidence_excerpt"),
+                "source_type": "official_registry",
+            })
+        else:
+            result.append({
+                "name": source.get("source_name") or source.get("supports") or source.get("url", "Source"),
+                "url": source.get("url"),
+                "retrieved_on": source.get("retrieved_on"),
+                "supports": source.get("supports"),
+                "evidence_excerpt": source.get("evidence_excerpt"),
+                "source_type": source.get("source_type", "official_or_unspecified"),
+            })
+        if "id" in source:
+            result[-1]["id"] = qualified[source["id"]]
+    return {
+        "sources": result,
+        "availability_reports": [
+            {**report, "source_refs": [qualified[ref] for ref in report["source_refs"]]}
+            if "source_refs" in report else report
+            for report in reports
+        ],
+    }
+
+
+def supported_claim(value: Any) -> str | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    lowered = value.lower()
+    if any(term in lowered for term in ("not_verified_in_this_source_review", "not specified in the cited evidence", "not verified", "unknown;", "not established by the cited")):
+        # Keep mixed statements only when they make an affirmative service claim.
+        affirmative = any(term in lowered for term in ("memory care is offered", "memory care is listed", "early memory loss", "blossom living", "dementia unit", "dementia care", "memory-care", "palliative-care beds", "end-of-life care"))
+        if not affirmative:
+            return None
+    return value.strip()
+
+
+def make_record(*, identifier: str, name: str, kind: str, category: str,
+                care_label: str, address: str | None, phone: str | None,
+                sources: list[dict[str, Any]], availability_reports: list[dict[str, Any]],
+                care_types: list[str] | None = None,
+                memory: Any = None, end_of_life: Any = None, services: Any = None,
+                price: Any = None, capacity: Any = None, notes: Any = None,
+                registry_notes: Any = None, operator: Any = None,
+                admission: Any = None, parent_facility_id: Any = None) -> dict[str, Any]:
+    memory_text = supported_claim(memory)
+    end_text = supported_claim(end_of_life)
+    map_query = clean_map_query(address, name)
+    record = {
+        "id": identifier,
+        "name": name,
+        "category": category,
+        "category_label": care_label,
+        "record_type": kind,
+        "address": address,
+        "map_query": map_query,
+        "mapping_note": None if map_query else "No facility location geocoded; the published address is missing or is a leasing-office address.",
+        "phone": phone,
+        "operator": operator,
+        "care_types": care_types or [],
+        "services": services,
+        "price_as_published": price,
+        "capacity_as_published": capacity,
+        "admission_pathway": admission,
+        "memory_support_evidence": memory_text,
+        "end_of_life_evidence": end_text,
+        "has_memory_support_evidence": bool(memory_text),
+        "has_end_of_life_evidence": bool(end_text),
+        "registry_notes": registry_notes,
+        "notes": notes,
+        "parent_facility_id": parent_facility_id,
+        "sources": sources,
+        "coordinates": None,
+    }
+    if availability_reports:
+        record["availability_reports"] = availability_reports
+    return record
+
+
+def main() -> None:
+    pch_doc = load("licensed-personal-care-homes.json")
+    public_doc = load("public-special-care-homes.json")
+    private_doc = load("private-senior-residences.json")
+    nav_doc = load("care-navigation-resources.json")
+    for resource in nav_doc["resources"]:
+        validate_navigation(resource)
+    geocode_file = DATA / "osm-geocodes.json"
+    geocodes = json.loads(geocode_file.read_text(encoding="utf-8")) if geocode_file.exists() else {}
+
+    private_by_registry = {
+        item.get("registry_cross_reference"): item
+        for item in private_doc["facilities"]
+        if item.get("registry_cross_reference")
+    }
+    used_private_ids: set[str] = set()
+    records: list[dict[str, Any]] = []
+
+    for item in pch_doc["facilities"]:
+        profile = private_by_registry.get(item["id"])
+        if profile:
+            used_private_ids.add(profile["id"])
+        loc = item.get("location", {})
+        addr = loc.get("address_as_published")
+        contact = item.get("contact", {})
+        registry = item.get("registry", {})
+        options = item.get("care_options", {})
+        evidence = normalize_evidence(item, "pch")
+        if profile:
+            for key, values in normalize_evidence(profile, "private").items():
+                evidence[key].extend(values)
+        records.append(make_record(
+            identifier=item["id"], name=item["name"], kind="licensed_personal_care_home",
+            category="private", care_label="Licensed personal care home · private setting",
+            address=addr, phone=contact.get("phone_as_published"), **evidence,
+            care_types=profile.get("care_type", []) if profile else ["Licensed personal care home"],
+            memory=profile.get("memory_care") if profile else options.get("memory_or_dementia_care"),
+            end_of_life=profile.get("palliative_end_of_life") if profile else options.get("palliative_or_end_of_life_care"),
+            services=profile.get("services") if profile else None,
+            price=profile.get("price") if profile else None,
+            capacity=registry.get("authorized_capacity_residents"),
+            notes=profile.get("notes") if profile else None,
+            registry_notes=registry.get("attributes_as_published"),
+            operator=profile.get("operator") if profile else None,
+        ))
+
+    for item in public_doc["facilities"]:
+        category = "unclear" if item["id"] == "quappelle-house" else "public"
+        label = "Special care home · funding details to confirm" if category == "unclear" else "Public special care home"
+        records.append(make_record(
+            identifier=item["id"], name=item["name"], kind=item.get("record_type", "special_care_home"),
+            category=category, care_label=label, address=item.get("address"), phone=item.get("phone"),
+            **normalize_evidence(item, "public"),
+            care_types=[item.get("record_type", "Special care home")],
+            memory=item.get("memory_dementia"), end_of_life=item.get("palliative_end_of_life"),
+            services=item.get("services"), capacity=item.get("beds"), notes=item.get("notes"),
+            operator=item.get("operator") or item.get("provider_status"),
+            admission=item.get("admission_pathway"),
+        ))
+
+    for item in private_doc["facilities"]:
+        if item["id"] in used_private_ids:
+            continue
+        records.append(make_record(
+            identifier=item["id"], name=item["name"], kind=item.get("record_type", "private_senior_residence"),
+            category="private", care_label="Private senior residence",
+            address=item.get("address"), phone=item.get("contact"), **normalize_evidence(item, "private"),
+            care_types=item.get("care_type", []), memory=item.get("memory_care"),
+            end_of_life=item.get("palliative_end_of_life"), services=item.get("services"),
+            price=item.get("price"), notes=item.get("notes"), operator=item.get("operator"),
+        ))
+
+    for item in public_doc.get("related_palliative_programs", []):
+        records.append(make_record(
+            identifier=item["id"], name=item["name"], kind="residential_hospice",
+            category="community", care_label="Residential hospice · community program",
+            address=item.get("address"), phone=item.get("phone"), **normalize_evidence(item, "public"),
+            care_types=[item.get("program_type", "Residential hospice")],
+            end_of_life="Residential hospice with documented palliative-care beds.",
+            capacity=item.get("beds"), parent_facility_id=item.get("parent_facility_id"),
+        ))
+
+    for record in records:
+        if record["map_query"]:
+            match = geocodes.get(record["map_query"])
+            if match and match.get("status") == "ok":
+                result_address = match.get("address") or {}
+                precision = match.get("precision")
+                if not precision:
+                    display = (match.get("display_name") or "").casefold()
+                    if result_address.get("house_number"):
+                        precision = "address_or_building"
+                    elif record["name"].casefold() in display:
+                        precision = "named_place"
+                    else:
+                        precision = "street_or_area_approximation"
+                record["coordinates"] = {
+                    "lat": match["lat"], "lon": match["lon"],
+                    "display_name": match.get("display_name"),
+                    "precision": precision,
+                    "matched_query": match.get("matched_query", record["map_query"]),
+                    "geocoder": "OpenStreetMap Nominatim",
+                    "retrieved_on": match.get("retrieved_on"),
+                    "osm_type": match.get("osm_type"), "osm_id": match.get("osm_id"),
+                }
+            else:
+                record["mapping_note"] = "Published address is available, but this research pass did not produce a reliable map match."
+
+    records.sort(key=lambda row: row["name"].casefold())
+    output = {
+        "schema_version": 1,
+        "title": "CareMap Regina",
+        "retrieved_on": max(
+            [pch_doc["retrieved_on"], public_doc["retrieved_on"], private_doc["retrieved_on"], nav_doc["retrieved_on"]]
+        ),
+        "geography": "Regina, Saskatchewan",
+        "record_count": len(records),
+        "mapped_count": sum(1 for row in records if row["coordinates"]),
+        "scope_note": "Research snapshot, not a complete or live inventory. Listings overlap in the source datasets; personal-care-home entries are merged with matching residence profiles where explicitly cross-referenced.",
+        "filters_note": "Capability filters include only source-backed positive evidence. A home missing from a capability-filtered result is not thereby proven not to offer that service; the research may simply not have confirmed it.",
+        "map_note": "Pins are approximate address matches from OpenStreetMap Nominatim, not entrance-level verification. The Williston address in the source is a leasing centre, so it is not pinned as a residence.",
+        "facilities": records,
+        "navigation_resources": nav_doc["resources"],
+        "source_guides": [
+            {"label": "Saskatchewan: personal care homes", "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/personal-care-homes"},
+            {"label": "Saskatchewan: special care homes", "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes"},
+            {"label": "Saskatchewan Personal Care Homes Registry", "url": "https://personalcarehomes.saskatchewan.ca/"},
+            {"label": "Saskatchewan Health Authority: palliative-care services", "url": "https://www.saskhealthauthority.ca/your-health/conditions-illnesses-services-wellness/all-z/palliative-care/available-palliative-care-services"},
+        ],
+    }
+    SITE.mkdir(parents=True, exist_ok=True)
+    (SITE / "facilities.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Built {len(records)} unique directory records; {output['mapped_count']} currently have geocoded points.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 # Regina Care Facilities — research repository
 
-An evidence-first working directory for families researching care options in Regina, Saskatchewan. This repo is collecting source-backed information before any website is built; it is not yet a public directory, quality ranking, placement decision, or care recommendation service.
+An evidence-first working directory for families researching care options in Regina, Saskatchewan. A one-page, early draft site has been built from these source-backed snapshots; it is an aid to exploration, not a complete live directory, quality ranking, placement decision, or care recommendation service.
 
 ## Current snapshot
 
@@ -12,6 +12,9 @@ All files below are dated **November 25, 2026**. Counts are dataset rows, not un
 | [`data/public-special-care-homes.json`](data/public-special-care-homes.json) | 10 entries | SHA/public special-care-home and related mixed-care residence profiles, plus a separately identified Regina Grace Hospice program. Includes facility-level evidence, pathway notes, and unresolved conflicts. |
 | [`data/private-senior-residences.json`](data/private-senior-residences.json) | 18 profiles | An initial, explicitly partial scan of privately operated senior residences and care options. Ten profiles cross-reference a licensed personal care home in the registry dataset. |
 | [`data/care-navigation-resources.json`](data/care-navigation-resources.json) | 3 resources | Regina palliative home-care contact, Pasqua Hospital palliative-care unit, and the provincial special-care-home assessment/admission pathway. |
+| [`site/index.html`](site/index.html) | 1-page draft | Responsive, source-linked directory with a Regina map, care-setting and evidence filters, search, and care-pathway guidance. |
+| [`site/facilities.json`](site/facilities.json) | 70 unique listings | Generated website dataset; 62 have a geocoded map point, with precision and notes preserved. Eight are intentionally unpinned because a usable facility match was not established or the published address was not a residence location. |
+| [`data/osm-geocodes.json`](data/osm-geocodes.json) | Geocoding cache | OpenStreetMap/Nominatim match details, query, date, and precision used by the website-data builder. It is a research cache, not independent address verification. |
 
 The provincial categories are not interchangeable. Personal care homes are privately owned and operated businesses licensed and monitored by the Ministry; special care homes (nursing homes) are run by SHA or by a contracted provider and use an assessment/admission pathway.[64][65] Keep these distinctions visible in any future filters and explain that a residence's advertised service label does not necessarily establish the provincial placement or funding route.
 
@@ -32,9 +35,22 @@ The provincial categories are not interchangeable. Personal care homes are priva
 - Keep public special care homes, licensed personal care homes, private retirement/supportive/assisted living, and hospice or hospital-based palliative programs distinguishable. They may overlap at a physical location but are not automatically the same service or admission pathway.
 - Do not treat a listing as a quality ranking, recommendation, endorsement, or statement of suitability for a particular person.
 
+## Draft website
+
+`site/` is a static, single-page draft. It includes a Leaflet/OpenStreetMap location map, care-setting filters, source-backed memory and palliative/end-of-life evidence filters, search, source excerpts, care-pathway distinctions, and navigation resources. The capability filters are conservative: a missing positive source note stays unknown, not “not offered.”
+
+The site dataset is regenerated from the research snapshots and cached geocodes with:
+
+```bash
+python3 scripts/build_site_data.py
+python3 scripts/validate_site_data.py
+```
+
+`python3 scripts/geocode_site_data.py` refreshes missing or street-level address matches using rate-limited OpenStreetMap Nominatim requests; review the precision and notes before publishing any changed coordinates. The map is not entrance-verified, and eight records are currently unpinned. The HTML includes `noindex`/`nofollow` because this is an early review draft. Cloudflare Pages Direct Upload is static/manual: future Git pushes will not deploy automatically.
+
 ## Geography and next scope
 
-Initial geography is Regina proper. Nearby communities should be labeled separately rather than silently mixed in. Useful future work: re-check the dated entries, reconcile official facility lists and registry records, clarify the unresolved conflicts, and systematically research other residential options before designing the interactive website.
+Initial geography is Regina proper. Nearby communities should be labeled separately rather than silently mixed in. Useful future work: re-check the dated entries, reconcile official facility lists and registry records, clarify the unresolved conflicts, and systematically research additional residential options before treating the directory as broadly comprehensive.
 
 ## Sources
 
