@@ -48,6 +48,43 @@ python3 scripts/validate_site_data.py
 
 `python3 scripts/geocode_site_data.py` refreshes missing or street-level address matches using rate-limited OpenStreetMap Nominatim requests; review the precision and notes before publishing any changed coordinates. The map is not entrance-verified, and eight records are currently unpinned. The HTML includes `noindex`/`nofollow` because this is an early review draft. Cloudflare Pages Direct Upload is static/manual: future Git pushes will not deploy automatically.
 
+## Local regression checks
+
+From the repository root, provision the pinned browser and map assets once. The
+setup downloads dependencies into the ignored `.directory-checks/` directory
+and uses the host's existing Chromium runtime libraries.
+
+```bash
+mkdir -p .directory-checks/tmp
+export TMPDIR="$PWD/.directory-checks/tmp"
+python3 -m venv .directory-checks/venv
+.directory-checks/venv/bin/python -m pip --disable-pip-version-check --no-cache-dir install -r requirements-browser.txt
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.directory-checks/browsers" \
+  .directory-checks/venv/bin/python -m playwright install chromium --only-shell
+
+for asset in leaflet@1.9.4/{leaflet.js,leaflet.css} \
+  leaflet.markercluster@1.5.3/{leaflet.markercluster.js,MarkerCluster.css,MarkerCluster.Default.css}; do
+  package=${asset%/*}
+  file=${asset##*/}
+  mkdir -p ".directory-checks/assets/$package"
+  curl -fsSL "https://unpkg.com/$package/dist/$file" -o ".directory-checks/assets/$asset" || break
+done
+```
+
+Run the full check from the repository root. After setup it uses a loopback
+server and local assets. It validates the snapshots and generated data, runs
+the builder in a disposable directory, compares the parsed output in array
+order, and exercises the committed site in Chromium. Missing browser
+dependencies fail the full check. See [CHECKS.md](CHECKS.md) for the recorded
+run and pending acceptance cases.
+
+```bash
+python3 scripts/check_directory.py
+```
+
+The data validator can also run independently. Pass `--snapshot-dir` and
+`--generated-data` to validate isolated inputs, such as a candidate rebuild.
+
 ## Geography and next scope
 
 Initial geography is Regina proper. Nearby communities should be labeled separately rather than silently mixed in. Useful future work: re-check the dated entries, reconcile official facility lists and registry records, clarify the unresolved conflicts, and systematically research additional residential options before treating the directory as broadly comprehensive.

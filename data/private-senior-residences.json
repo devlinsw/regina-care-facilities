@@ -25,21 +25,36 @@
           "evidence_excerpt": "Queen Victoria Estates\n\n  Waitlist starting at $2,945 / month\n\n  2025 Heseltine Rd\n  Regina, Saskatchewan S4V 2Z4\n\n  Phone [(306) 790-1900](tel:(306) 790-1900)\n\n  Level of Care Offered\n\n  - Independent Living",
           "supports": "Official operator listing; name, address, contact, care type, waitlist price.",
           "retrieved_on": "2026-11-25",
-          "source_type": "official_facility_or_operator"
+          "source_type": "official_facility_or_operator",
+          "id": "saskatchewan-listing",
+          "source_name": "Atria Retirement Canada (Saskatchewan listing)"
         },
         {
           "url": "https://www.atriaretirement.ca/en/retirement-communities/atria-canada-queen-victoria-estates-regina-sk/senior-apartments",
           "evidence_excerpt": "studio\n\n  Independent Living\n\n  Pricing starts at\n\n   $2,945 / month\n\n- Waitlist\n\n  2 bedroom\n\n  Independent Living\n\n  Pricing starts at\n\n   $5,495 / month\n\nSelect apartments only; subject to terms and conditions.\n\nAvailability of a specific apartment cannot be guaranteed prior to the time you make a deposit. Independent and assisted/supportive rental rates do not include care or medication management services and may exclude phone, cable or internet.",
           "supports": "Official operator; unit prices, waitlist and care-service exclusions.",
           "retrieved_on": "2026-11-25",
-          "source_type": "official_facility_or_operator"
+          "source_type": "official_facility_or_operator",
+          "id": "apartment-details",
+          "source_name": "Atria Retirement Canada (apartment details)"
         }
       ],
-      "notes": "Current operator listing; availability not independently confirmed. The operator says residents needing personal assistance may hire third-party providers; that does not establish an in-house assisted-living or memory-care service.",
+      "notes": "The operator says residents needing personal assistance may hire third-party providers; that does not establish an in-house assisted-living or memory-care service.",
       "id": "private-queen-victoria-estates",
       "record_type": "supplemental_private_senior_residence",
       "retrieved_on": "2026-11-25",
-      "registry_cross_reference": null
+      "registry_cross_reference": null,
+      "availability_reports": [
+        {
+          "kind": "waitlist",
+          "text": "Waitlist listed for select apartments. The estimated wait and whether families can join are unknown.",
+          "source_refs": [
+            "saskatchewan-listing",
+            "apartment-details"
+          ],
+          "includes_published_price": true
+        }
+      ]
     },
     {
       "name": "Broadway Terrace",
@@ -671,6 +686,7 @@
     },
     {
       "name": "Harvest Haven",
+      "features": ["hospital bed"],
       "address": "1150 Broadway Ave, Regina, SK S4P 4V3",
       "operator": "Eden Care Communities; Saskatchewan registry licensee: Broadway Terrace Inc.",
       "care_type": [
@@ -712,6 +728,7 @@
     },
     {
       "name": "Archangels Personal Care Home",
+      "features": ["mechanical-lift transfers", "catheter care", "oxygen", "wound care", "glucose monitoring"],
       "address": "5130 Aviator Place, Regina, SK S4W 0G6",
       "operator": "Saskatchewan registry licensee: Bujeau Family Foundation Inc.; facility name as listed in registry.",
       "care_type": [
@@ -792,14 +809,25 @@
           "evidence_excerpt": "At our Regina Helping Hands Care Home, we have residents from 102 years old to their 70s. We are usually full – 10 out of 10! – based on exceptional service and staff. And over time, we know the more things change, the more they stay the same. We now have a vacancy for an individual or a couple. Please contact us to learn more.\n\nCall the Regina office for info or to arrange a tour\n306-545-7733",
           "supports": "Official operator; claimed vacancy and a contact number.",
           "retrieved_on": "2026-11-25",
-          "source_type": "official_facility_or_operator"
+          "source_type": "official_facility_or_operator",
+          "id": "operator-vacancy",
+          "source_name": "Helping Hands Care Group"
         }
       ],
-      "notes": "Registry and operator website list different Regina phone numbers; confirm which reaches the residence. Vacancy information is the operator’s page statement, not independently confirmed.",
+      "notes": "Registry and operator website list different Regina phone numbers; confirm which reaches the residence.",
       "id": "private-helping-hands-personal-care-home",
       "record_type": "supplemental_private_senior_residence",
       "retrieved_on": "2026-11-25",
-      "registry_cross_reference": "sk-pch-9237"
+      "registry_cross_reference": "sk-pch-9237",
+      "availability_reports": [
+        {
+          "kind": "vacancy",
+          "text": "Reported vacancy for an individual or a couple. The report was not independently confirmed.",
+          "source_refs": [
+            "operator-vacancy"
+          ]
+        }
+      ]
     },
     {
       "name": "Rise Again 3",
