@@ -106,7 +106,8 @@
     .legend-dot.private { background: var(--teal); }
     .legend-dot.community { background: var(--coral); }
     .legend-dot.unclear { background: var(--violet); }
-    .map-fineprint { margin: 0; padding: 0 16px 13px; color: #788899; font-size: 10px; }
+    .legend-dot.street { border: 1px dashed currentColor; background: transparent; }
+    .map-fineprint { margin: 0; padding: 0 16px 13px; color: var(--muted); font-size: 10px; }
     .listing-panel { max-height: calc(72vh + 63px); overflow: auto; scroll-behavior: smooth; }
     .list-top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 15px; border-bottom: 1px solid #edf1f5; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); }
     .list-top strong { font-size: 12px; }
@@ -127,7 +128,7 @@
     .mini-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: 7px; color: #4e6478; background: #f0f4f7; font-size: 10px; font-weight: 650; }
     .mini-badge.memory { color: #4e5c92; background: #eef0fb; }
     .mini-badge.palliative { color: #a35341; background: #fff0eb; }
-    .mini-badge.approx { color: #65778a; background: #f1f3f5; }
+    .card-location { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
     .card-summary { margin: 10px 0 0; color: #52667a; font-size: 12px; line-height: 1.48; }
     .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
     .card-actions a, .source-toggle { color: var(--blue); text-decoration: none; font-size: 11px; font-weight: 750; }
@@ -293,8 +294,8 @@
       </div>
 
       <div class="results-head">
-        <div><h2 id="result-count">Loading care options…</h2><p id="result-caption">Map pins are approximate address matches; exactness varies by location.</p></div>
-        <div class="map-count" id="map-count" aria-live="polite"></div>
+        <div><h2 id="result-count">Loading care options…</h2><p id="result-caption">Map pins show approximate locations.</p></div>
+        <div class="map-count" id="map-count" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
 
       <div class="directory-grid">
@@ -306,12 +307,13 @@
             <span class="legend-item"><i class="legend-dot private"></i> Private / licensed</span>
             <span class="legend-item"><i class="legend-dot community"></i> Hospice / community</span>
             <span class="legend-item"><i class="legend-dot unclear"></i> Funding to confirm</span>
+            <span class="legend-item"><i class="legend-dot street"></i> Dashed outline indicates a street/area match</span>
           </div>
-          <p class="map-fineprint" id="map-note">Map location estimates use OpenStreetMap. Some address searches resolve only to a street or area; verify the exact address before travelling.</p>
+          <p class="map-fineprint">Map pins show approximate locations. Entrances are unverified.</p>
         </section>
         <section class="listing-panel" aria-label="Filtered care option listings">
           <div class="list-top"><strong>Care options</strong><span id="list-count">Loading…</span></div>
-          <div class="facility-list" id="facility-list" aria-live="polite"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
+          <div class="facility-list" id="facility-list"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
         </section>
       </div>
     </section>
@@ -353,7 +355,7 @@
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script>
     (() => {
-      const state = { all: [], types: new Set(), features: new Set(), query: "", map: null, cluster: null, markers: new Map() };
+      const state = { all: [], types: new Set(), features: new Set(), query: "", map: null, cluster: null, snapshotHasPins: false };
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -388,12 +390,29 @@
           return `<div class="source-item">${href ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : `<strong>${title}</strong>`}<p class="source-meta">${escapeHtml(sourceLabel(source))}${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}${source.supports ? ` · ${escapeHtml(source.supports)}` : ""}</p>${source.evidence_excerpt ? `<blockquote>${escapeHtml(source.evidence_excerpt)}</blockquote>` : ""}</div>`;
         }).join("")}</details>`;
       };
+      const isLeasingAddress = (item) => /^\s*The Leasing Centre\b/i.test(item.address || "");
+      const hasMapPin = (item) => {
+        const { lat, lon } = item.coordinates || {};
+        return Number.isFinite(lat) && Math.abs(lat) <= 90
+          && Number.isFinite(lon) && Math.abs(lon) <= 180
+          && !isLeasingAddress(item);
+      };
+      const pinLabel = (item) => {
+        switch (item.coordinates.precision) {
+          case "address_or_building": return "Approximate address/building match";
+          case "named_place": return "Approximate named-place match";
+          case "street_or_area_approximation": return "Approximate street/area match";
+          default: return "Approximate map match";
+        }
+      };
       const renderCard = (item) => {
-        const address = item.address ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>${escapeHtml(item.address)}</p>` : "";
+        const pinned = hasMapPin(item);
+        const addressLabel = isLeasingAddress(item) ? "Leasing office address" : "Published address";
+        const location = pinned ? `${pinLabel(item)}. Entrance unverified.` : "No map pin";
+        const address = item.address ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg><strong>${addressLabel}:</strong> ${escapeHtml(item.address)}</p>` : "";
         const badges = [
           ...(item.has_memory_support_evidence ? [`<span class="mini-badge memory">Memory support noted</span>`] : []),
           ...(item.has_end_of_life_evidence ? [`<span class="mini-badge palliative">Palliative / end-of-life noted</span>`] : []),
-          ...(item.coordinates?.precision === "street_or_area_approximation" ? [`<span class="mini-badge approx">Approx. map match</span>`] : []),
           ...toList(item.care_types).slice(0, 2).map(x => `<span class="mini-badge">${escapeHtml(x)}</span>`),
         ].join("");
         const summaryParts = [];
@@ -410,8 +429,8 @@
         if (item.mapping_note) summaryParts.push(`<span class="claim-note">${escapeHtml(item.mapping_note)}</span>`);
         const summary = summaryParts.length ? `<p class="card-summary">${summaryParts.join("<br>")}</p>` : "";
         const phone = item.phone ? `<a href="tel:${escapeHtml(String(item.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(item.phone)}</a>` : "";
-        const mapLink = item.coordinates ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer">Open map ↗</a>` : "";
-        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3>${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item)}</article>`;
+        const mapLink = pinned ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer">Open map ↗</a>` : "";
+        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}" tabindex="-1"><div class="card-topline"><h3>${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}<p class="card-location">${location}</p>${badges ? `<div class="card-badges">${badges}</div>` : ""}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item)}</article>`;
       };
       const currentItems = () => state.all.filter(item => {
         if (state.types.size && !state.types.has(item.category)) return false;
@@ -435,44 +454,58 @@
       const popupContent = (item) => {
         const root = document.createElement("div");
         const title = document.createElement("p"); title.className = "popup-title"; title.textContent = item.name; root.appendChild(title);
-        const type = document.createElement("p"); type.className = "popup-type"; type.textContent = `${typeName(item.category)}${item.address ? ` · ${item.address.split("(")[0].trim()}` : ""}`; root.appendChild(type);
-        if (item.coordinates?.precision === "street_or_area_approximation") { const note = document.createElement("p"); note.className="popup-type"; note.textContent="Approximate street/area map match"; root.appendChild(note); }
+        const type = document.createElement("p"); type.className = "popup-type"; type.textContent = `${typeName(item.category)}${item.address ? ` · ${item.address}` : ""}`; root.appendChild(type);
+        const note = document.createElement("p");
+        note.className = "popup-type";
+        note.textContent = `${pinLabel(item)}. Entrance unverified.`;
+        root.appendChild(note);
         const button = document.createElement("button"); button.type="button"; button.className="popup-link"; button.textContent="View listing →"; button.addEventListener("click", () => focusCard(item.id)); root.appendChild(button);
         return root;
       };
       const initMap = () => {
-        const points = state.all.filter(item => item.coordinates).map(item => [item.coordinates.lat, item.coordinates.lon]);
-        if (!window.L) { $("#map-status").textContent = "Map library unavailable"; $("#map").innerHTML = "<div class='empty-state'><strong>Interactive map could not load.</strong>The searchable directory still works below.</div>"; return; }
-        if (!points.length) { $("#map-status").textContent = "No reliable map matches"; return; }
+        if (!window.L) {
+          $("#map-status").textContent = "Map unavailable";
+          $("#map").removeAttribute("role");
+          $("#map").removeAttribute("aria-label");
+          $("#map").innerHTML = "<div class='empty-state'><strong>Interactive map could not load.</strong>The searchable directory still works below.</div>";
+          return;
+        }
         state.map = L.map("map", { zoomControl: true, scrollWheelZoom: false, preferCanvas: true });
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(state.map);
         state.cluster = L.markerClusterGroup ? L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 42, iconCreateFunction: cluster => L.divIcon({ html: `<div><span>${cluster.getChildCount()}</span></div>`, className: "marker-cluster", iconSize: L.point(39, 39) }) }) : L.layerGroup();
         state.map.addLayer(state.cluster);
-        state.map.fitBounds(L.latLngBounds(points), { padding: [24, 24], maxZoom: 12 });
-        $("#map-status").textContent = `${points.length} approximate address matches`;
+        // The first render fits the results. An entirely unpinned snapshot still needs a basemap view.
+        if (!state.snapshotHasPins) state.map.setView([50.45, -104.62], 12);
       };
-      const drawMarkers = (items) => {
-        if (!state.map || !state.cluster) return;
-        state.cluster.clearLayers(); state.markers.clear();
+      const drawMarkers = (pins) => {
+        if (!state.map) return;
+        state.cluster.clearLayers();
         const points = [];
-        for (const item of items) {
-          if (!item.coordinates) continue;
+        for (const item of pins) {
           const c = item.coordinates;
           const rough = c.precision === "street_or_area_approximation";
-          const icon = L.divIcon({ className: "map-marker", html: `<div class="pin pin--${escapeHtml(item.category)}${rough ? " pin--street" : ""}"><span>${typeLetter(item.category)}</span></div>`, iconSize: [34, 38], iconAnchor: [17, 34], popupAnchor: [0, -31] });
-          const marker = L.marker([c.lat, c.lon], { icon, title: `${item.name} — ${typeName(item.category)}`, alt: `Map pin for ${item.name}` });
+          const icon = L.divIcon({ className: "map-marker", html: `<div class="pin pin--${escapeHtml(item.category)}${rough ? " pin--street" : ""}" aria-hidden="true"><span>${typeLetter(item.category)}</span></div>`, iconSize: [34, 38], iconAnchor: [17, 34], popupAnchor: [0, -31] });
+          const name = `${item.name} — ${pinLabel(item)}`;
+          const marker = L.marker([c.lat, c.lon], { icon, title: name });
+          // Clustering can remove and recreate the marker element.
+          marker.on("add", () => marker.getElement().setAttribute("aria-label", name));
           marker.bindPopup(popupContent(item));
-          state.cluster.addLayer(marker); state.markers.set(item.id, marker); points.push([c.lat, c.lon]);
+          state.cluster.addLayer(marker);
+          points.push([c.lat, c.lon]);
         }
         if (points.length) state.map.fitBounds(L.latLngBounds(points), { padding: [25, 25], maxZoom: 12, animate: false });
-        $("#map-status").textContent = `${points.length} of ${items.length} results mapped`;
-        $("#map-count").textContent = `${points.length} of ${items.length} shown have map pins`;
-        window.setTimeout(() => state.map && state.map.invalidateSize(), 120);
+        $("#map-status").textContent = pins.length ? "Approximate locations"
+          : state.snapshotHasPins ? "No pins for these results" : "No pins in this snapshot";
+        window.setTimeout(() => state.map.invalidateSize(), 120);
       };
       const focusCard = (id) => {
         const card = $(`#card-${CSS.escape(id)}`);
-        if (card) { card.scrollIntoView({ behavior: "smooth", block: "nearest" }); card.classList.add("is-highlighted"); window.setTimeout(() => card.classList.remove("is-highlighted"), 1800); }
-        if (state.map && state.markers.has(id)) { const marker = state.markers.get(id); state.map.setView(marker.getLatLng(), Math.max(state.map.getZoom(), 14), { animate: true }); marker.openPopup(); }
+        if (!card) return;
+        state.map.closePopup();
+        card.focus({ preventScroll: true });
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        card.classList.add("is-highlighted");
+        window.setTimeout(() => card.classList.remove("is-highlighted"), 1800);
       };
       const render = () => {
         const items = currentItems();
@@ -481,7 +514,14 @@
         $("#result-count").textContent = `${items.length} ${items.length === 1 ? "care option" : "care options"}`;
         $("#result-caption").textContent = state.types.size || state.features.size || state.query ? "Filtered from the current research snapshot." : "Select a map pin or listing to explore source-backed details.";
         $("#list-count").textContent = `${items.length} shown`;
-        drawMarkers(items);
+        const pins = items.filter(hasMapPin);
+        const listingLabel = items.length === 1 ? "listing" : "listings";
+        const pinPhrase = pins.length === 1 || items.length === 1 ? "has a map pin" : "have map pins";
+        const unpinned = items.length - pins.length;
+        const coverage = `${pins.length} of ${items.length} matching ${listingLabel} ${pinPhrase}. ${unpinned} without ${unpinned === 1 ? "a pin" : "pins"}.`;
+        const status = $("#map-count");
+        if (status.textContent !== coverage) status.textContent = coverage;
+        drawMarkers(pins);
       };
       const renderResources = (resources) => {
         const grid = $("#resource-grid");
@@ -523,7 +563,7 @@
           state.all = data.facilities || [];
           $("#snapshot-label").textContent = `Research snapshot · ${dateText(data.retrieved_on)}`;
           $("#footer-date").textContent = dateText(data.retrieved_on);
-          $("#map-note").textContent = data.map_note || "Map pins are approximate address matches from OpenStreetMap.";
+          state.snapshotHasPins = state.all.some(hasMapPin);
           updateFilterCounts(); bindFilters(); initMap(); render();
           renderResources(data.navigation_resources || []); renderGuides(data.source_guides || []);
           document.documentElement.dataset.ready = "true";
@@ -532,6 +572,8 @@
           $("#result-caption").textContent = error.message;
           $("#facility-list").innerHTML = `<div class="empty-state"><strong>We couldn’t load the research snapshot.</strong>Try refreshing. If the problem continues, check the site’s data file.</div>`;
           $("#map-status").textContent = "Data unavailable";
+          $("#map-count").textContent = "";
+          $("#list-count").textContent = "Data unavailable";
         }
       };
       load();
