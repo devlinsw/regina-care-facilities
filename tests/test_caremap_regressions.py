@@ -1,0 +1,227 @@
+"""Local regression checks for the CareMap research snapshot."""
+import copy
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from build_site_data import build_snapshot
+from validate_site_data import validate_against_inputs, validate_snapshot
+
+PCH = "licensed-personal-care-homes.json"
+PRIVATE = "private-senior-residences.json"
+PUBLIC = "public-special-care-homes.json"
+NAV = "care-navigation-resources.json"
+OUTPUT = ROOT / "site" / "facilities.json"
+
+
+def by_id(rows):
+    return {row["id"]: row for row in rows}
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+class CareMapRegressions(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.snapshot = read(OUTPUT)
+        cls.expected = build_snapshot(ROOT / "data")
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory(prefix=".caremap-", dir=ROOT)
+        self.addCleanup(scratch.cleanup)
+        self.worktree = Path(scratch.name)
+        self.data = self.worktree / "data"
+        shutil.copytree(ROOT / "data", self.data)
+
+    def write(self, filename, document):
+        (self.data / filename).write_text(json.dumps(document), encoding="utf-8")
+
+    def test_cli_rebuild_matches_checked_in_bytes(self):
+        self.assertEqual(validate_snapshot(self.snapshot)[0], len(self.snapshot["facilities"]))
+        validate_against_inputs(self.snapshot, self.expected)
+        (self.worktree / "scripts").mkdir()
+        scripts = ("build_site_data.py", "validate_site_data.py")
+        for script in scripts:
+            shutil.copy2(ROOT / "scripts" / script, self.worktree / "scripts" / script)
+        for script in scripts:
+            result = subprocess.run([sys.executable, "-B", f"scripts/{script}"],
+                                    cwd=self.worktree, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.worktree / "site" / OUTPUT.name).read_bytes(), OUTPUT.read_bytes())
+
+    def test_each_input_record_preserves_evidence_and_disposition(self):
+        pch = by_id(read(self.data / PCH)["facilities"])
+        private = by_id(read(self.data / PRIVATE)["facilities"])
+        public_doc = read(self.data / PUBLIC)
+        public = by_id(public_doc["facilities"])
+        programs = by_id(public_doc["related_palliative_programs"])
+        profiles = {row["registry_cross_reference"]: row for row in private.values()
+                    if row["registry_cross_reference"] is not None}
+        standalone = {key: row for key, row in private.items() if row["registry_cross_reference"] is None}
+        facilities = by_id(self.snapshot["facilities"])
+        self.assertEqual(facilities.keys(), (pch | standalone | public | programs).keys())
+
+        for identifier, row in (pch | standalone | public | programs).items():
+            with self.subTest(identifier=identifier):
+                actual = facilities[identifier]
+                profile = profiles.get(identifier, standalone.get(identifier, {}))
+                raw_groups = [("public", row["source_refs"], row)] if identifier in public or identifier in programs else []
+                if identifier in pch:
+                    raw_groups.append(("pch", row["sources"], row))
+                    self.assertEqual(actual["registry_notes"], row["registry"].get("attributes_as_published"))
+                    self.assertEqual(actual["capacity_as_published"], row["registry"].get("authorized_capacity_residents"))
+                if profile:
+                    raw_groups.append(("private", profile["sources"], profile))
+                    for field in ("operator", "services"):
+                        self.assertEqual(actual[field], profile.get(field))
+                    self.assertEqual(actual["care_types"], profile["care_type"])
+                self.assertEqual(actual["address"], row.get("location", {}).get("address_as_published", row.get("address")))
+                self.assertEqual(actual["notes"], (profile or row).get("notes"))
+                self.assertEqual(actual["price_as_published"], profile.get("price"))
+                self.assertEqual(actual["parent_facility_id"], row.get("parent_facility_id"))
+                expected_sources = []
+                expected_reports = []
+                for kind, sources, original in raw_groups:
+                    prefix = f"{kind}:{original['id']}:"
+                    for source in sources:
+                        expected_sources.append((source["url"], source["retrieved_on"], source["evidence_excerpt"],
+                                                 prefix + source["id"] if "id" in source else None))
+                    for report in original.get("availability_reports", []):
+                        expected_reports.append({**report, "source_refs": [prefix + ref for ref in report["source_refs"]]})
+                self.assertEqual([(s["url"], s["retrieved_on"], s["evidence_excerpt"], s.get("id"))
+                                  for s in actual["sources"]], expected_sources)
+                self.assertEqual(actual.get("availability_reports", []), expected_reports)
+
+        williston = facilities["private-the-williston-harbour-landing"]
+        self.assertIn("$2,850–$6,950/month", williston["price_as_published"])
+        self.assertIn("no effective date resolves the discrepancy", williston["notes"])
+        self.assertIsNone(williston["coordinates"])
+        queen = facilities["private-queen-victoria-estates"]
+        for text in ("$2,945/month", "$5,495/month", "exclude care and medication-management"):
+            self.assertIn(text, queen["price_as_published"])
+        hospice = facilities["regina-wascana-grace-hospice"]
+        self.assertIn(hospice["parent_facility_id"], facilities)
+        self.assertNotEqual(hospice["id"], hospice["parent_facility_id"])
+        self.assertEqual(self.snapshot["navigation_resources"], read(self.data / NAV)["resources"])
+
+    def test_literal_question_mark_positive_qualifier_and_optional_report_date(self):
+        document = read(self.data / PRIVATE)
+        queen = by_id(document["facilities"])["private-queen-victoria-estates"]
+        queen["notes"] = "Respite? Ask the operator before assuming access."
+        queen["memory_care"] = "Memory care is offered for early memory loss only."
+        queen["palliative_end_of_life"] = "Unknown; ask the operator."
+        queen["retrieved_on"] = "2026-12-01"
+        queen["availability_reports"][0]["reported_on"] = "2024-02-29"
+        document["retrieved_on"] = "2026-12-01"
+        self.write(PRIVATE, document)
+        snapshot = build_snapshot(self.data)
+        actual = by_id(snapshot["facilities"])[queen["id"]]
+        self.assertEqual(actual["notes"], queen["notes"])
+        self.assertEqual(actual["memory_support_evidence"], queen["memory_care"])
+        self.assertIs(actual["has_memory_support_evidence"], True)
+        self.assertIsNone(actual["end_of_life_evidence"])
+        self.assertIs(actual["has_end_of_life_evidence"], False)
+        self.assertEqual(snapshot["retrieved_on"], "2026-12-01")
+        self.assertEqual(actual["availability_reports"][0]["reported_on"], "2024-02-29")
+        self.assertEqual(actual["sources"][0]["retrieved_on"], queen["sources"][0]["retrieved_on"])
+
+    def test_rejects_corrupt_inputs(self):
+        cases = [
+            (PRIVATE, "schema_version", lambda d: d.update(schema_version=1)),
+            (PRIVATE, "retrieved_on", lambda d: d.update(retrieved_on="2026-02-29")),
+            (PRIVATE, "retrieved_on", lambda d: d["facilities"][0].pop("retrieved_on")),
+            (PRIVATE, "invalid registry_cross_reference", lambda d: d["facilities"][0].update(registry_cross_reference="missing")),
+            (PRIVATE, "duplicates registry_cross_reference", lambda d: d["facilities"][0].update(registry_cross_reference="sk-pch-8457")),
+            (PUBLIC, "parent_facility_id", lambda d: d["related_palliative_programs"][0].update(parent_facility_id="missing")),
+            (NAV, "wait-list guidance", lambda d: by_id(d["resources"])["saskatchewan-special-care-home-admission"].pop("waitlist_guidance")),
+            ("osm-geocodes.json", "cached geocode retrieval date", lambda d: next(row for row in d.values() if row.get("status") == "ok").update(retrieved_on="2026-13-01")),
+        ]
+        for filename, diagnostic, mutate in cases:
+            with self.subTest(filename=filename, diagnostic=diagnostic):
+                document = read(ROOT / "data" / filename)
+                mutate(document)
+                self.write(filename, document)
+                with self.assertRaisesRegex(SystemExit, diagnostic):
+                    build_snapshot(self.data)
+                shutil.copy2(ROOT / "data" / filename, self.data / filename)
+
+    def test_rejects_corrupt_raw_reports(self):
+        for diagnostic, replacement in (
+            ("nonempty source references", None),
+            ("nonempty source references", []),
+            ("unresolved source reference", ["foreign"]),
+            ("duplicate source reference", ["saskatchewan-listing", "saskatchewan-listing"]),
+        ):
+            with self.subTest(replacement=replacement):
+                document = read(self.data / PRIVATE)
+                queen = by_id(document["facilities"])["private-queen-victoria-estates"]
+                report = queen["availability_reports"][0]
+                if replacement is None:
+                    del report["source_refs"]
+                else:
+                    report["source_refs"] = replacement
+                self.write(PRIVATE, document)
+                with self.assertRaisesRegex(SystemExit, diagnostic):
+                    build_snapshot(self.data)
+
+    def test_rejects_corrupt_output(self):
+        cases = [
+            ("schema_version", lambda d, q: d.update(schema_version=True)),
+            ("needs a name", lambda d, q: q.update(name=" ")),
+            ("record_type", lambda d, q: q.pop("record_type")),
+            ("care types", lambda d, q: q.update(care_types=[7])),
+            ("flag/evidence mismatch", lambda d, q: q.update(has_memory_support_evidence=0)),
+            ("source evidence required", lambda d, q: q.update(sources=[])),
+            ("absolute HTTPS", lambda d, q: q["sources"][0].update(url="https:///missing")),
+            ("source 1 retrieval date", lambda d, q: q["sources"][0].update(retrieved_on="2026-04-31")),
+            ("display name", lambda d, q: q["sources"][0].pop("name")),
+            ("duplicate source ID", lambda d, q: q["sources"].append(q["sources"][0])),
+            ("nonempty source references", lambda d, q: q["availability_reports"][0].pop("source_refs")),
+            ("unresolved source reference", lambda d, q: q["availability_reports"][0].update(source_refs=["foreign"])),
+            ("duplicate source reference", lambda d, q: q["availability_reports"][0]["source_refs"].extend(
+                q["availability_reports"][0]["source_refs"][:1])),
+            ("publisher report date", lambda d, q: q["availability_reports"][0].update(reported_on="2026-02-29")),
+            ("invalid report price flag", lambda d, q: q["availability_reports"][0].update(includes_published_price=1)),
+            ("needs published price", lambda d, q: q.update(price_as_published=" ")),
+            ("mapping_note", lambda d, q: by_id(d["facilities"])["private-the-williston-harbour-landing"].update(mapping_note=None)),
+            ("missing navigation resources", lambda d, q: d["navigation_resources"].pop()),
+            ("mapped_count", lambda d, q: d.update(mapped_count=0)),
+            ("record_count", lambda d, q: d.update(record_count=0)),
+            ("duplicate ID", lambda d, q: d["facilities"].append(q)),
+        ]
+        for diagnostic, mutate in cases:
+            with self.subTest(diagnostic=diagnostic):
+                snapshot = copy.deepcopy(self.snapshot)
+                mutate(snapshot, by_id(snapshot["facilities"])["private-queen-victoria-estates"])
+                with self.assertRaisesRegex(SystemExit, diagnostic):
+                    validate_snapshot(snapshot)
+
+    def test_rejects_stale_or_changed_output(self):
+        cases = [
+            ("retrieved_on", lambda d, q: d.update(retrieved_on="2026-12-01")),
+            (r"private-queen-victoria-estates\.notes", lambda d, q: q.update(notes="Changed qualifier")),
+            (r"private-queen-victoria-estates\.price_as_published", lambda d, q: q.update(price_as_published="$2,945")),
+            (r"private-queen-victoria-estates\.availability_reports",
+             lambda d, q: q["availability_reports"][0].update(text="Waitlist open.")),
+            ("IDs differ from inputs", lambda d, q: by_id(d["facilities"])["sk-pch-9237"].update(id="split-merge")),
+        ]
+        for diagnostic, mutate in cases:
+            with self.subTest(diagnostic=diagnostic):
+                snapshot = copy.deepcopy(self.snapshot)
+                mutate(snapshot, by_id(snapshot["facilities"])["private-queen-victoria-estates"])
+                validate_snapshot(snapshot)
+                with self.assertRaisesRegex(SystemExit, diagnostic):
+                    validate_against_inputs(snapshot, self.expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Validate the generated public directory snapshot before local checks/deploy."""
+"""Validate the local inputs and generated public directory snapshot."""
 from __future__ import annotations
 
 import json
 import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "site" / "facilities.json"
+CATEGORIES = {"private", "public", "unclear", "community"}
+ADMISSION_ID = "saskatchewan-special-care-home-admission"
+RESOURCE_IDS = {ADMISSION_ID, "regina-palliative-home-care-team", "pasqua-hospital-palliative-care-unit"}
 
 
 def require(condition: bool, message: str) -> None:
@@ -30,22 +34,37 @@ def calendar_day(value):
     return True
 
 
-def validate_sources(sources, record_id):
+def https_url(value):
+    if not nonblank(value) or any(char.isspace() for char in value):
+        return False
+    try:
+        parts = urlsplit(value)
+        return parts.scheme == "https" and bool(parts.hostname)
+    except ValueError:
+        return False
+
+
+def validate_sources(sources, record_id, *, output=False):
+    require(isinstance(sources, list) and bool(sources), f"source evidence required for {record_id}")
     ids = set()
-    for source in sources:
-        url = source.get("url")
-        require(isinstance(url, str) and url.startswith("https://"), f"source URL must be HTTPS for {record_id}")
-        require(calendar_day(source.get("retrieved_on")), f"source retrieval date missing or invalid for {record_id}")
-        require(nonblank(source.get("evidence_excerpt")), f"source excerpt missing for {record_id}")
+    for index, source in enumerate(sources):
+        context = f"{record_id} source {index + 1}"
+        require(isinstance(source, dict), f"{context} must be an object")
+        require(https_url(source.get("url")), f"{context} URL must be absolute HTTPS")
+        require(calendar_day(source.get("retrieved_on")), f"{context} retrieval date missing or invalid")
+        require(nonblank(source.get("evidence_excerpt")), f"{context} excerpt missing")
         if "id" in source:
             source_id = source["id"]
             require(nonblank(source_id) and source_id not in ids, f"invalid or duplicate source ID {source_id!r} for {record_id}")
             ids.add(source_id)
+        if output or "id" in source:
+            name_key = "name" if output else "source_name"
+            require(nonblank(source.get(name_key)), f"{context} display name missing ({name_key})")
     return ids
 
 
 def validate_references(refs, source_ids, record_id):
-    require(isinstance(refs, list), f"source references must be a list for {record_id}")
+    require(isinstance(refs, list) and bool(refs), f"nonempty source references required for {record_id}")
     seen = set()
     for ref in refs:
         require(nonblank(ref) and ref in source_ids, f"unresolved source reference {ref!r} for {record_id}")
@@ -53,7 +72,7 @@ def validate_references(refs, source_ids, record_id):
         seen.add(ref)
 
 
-def validate_reports(reports, source_ids, record_id):
+def validate_reports(reports, source_ids, record_id, price):
     require(isinstance(reports, list), f"availability reports must be a list for {record_id}")
     for report in reports:
         require(isinstance(report, dict), f"invalid availability report for {record_id}")
@@ -62,52 +81,155 @@ def validate_reports(reports, source_ids, record_id):
         if "reported_on" in report:
             require(calendar_day(report["reported_on"]), f"invalid publisher report date for {record_id}")
         if "includes_published_price" in report:
-            require(isinstance(report["includes_published_price"], bool), f"invalid report price flag for {record_id}")
-        validate_references(report.get("source_refs", []), source_ids, record_id)
+            flag = report["includes_published_price"]
+            require(type(flag) is bool, f"invalid report price flag for {record_id}")
+            require(not flag or nonblank(price), f"report needs published price for {record_id}")
+        validate_references(report.get("source_refs"), source_ids, record_id)
 
 
 def validate_navigation(resource):
     record_id = resource["id"]
-    ids = validate_sources(resource.get("source_refs", []), record_id)
-    if "waitlist_guidance" in resource or "waitlist_source_ref" in resource:
+    require(nonblank(resource.get("resource_type")), f"resource_type missing for {record_id}")
+    require(any(nonblank(resource.get(key)) for key in ("service_description", "eligibility_or_access")),
+            f"resource description or access text required for {record_id}")
+    ids = validate_sources(resource.get("source_refs"), record_id)
+    if record_id == ADMISSION_ID or "waitlist_guidance" in resource or "waitlist_source_ref" in resource:
         require(nonblank(resource.get("waitlist_guidance")), f"wait-list guidance needs text for {record_id}")
         validate_references([resource.get("waitlist_source_ref")], ids, record_id)
 
 
-def main() -> None:
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    facilities = data["facilities"]
-    ids = [item["id"] for item in facilities]
-    require(len(ids) == len(set(ids)), "facility IDs must be unique")
-    require(data["record_count"] == len(facilities), "record_count must match facilities")
-    require(data["mapped_count"] == sum(bool(item.get("coordinates")) for item in facilities), "mapped_count must match coordinates")
+def index_records(records, context):
+    require(isinstance(records, list), f"{context} must be a list")
+    indexed = {}
+    for record in records:
+        require(isinstance(record, dict), f"{context} entries must be objects")
+        identifier = record.get("id")
+        require(nonblank(identifier), f"{context} entry needs a nonblank id")
+        require(identifier not in indexed, f"{context} has duplicate ID {identifier}")
+        require(nonblank(record.get("name")), f"{context} {identifier} needs a name")
+        indexed[identifier] = record
+    return indexed
+
+
+def validate_count(document, key, count, context):
+    require(type(document.get(key)) is int and document[key] == count,
+            f"{context} {key} must match entries ({count})")
+
+
+def validate_input(document, filename, collection, kind):
+    require(isinstance(document, dict), f"{filename} must be an object")
+    require(document.get("schema_version") == "1.0", f"{filename} schema_version must be '1.0'")
+    require(calendar_day(document.get("retrieved_on")), f"{filename} retrieved_on is invalid")
+    require(nonblank(document.get("geography")), f"{filename} geography missing")
+    records = index_records(document.get(collection), f"{filename} {collection}")
+    validate_count(document, "record_count", len(records), filename)
+    for identifier, record in records.items():
+        context = f"{filename} {identifier}"
+        if kind in ("private", "public"):
+            require(calendar_day(record.get("retrieved_on")), f"{context} retrieved_on is invalid")
+        if kind != "navigation":
+            require(nonblank(record.get("record_type")), f"{context} record_type missing")
+        if kind == "private":
+            validate_care_types(record.get("care_type"), context)
+        if kind == "pch":
+            for key in ("location", "contact", "registry", "care_options"):
+                require(isinstance(record.get(key), dict), f"{context} {key} must be an object")
+    return records
+
+
+def validate_care_types(values, context):
+    require(isinstance(values, list) and all(nonblank(value) for value in values),
+            f"{context} care types must be a list of nonblank strings")
+
+
+def validate_snapshot(data):
+    require(isinstance(data, dict), "snapshot must be an object")
+    require(type(data.get("schema_version")) is int and data["schema_version"] == 1,
+            "snapshot schema_version must be integer 1")
+    for key in ("title", "geography"):
+        require(nonblank(data.get(key)), f"snapshot {key} missing")
+    require(calendar_day(data.get("retrieved_on")), "snapshot retrieved_on is invalid")
+    facilities = index_records(data.get("facilities"), "facilities")
+    validate_count(data, "record_count", len(facilities), "snapshot")
     require(len(facilities) >= 60, "expected the research snapshot to contain 60+ records")
-    require({item["category"] for item in facilities} == {"private", "public", "unclear", "community"}, "all care-setting categories should remain represented")
 
     mapped = 0
     source_count = 0
-    for item in facilities:
-        require(item.get("name") and item.get("category_label"), f"record {item['id']} needs a name and category")
-        require(item["category"] in {"private", "public", "unclear", "community"}, f"invalid category for {item['id']}")
-        require(isinstance(item.get("sources"), list) and item["sources"], f"record {item['id']} needs source evidence")
-        require(item.get("has_memory_support_evidence") == bool(item.get("memory_support_evidence")), f"memory flag/evidence mismatch for {item['id']}")
-        require(item.get("has_end_of_life_evidence") == bool(item.get("end_of_life_evidence")), f"end-of-life flag/evidence mismatch for {item['id']}")
-        source_count += len(item["sources"])
-        source_ids = validate_sources(item["sources"], item["id"])
-        validate_reports(item.get("availability_reports", []), source_ids, item["id"])
+    categories = set()
+    for record_id, item in facilities.items():
+        for key in ("category_label", "record_type"):
+            require(nonblank(item.get(key)), f"{record_id} {key} missing")
+        category = item.get("category")
+        require(nonblank(category) and category in CATEGORIES, f"invalid category for {record_id}")
+        categories.add(category)
+        validate_care_types(item.get("care_types"), record_id)
+        for key in ("memory_support_evidence", "end_of_life_evidence"):
+            value = item.get(key)
+            require(value is None or nonblank(value), f"invalid {key} for {record_id}")
+            flag = item.get(f"has_{key}")
+            require(type(flag) is bool and flag == bool(value), f"{key} flag/evidence mismatch for {record_id}")
+        sources = item.get("sources")
+        source_ids = validate_sources(sources, record_id, output=True)
+        source_count += len(sources)
+        validate_reports(item.get("availability_reports", []), source_ids, record_id, item.get("price_as_published"))
         coords = item.get("coordinates")
-        if coords:
-            mapped += 1
-            require(50.20 <= float(coords["lat"]) <= 50.70 and -105.00 <= float(coords["lon"]) <= -104.10, f"map point outside Regina review bounds for {item['id']}")
-            require(coords.get("precision") in {"address_or_building", "named_place", "street_or_area_approximation"}, f"map precision not labelled for {item['id']}")
-        else:
-            require(bool(item.get("mapping_note")), f"unmapped record {item['id']} needs an explanation")
+        if coords is None:
+            require(nonblank(item.get("mapping_note")), f"unmapped record {record_id} needs a mapping_note")
+            continue
+        mapped += 1
+        require(isinstance(coords, dict), f"coordinates must be an object for {record_id}")
+        for key, low, high in (("lat", 50.20, 50.70), ("lon", -105.00, -104.10)):
+            value = coords.get(key)
+            require(type(value) in (int, float) and low <= value <= high,
+                    f"{record_id} coordinates {key} outside Regina review bounds")
+        require(coords.get("precision") in ("address_or_building", "named_place", "street_or_area_approximation"),
+                f"map precision not labelled for {record_id}")
+        require(calendar_day(coords.get("retrieved_on")), f"invalid geocode retrieval date for {record_id}")
 
-    require(mapped == data["mapped_count"], "geocoded point count mismatch")
-    require(data.get("navigation_resources"), "navigation resources are required")
-    for resource in data["navigation_resources"]:
+    validate_count(data, "mapped_count", mapped, "snapshot")
+    require(categories == CATEGORIES, "all care-setting categories should remain represented")
+    resources = index_records(data.get("navigation_resources"), "navigation resources")
+    require(RESOURCE_IDS <= resources.keys(), f"missing navigation resources: {sorted(RESOURCE_IDS - resources.keys())}")
+    for resource in resources.values():
         validate_navigation(resource)
-    print(f"PASS: {len(facilities)} unique listings; {mapped} mapped; {source_count} source excerpts; categories and evidence flags consistent.")
+    guides = data.get("source_guides")
+    require(isinstance(guides, list) and bool(guides), "source_guides must be a nonempty list")
+    for index, guide in enumerate(guides):
+        require(isinstance(guide, dict) and nonblank(guide.get("label")) and https_url(guide.get("url")),
+                f"source_guides entry {index + 1} needs a label and absolute HTTPS URL")
+    return len(facilities), mapped, source_count
+
+
+def validate_against_inputs(snapshot, expected):
+    require(snapshot["retrieved_on"] == expected["retrieved_on"],
+            "snapshot retrieved_on must equal the latest input snapshot date")
+    for collection in ("facilities", "navigation_resources"):
+        actual_rows = index_records(snapshot[collection], collection)
+        expected_rows = index_records(expected[collection], collection)
+        missing = sorted(expected_rows.keys() - actual_rows.keys())
+        extra = sorted(actual_rows.keys() - expected_rows.keys())
+        require(not (missing or extra), f"{collection} IDs differ from inputs: missing {missing}, unexpected {extra}")
+        for identifier, row in expected_rows.items():
+            actual = actual_rows[identifier]
+            for field in sorted(row.keys() | actual.keys()):
+                require(field in row and field in actual and actual[field] == row[field],
+                        f"{collection} {identifier}.{field} differs from rebuilt inputs")
+
+
+def main() -> None:
+    from build_site_data import build_snapshot
+
+    snapshot = read_json(DATA_PATH)
+    facilities, mapped, source_count = validate_snapshot(snapshot)
+    validate_against_inputs(snapshot, build_snapshot(ROOT / "data"))
+    print(f"PASS: {facilities} unique listings; {mapped} mapped; {source_count} source excerpts; input and output checks passed.")
+
+
+def read_json(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"FAIL: {path}: {error}") from error
 
 
 if __name__ == "__main__":
