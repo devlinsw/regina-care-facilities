@@ -264,6 +264,7 @@
         <p>Explore Regina care settings, compare memory and end-of-life support, and find the next question to ask.</p>
         <div class="hero-actions">
           <a class="primary-link" href="#explore-title">Explore care options <span aria-hidden="true">→</span></a>
+          <a id="admission-shortcut" href="#saskatchewan-special-care-home-admission" hidden>How to apply to a special care home</a>
           <span id="snapshot-label" class="snapshot-label">Research snapshot · loading</span>
         </div>
       </div>
@@ -641,6 +642,8 @@
       };
       const renderResources = (resources) => {
         const grid = $("#resource-grid");
+        const shortcut = $("#admission-shortcut");
+        const admissionId = shortcut.hash.slice(1);
         grid.innerHTML = resources.map(resource => {
           const source = resource.source_refs?.[0];
           const url = safeLink(source?.url);
@@ -650,8 +653,15 @@
             ? resource.source_refs?.find(entry => entry.id === resource.waitlist_source_ref) : undefined;
           const guidance = resource.waitlist_guidance
             ? `<p>${escapeHtml(resource.waitlist_guidance)} ${availabilityCitation(guidanceSource)}</p>` : "";
-          return `<article class="resource-card"><h3>${escapeHtml(resource.name)}</h3><p>${escapeHtml(resource.service_description || resource.eligibility_or_access || "Confirm details with the care team.")}</p>${guidance}${phone}${fax}${url ? `<span class="source-mini">Source: <a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.source_name || "Official information")} ↗</a>${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}</span>` : ""}</article>`;
+          const headingTarget = resource.id === admissionId ? ` id="${admissionId}" tabindex="-1"` : "";
+          return `<article class="resource-card"><h3${headingTarget}>${escapeHtml(resource.name)}</h3><p>${escapeHtml(resource.service_description || resource.eligibility_or_access || "Confirm details with the care team.")}</p>${guidance}${phone}${fax}${url ? `<span class="source-mini">Source: <a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.source_name || "Official information")} ↗</a>${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}</span>` : ""}</article>`;
         }).join("");
+        const heading = document.getElementById(admissionId);
+        shortcut.hidden = !heading;
+        if (heading && location.hash === shortcut.hash) {
+          heading.scrollIntoView();
+          heading.focus({ preventScroll: true });
+        }
       };
       const renderGuides = (sources) => {
         $("#footer-links").innerHTML = sources.map(source => `<a href="${safeLink(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join("");
@@ -690,6 +700,7 @@
           initMap();
         } catch (error) {
           setResultStatus("Directory data could not be loaded. Try refreshing the page.");
+          $("#admission-shortcut").hidden = true;
           $("#resource-grid").textContent = "Navigation resources could not be loaded.";
           $("#facility-list").innerHTML = `<div class="empty-state"><strong>We couldn’t load the research snapshot.</strong>Try refreshing. If the problem continues, check the site’s data file.</div>`;
           $("#map-status").textContent = "Data unavailable";
