@@ -115,6 +115,7 @@
     .legend-dot.private { background: var(--teal); }
     .legend-dot.community { background: var(--coral); }
     .legend-dot.unclear { background: var(--violet); }
+    .legend-dot.approx { background: transparent; border: 1px dashed currentColor; }
     .map-fineprint { margin: 0; padding: 0 16px 13px; color: #536579; font-size: 10px; }
     .listing-panel h3 { margin: 0; }
     .facility-list { display: grid; gap: 0; }
@@ -122,7 +123,7 @@
     .facility-card:last-child { border-bottom: 0; }
     .facility-card.is-highlighted { background: #f1f8fb; box-shadow: inset 3px 0 0 var(--teal); }
     .card-topline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .facility-card h4 { margin: 0; font-size: 16px; line-height: 1.22; letter-spacing: -.035em; }
+    .facility-card h3 { margin: 0; font-size: 16px; line-height: 1.22; letter-spacing: -.035em; }
     .category-tag { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; color: #245b7a; background: var(--blue-soft); font-size: 9px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
     .category-tag.private { color: #0d6e67; background: var(--teal-soft); }
     .category-tag.unclear { color: #604d90; background: var(--violet-soft); }
@@ -232,7 +233,7 @@
       #map { height: 42vh; min-height: 290px; }
       .map-legend { gap: 8px 11px; font-size: 10px; }
       .facility-card { padding: 14px 12px; }
-      .facility-card h4 { font-size: 15px; }
+      .facility-card h3 { font-size: 15px; }
       .category-tag { max-width: 130px; white-space: normal; text-align: center; }
       .section { padding: 45px 0 8px; }
       .pathway-grid, .resource-grid { grid-template-columns: 1fr; }
@@ -309,8 +310,8 @@
 
       <div class="directory-grid">
         <section class="map-panel" aria-labelledby="map-title">
-          <div class="panel-heading"><h3 id="map-title">Care locations in Regina</h3><span class="map-status" id="map-status">Loading map…</span></div>
-          <p id="tile-status" class="map-help"></p>
+          <div class="panel-heading"><h3 id="map-title">Care locations in Regina</h3><span class="map-status" id="map-status" role="status">Loading map…</span></div>
+          <p id="tile-status" class="map-help" role="status"></p>
           <p id="map-help" class="map-help" hidden>Use the pan and zoom buttons, or focus the map and use the arrow and + or − keys. Tab to a pin or cluster and press Enter or Space.</p>
           <div class="map-pan" role="group" aria-label="Pan map" hidden>
             <button type="button" data-pan="0,-100" aria-label="Pan north">↑</button>
@@ -324,6 +325,7 @@
             <span class="legend-item"><i class="legend-dot private"></i> Private / licensed</span>
             <span class="legend-item"><i class="legend-dot community"></i> Hospice / community</span>
             <span class="legend-item"><i class="legend-dot unclear"></i> Funding to confirm</span>
+            <span class="legend-item"><i class="legend-dot approx" aria-hidden="true"></i> Approximate street/area pin</span>
           </div>
           <p class="map-fineprint" id="map-note">Map location estimates use OpenStreetMap. Some address searches resolve only to a street or area; verify the exact address before travelling.</p>
         </section>
@@ -437,13 +439,23 @@
           return `<div class="source-item">${heading}<p class="source-meta">${escapeHtml(sourceLabel(source))}${date}${source.supports ? ` · ${escapeHtml(source.supports)}` : ""}</p>${source.evidence_excerpt ? `<blockquote>${escapeHtml(source.evidence_excerpt)}</blockquote>` : ""}${isAvailability ? `<p class="source-meta">${availabilityCaveat}</p>` : ""}</div>`;
         }).join("")}</details>`;
       };
+      const addressRoleLabels = { leasing: "Leasing address", administrative: "Administrative address" };
+      const precisionLabels = {
+        street_or_area_approximation: "Approximate street/area pin",
+        address_or_building: "Address/building match",
+        named_place: "Named-place match",
+      };
+      const hasPin = item => Boolean(item.coordinates) && !Object.hasOwn(addressRoleLabels, item.address_role);
+      const pinPrecision = item => precisionLabels[item.coordinates.precision] || "Map pin";
       const renderCard = (item) => {
+        const pinned = hasPin(item);
+        const role = Object.hasOwn(addressRoleLabels, item.address_role) ? addressRoleLabels[item.address_role] : "";
         const reports = availabilityReports(item);
-        const address = item.address ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>${escapeHtml(item.address)}</p>` : "";
+        const address = item.address ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>${role ? `<strong>${role}:</strong> ` : ""}${escapeHtml(item.address)}</p>` : "";
         const badges = [
           ...(item.has_memory_support_evidence ? [`<span class="mini-badge memory">Memory support noted</span>`] : []),
           ...(item.has_end_of_life_evidence ? [`<span class="mini-badge palliative">Palliative / end-of-life noted</span>`] : []),
-          ...(item.coordinates?.precision === "street_or_area_approximation" ? [`<span class="mini-badge approx">Approx. map match</span>`] : []),
+          `<span class="mini-badge${pinned && item.coordinates.precision === "street_or_area_approximation" ? " approx" : ""}">${pinned ? pinPrecision(item) : "No map pin"}</span>`,
           ...toList(item.care_types).slice(0, 2).map(x => `<span class="mini-badge">${escapeHtml(x)}</span>`),
         ].join("");
         const summaryParts = [];
@@ -460,8 +472,9 @@
         if (item.mapping_note) summaryParts.push(`<span class="claim-note">${escapeHtml(item.mapping_note)}</span>`);
         const summary = summaryParts.length ? `<p class="card-summary">${summaryParts.join("<br>")}</p>` : "";
         const phone = item.phone ? `<a href="tel:${escapeHtml(String(item.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(item.phone)}</a>` : "";
-        const mapLink = item.coordinates ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer">Open map ↗</a>` : "";
-        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3>${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${renderAvailability(item, reports)}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item, reports)}</article>`;
+        const mapLabel = pinned && item.coordinates.precision === "street_or_area_approximation" ? ` aria-label="Open map for ${escapeHtml(item.name)} (approximate street/area pin)"` : "";
+        const mapLink = pinned ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer"${mapLabel}>Open map ↗</a>` : "";
+        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3 tabindex="-1">${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${renderAvailability(item, reports)}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item, reports)}</article>`;
       };
       const currentItems = () => state.all.filter(item => {
         if (state.types.size && !state.types.has(item.category)) return false;
@@ -486,14 +499,17 @@
         const root = document.createElement("div");
         const title = document.createElement("p"); title.className = "popup-title"; title.textContent = item.name; root.appendChild(title);
         const type = document.createElement("p"); type.className = "popup-type"; type.textContent = `${typeName(item.category)}${item.address ? ` · ${item.address.split("(")[0].trim()}` : ""}`; root.appendChild(type);
-        if (item.coordinates?.precision === "street_or_area_approximation") { const note = document.createElement("p"); note.className="popup-type"; note.textContent="Approximate street/area map match"; root.appendChild(note); }
+        const note = document.createElement("p");
+        note.className = "popup-type";
+        note.textContent = pinPrecision(item);
+        root.appendChild(note);
         const button = document.createElement("button");
         button.type = "button";
         button.className = "popup-link";
         button.textContent = "View listing →";
         button.setAttribute("aria-label", `View listing for ${item.name}`);
         button.addEventListener("click", () => {
-          const heading = $(`#card-${CSS.escape(item.id)} h4`);
+          const heading = $(`#card-${CSS.escape(item.id)} h3`);
           if (!heading) return;
           heading.focus();
           state.map.closePopup();
@@ -518,8 +534,7 @@
         document.head.appendChild(asset);
       });
       const initMap = async () => {
-        const locations = state.all.filter(item => item.coordinates);
-        if (!locations.length) {
+        if (!state.all.some(hasPin)) {
           $("#map-status").textContent = "No reliable map matches";
           return;
         }
@@ -563,8 +578,9 @@
           }) : L.layerGroup();
           state.cluster.addTo(map);
           bindMapControls(map, mapElement);
-          map.fitBounds(L.latLngBounds(locations.map(({coordinates}) => [coordinates.lat, coordinates.lon])), { maxZoom: 12, animate: false });
-          drawMarkers(currentItems());
+          const pins = currentItems().filter(hasPin);
+          if (!pins.length) map.setView([50.45, -104.61], 12);
+          drawMarkers(pins);
           $("#map-help").hidden = false;
           $(".map-pan").hidden = false;
         } catch (error) {
@@ -599,16 +615,18 @@
           $(".popup-link", element).focus({ preventScroll: true });
         });
       };
-      const drawMarkers = (items) => {
+      const drawMarkers = (pins) => {
         if (!state.map || !state.cluster) return;
         state.cluster.clearLayers();
-        const points = [];
-        for (const item of items) {
-          if (!item.coordinates) continue;
+        if (pins.length) {
+          const points = pins.map(({ coordinates }) => [coordinates.lat, coordinates.lon]);
+          state.map.fitBounds(L.latLngBounds(points), { padding: [25, 25], maxZoom: 12, animate: false });
+        }
+        for (const item of pins) {
           const c = item.coordinates;
           const rough = c.precision === "street_or_area_approximation";
           const icon = L.divIcon({ className: "map-marker", html: `<div class="pin pin--${escapeHtml(item.category)}${rough ? " pin--street" : ""}" aria-hidden="true"><span>${typeLetter(item.category)}</span></div>`, iconSize: [44, 44], iconAnchor: [17, 34], popupAnchor: [0, -31] });
-          const label = `${item.name} · ${typeName(item.category)}${rough ? " · approximate location" : ""}`;
+          const label = `${item.name} · ${typeName(item.category)} · ${pinPrecision(item)}`;
           const marker = L.marker([c.lat, c.lon], { icon, title: label });
           marker.on("add", () => marker.getElement().setAttribute("aria-label", label));
           marker.bindPopup(popupContent(item), { maxWidth: Math.min(280, $("#map").clientWidth - 90) });
@@ -617,12 +635,10 @@
             (marker.getElement() || $("#map")).focus({ preventScroll: true });
           });
           state.cluster.addLayer(marker);
-          points.push([c.lat, c.lon]);
         }
-        if (points.length) {
-          state.map.fitBounds(L.latLngBounds(points), { padding: [25, 25], maxZoom: 12, animate: false });
-        }
-        $("#map-status").textContent = `${points.length} of ${items.length} results have map pins`;
+        const status = $("#map-status");
+        const message = pins.length ? "Map ready" : "No matching listings have map pins";
+        if (status.textContent !== message) status.textContent = message;
       };
       const setResultStatus = (message) => {
         const status = $("#result-count");
@@ -633,11 +649,14 @@
         const items = currentItems();
         const list = $("#facility-list");
         list.innerHTML = items.length ? items.map(renderCard).join("") : `<div class="empty-state"><strong>No matches in this snapshot.</strong>Clear a filter or try a broader search. Capability filters show documented mentions only.</div>`;
-        const message = items.length ? `${items.length} ${items.length === 1 ? "care option" : "care options"}` : "No matching care options";
+        const pins = items.filter(hasPin);
+        const total = items.length ? `${items.length} ${items.length === 1 ? "care option" : "care options"}` : "No matching care options";
+        const coverage = `${pins.length} of ${items.length} ${items.length === 1 ? "has a map pin" : "have map pins"}`;
+        const message = `${total}. ${coverage}.`;
         clearTimeout(statusTimer);
         if (settleStatus) statusTimer = setTimeout(() => setResultStatus(message), 250);
         else setResultStatus(message);
-        drawMarkers(items);
+        drawMarkers(pins);
       };
       const renderResources = (resources) => {
         const grid = $("#resource-grid");
