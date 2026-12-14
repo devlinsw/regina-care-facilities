@@ -274,7 +274,10 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 686204656
-      }
+      },
+      "feature_terms": [
+        "mechanical-lift transfers"
+      ]
     },
     {
       "id": "sk-pch-8389",
@@ -1256,7 +1259,10 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 1348308350
-      }
+      },
+      "alternate_names": [
+        "Brightwater Capital Crossing Senior Living"
+      ]
     },
     {
       "id": "sk-pch-7960",
@@ -1317,7 +1323,10 @@
           "source_type": "official_facility_or_operator"
         }
       ],
-      "coordinates": null
+      "coordinates": null,
+      "feature_terms": [
+        "hospital bed"
+      ]
     },
     {
       "id": "sk-pch-9237",
@@ -1400,6 +1409,9 @@
             "private:private-helping-hands-personal-care-home:operator-vacancy"
           ]
         }
+      ],
+      "alternate_names": [
+        "Helping Hands Personal Care Home"
       ]
     },
     {
@@ -2560,7 +2572,12 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 285051059
-      }
+      },
+      "feature_terms": [
+        "Dementia Unit",
+        "Complex Behavioural Unit",
+        "Mental Health Unit"
+      ]
     },
     {
       "id": "regina-wascana-grace-hospice",
@@ -2607,7 +2624,10 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 251871393
-      }
+      },
+      "alternate_names": [
+        "Regina Grace Hospice"
+      ]
     },
     {
       "id": "sk-pch-9233",
@@ -3485,7 +3505,10 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 661916711
-      }
+      },
+      "alternate_names": [
+        "Trinity Manor at Westerra"
+      ]
     },
     {
       "id": "private-venvi-marian-chateau",
@@ -3994,7 +4017,10 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 1001167311
-      }
+      },
+      "alternate_names": [
+        "Wintergreene Estates Retirement Residence"
+      ]
     }
   ],
   "navigation_resources": [
