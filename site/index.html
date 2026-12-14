@@ -89,8 +89,8 @@
     .clear-button { align-self: end; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--blue); cursor: pointer; font-size: 12px; font-weight: 750; text-decoration: underline; }
     .filter-explainer { margin: 8px 0 0; color: #536579; font-size: 11px; }
 
-    .results-head { display: flex; justify-content: space-between; align-items: end; gap: 15px; padding: 22px 0 13px; }
-    .results-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .results-head { padding: 22px 0 13px; }
+    #result-count { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
     .directory-jump { display: inline-flex; align-items: center; min-height: 44px; }
     .directory-grid > section > header { padding: 13px 16px; border-bottom: 1px solid var(--line); }
     #tile-status:empty { display: none; }
@@ -203,6 +203,12 @@
     .marker-cluster div { display: grid; place-items: center; width: 31px; height: 31px; margin: 4px; border-radius: 50%; color: white; background: var(--ink); font-size: 11px; font-weight: 800; }
     .leaflet-container { font: inherit; }
 
+    @media (width > 920px) and (min-height: 600px) {
+      .listing-panel { display: flex; flex-direction: column; max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); }
+      .listing-panel > header { flex: none; }
+      .facility-list { min-height: 0; overflow-y: auto; scroll-padding-block: 6px; }
+      .facility-list:focus-visible { outline-offset: -4px; }
+    }
     @media (max-width: 920px) {
       .wrap { width: min(100% - 32px, 760px); }
       .hero { grid-template-columns: minmax(0, 1.25fr) minmax(220px, .9fr); gap: 18px; padding: 30px 0; }
@@ -228,7 +234,6 @@
       .searchbox { min-width: 0; flex-basis: 100%; }
       .clear-button { min-height: 44px; margin-left: auto; }
       .filter-explainer { max-width: 100%; font-size: 10px; }
-      .results-head { align-items: start; }
       #map { height: 42vh; min-height: 290px; }
       .map-legend { gap: 8px 11px; font-size: 10px; }
       .facility-card { padding: 14px 12px; }
@@ -303,7 +308,6 @@
       </div>
 
       <div class="results-head">
-        <p id="result-count" role="status" aria-atomic="true">Loading care options…</p>
         <a class="directory-jump" href="#listing-title">Skip map and go to listings</a>
       </div>
 
@@ -330,6 +334,7 @@
         <section class="listing-panel" aria-labelledby="listing-title">
           <header>
             <h3 id="listing-title" tabindex="-1">Care option listings</h3>
+            <p id="result-count" role="status" aria-atomic="true">Loading care options…</p>
             <a class="directory-jump" href="#explore-title">Return to directory filters</a>
           </header>
           <div class="facility-list" id="facility-list"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
@@ -374,6 +379,22 @@
       const state = { all: [], types: new Set(), features: new Set(), query: "", map: null, cluster: null };
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const list = $("#facility-list");
+      const listingLayout = matchMedia("(width > 920px) and (min-height: 600px)");
+      const syncListingFocus = () => {
+        if (listingLayout.matches) {
+          list.tabIndex = 0;
+          list.setAttribute("role", "group");
+          list.setAttribute("aria-label", "Care option results");
+        } else {
+          if (document.activeElement === list) $("#listing-title").focus();
+          list.removeAttribute("tabindex");
+          list.removeAttribute("role");
+          list.removeAttribute("aria-label");
+        }
+      };
+      listingLayout.addEventListener("change", syncListingFocus);
+      syncListingFocus();
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
       const safeLink = (value) => { try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; } catch { return ""; } };
       const typeName = (category) => ({ public: "Public care", private: "Private / licensed", unclear: "Funding to confirm", community: "Hospice / community" }[category] || "Care option");
@@ -461,7 +482,7 @@
         const summary = summaryParts.length ? `<p class="card-summary">${summaryParts.join("<br>")}</p>` : "";
         const phone = item.phone ? `<a href="tel:${escapeHtml(String(item.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(item.phone)}</a>` : "";
         const mapLink = item.coordinates ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer">Open map ↗</a>` : "";
-        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3>${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${renderAvailability(item, reports)}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item, reports)}</article>`;
+        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h4 tabindex="-1">${escapeHtml(item.name)}</h4><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${renderAvailability(item, reports)}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item, reports)}</article>`;
       };
       const currentItems = () => state.all.filter(item => {
         if (state.types.size && !state.types.has(item.category)) return false;
@@ -631,8 +652,8 @@
       let statusTimer;
       const render = (settleStatus = false) => {
         const items = currentItems();
-        const list = $("#facility-list");
         list.innerHTML = items.length ? items.map(renderCard).join("") : `<div class="empty-state"><strong>No matches in this snapshot.</strong>Clear a filter or try a broader search. Capability filters show documented mentions only.</div>`;
+        list.scrollTop = 0;
         const message = items.length ? `${items.length} ${items.length === 1 ? "care option" : "care options"}` : "No matching care options";
         clearTimeout(statusTimer);
         if (settleStatus) statusTimer = setTimeout(() => setResultStatus(message), 250);
@@ -691,7 +712,7 @@
         } catch (error) {
           setResultStatus("Directory data could not be loaded. Try refreshing the page.");
           $("#resource-grid").textContent = "Navigation resources could not be loaded.";
-          $("#facility-list").innerHTML = `<div class="empty-state"><strong>We couldn’t load the research snapshot.</strong>Try refreshing. If the problem continues, check the site’s data file.</div>`;
+          list.innerHTML = `<div class="empty-state"><strong>We couldn’t load the research snapshot.</strong>Try refreshing. If the problem continues, check the site’s data file.</div>`;
           $("#map-status").textContent = "Data unavailable";
         }
       };
