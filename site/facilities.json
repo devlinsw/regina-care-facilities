@@ -4000,6 +4000,35 @@
   ],
   "navigation_resources": [
     {
+      "id": "saskatchewan-special-care-home-admission",
+      "name": "How to apply to a special care home",
+      "resource_type": "provincial admission and eligibility pathway",
+      "city": "Regina (province-wide process)",
+      "phone": null,
+      "service_description": "To apply to a special care home, contact the Saskatchewan Health Authority. A coordinator reviews your health, what you can do day to day, where you live and what support you have. They determine what care you need and decide whether to approve admission.",
+      "eligibility_or_access": "Contact SHA for an assessment. The general pathway applies to special-care-home placements; independently marketed assisted-living suites may have separate terms.",
+      "source_refs": [
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "To apply for admission to a special care home, contact the Saskatchewan Health Authority. The health authority contact in your community will assign you an Assessor Coordinator/Client Care Coordinator who will review, determine the type of care you require, and approve admission to a special care home.",
+          "source_type": "government",
+          "supports": "Official provincial assessment, approval, and wait-list process.",
+          "source_name": "Special care home admission information (Government of Saskatchewan)"
+        },
+        {
+          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
+          "retrieved_on": "2026-11-25",
+          "evidence_excerpt": "If a bed is not immediately available, you will be placed on a wait list.",
+          "supports": "Provincial wait-list guidance for special-care-home applicants.",
+          "id": "provincial-waitlist",
+          "source_name": "Government of Saskatchewan"
+        }
+      ],
+      "waitlist_guidance": "If your admission is approved and a bed isn’t available right away, you’ll be placed on a wait list. Check with the Saskatchewan Health Authority about the current process.",
+      "waitlist_source_ref": "provincial-waitlist"
+    },
+    {
       "id": "regina-palliative-home-care-team",
       "name": "Regina Palliative Home Care Team",
       "resource_type": "community-based home-care team",
@@ -4031,34 +4060,6 @@
           "evidence_excerpt": "### Pasqua Hospital Palliative Care Unit (Regina)\n\nSupporting patients and families with palliative needs, the palliative care unit provides short-term care, symptom management, plans for discharge, or end-of-life care."
         }
       ]
-    },
-    {
-      "id": "saskatchewan-special-care-home-admission",
-      "name": "Special care home assessment and admission pathway",
-      "resource_type": "provincial admission and eligibility pathway",
-      "city": "Regina (province-wide process)",
-      "phone": null,
-      "service_description": "The Province directs families to contact SHA; an assessor/client-care coordinator reviews care needs and approves admission.",
-      "eligibility_or_access": "Contact SHA for an assessment. The general pathway applies to special-care-home placements; independently marketed assisted-living suites may have separate terms.",
-      "source_refs": [
-        {
-          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
-          "retrieved_on": "2026-11-25",
-          "evidence_excerpt": "To apply for admission to a special care home, contact the Saskatchewan Health Authority. The health authority contact in your community will assign you an Assessor Coordinator/Client Care Coordinator who will review, determine the type of care you require, and approve admission to a special care home.",
-          "source_type": "government",
-          "supports": "Official provincial assessment, approval, and wait-list process."
-        },
-        {
-          "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
-          "retrieved_on": "2026-11-25",
-          "evidence_excerpt": "If a bed is not immediately available, you will be placed on a wait list.",
-          "supports": "Provincial wait-list guidance for special-care-home applicants.",
-          "id": "provincial-waitlist",
-          "source_name": "Government of Saskatchewan"
-        }
-      ],
-      "waitlist_guidance": "A wait list may apply when no bed is immediately available. Confirm the current process with SHA.",
-      "waitlist_source_ref": "provincial-waitlist"
     }
   ],
   "source_guides": [
