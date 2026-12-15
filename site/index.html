@@ -296,7 +296,7 @@
             <button class="filter-chip" type="button" data-feature="palliative" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Palliative / end-of-life noted <span class="chip-count" data-count="palliative">—</span></button>
           </div>
           <label class="searchbox">
-            Search by name, address, or care type
+            Search by name, address, care type, or service
             <input id="search" type="search" autocomplete="off">
           </label>
           <button class="clear-button" id="clear-filters" type="button">Clear filters</button>
@@ -382,6 +382,29 @@
       const typeName = (category) => ({ public: "Public care", private: "Private / licensed", unclear: "Funding to confirm", community: "Hospice / community" }[category] || "Care option");
       const typeLetter = (category) => ({ public: "S", private: "P", unclear: "?", community: "H" }[category] || "•");
       const typeClass = (category) => ({ public: "", private: "private", unclear: "unclear", community: "community" }[category] || "");
+      const normalizeSearch = (value) => value.normalize("NFC").toLowerCase()
+        .replace(/[‘’]/g, "'").replace(/[‐‑‒–—―]/g, "-").replace(/\s+/g, " ").trim();
+      const stringEntries = (value) => Array.isArray(value)
+        ? value.filter(entry => typeof entry === "string")
+        : [];
+      const searchIndex = new Map();
+      const searchTerms = (item) => {
+        const values = [
+          item.name, ...stringEntries(item.alternate_names), item.address,
+          item.category_label, typeName(item.category),
+          ...stringEntries(item.care_types).map(type => type.replaceAll("_", " ")),
+          ...stringEntries(item.feature_terms),
+        ];
+        if (typeof item.services === "string") values.push(item.services);
+        else values.push(...stringEntries(item.services));
+        if (item.has_memory_support_evidence) {
+          values.push("Memory support noted", "Memory support", "Memory care");
+        }
+        if (item.has_end_of_life_evidence) {
+          values.push("Palliative / end-of-life noted", "Palliative care", "End-of-life care");
+        }
+        return stringEntries(values).map(normalizeSearch).filter(Boolean);
+      };
       const dateText = (date) => { if (!date) return "Date not recorded"; const d = new Date(`${date}T12:00:00Z`); return Number.isNaN(d.valueOf()) ? date : d.toLocaleDateString("en-CA", {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}); };
       const dateLabel = (label, date) => {
         if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) return "";
@@ -481,11 +504,7 @@
         if (state.types.size && !state.types.has(item.category)) return false;
         if (state.features.has("memory") && !item.has_memory_support_evidence) return false;
         if (state.features.has("palliative") && !item.has_end_of_life_evidence) return false;
-        if (state.query) {
-          const text = [item.name, item.address, item.category_label, ...(item.care_types || [])].join(" ").toLocaleLowerCase();
-          if (!text.includes(state.query)) return false;
-        }
-        return true;
+        return !state.query || searchIndex.get(item.id).some(value => value.includes(state.query));
       });
       const updateFilterCounts = () => {
         const counts = { public: 0, private: 0, unclear: 0, community: 0, memory: 0, palliative: 0 };
@@ -698,7 +717,7 @@
           button.setAttribute("aria-pressed", String(state.features.has(key)));
           render();
         }));
-        $("#search").addEventListener("input", event => { state.query = event.target.value.trim().toLocaleLowerCase(); render(true); });
+        $("#search").addEventListener("input", event => { state.query = normalizeSearch(event.target.value); render(true); });
         $("#clear-filters").addEventListener("click", () => {
           state.types.clear(); state.features.clear(); state.query = ""; $("#search").value = "";
           $$('[data-type],[data-feature]').forEach(button => button.setAttribute("aria-pressed", "false")); render();
@@ -710,6 +729,7 @@
           if (!response.ok) throw new Error(`Directory data returned ${response.status}`);
           const data = await response.json();
           state.all = data.facilities || [];
+          for (const item of state.all) searchIndex.set(item.id, searchTerms(item));
           $("#snapshot-label").textContent = `Research snapshot · ${dateText(data.retrieved_on)}`;
           $("#footer-date").textContent = dateText(data.retrieved_on);
           $("#map-note").textContent = data.map_note || "Map pins are approximate address matches from OpenStreetMap.";

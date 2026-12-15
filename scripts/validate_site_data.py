@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -18,6 +19,24 @@ def require(condition: bool, message: str) -> None:
 
 def nonblank(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def search_term_key(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFC", value).lower().split())
+
+
+def validate_search_terms(item):
+    for field in ("alternate_names", "feature_terms"):
+        if field not in item:
+            continue
+        terms = item[field]
+        require(isinstance(terms, list) and all(nonblank(term) for term in terms),
+                f"{field} must be an array of nonblank strings for {item['id']}")
+        keys = {search_term_key(term) for term in terms}
+        require(len(keys) == len(terms), f"duplicate {field} for {item['id']}")
+        if field == "alternate_names":
+            require(search_term_key(item["name"]) not in keys,
+                    f"alternate name duplicates the canonical title for {item['id']}")
 
 
 def calendar_day(value):
@@ -88,6 +107,7 @@ def main() -> None:
     source_count = 0
     for item in facilities:
         require(item.get("name") and item.get("category_label"), f"record {item['id']} needs a name and category")
+        validate_search_terms(item)
         require(item["category"] in {"private", "public", "unclear", "community"}, f"invalid category for {item['id']}")
         require(isinstance(item.get("sources"), list) and item["sources"], f"record {item['id']} needs source evidence")
         require(item.get("has_memory_support_evidence") == bool(item.get("memory_support_evidence")), f"memory flag/evidence mismatch for {item['id']}")
