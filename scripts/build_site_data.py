@@ -10,7 +10,6 @@ from typing import Any
 from validate_site_data import search_term_key, validate_navigation, validate_reports, validate_sources
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
 SITE = ROOT / "site"
 
 
@@ -39,10 +38,10 @@ def clean_map_query(address: str | None) -> str | None:
 
 
 def normalize_evidence(record: dict[str, Any], kind: str) -> dict[str, Any]:
-    raw = record.get("source_refs" if kind == "public" else "sources", []) or []
+    raw = record.get("source_refs" if kind == "public" else "sources")
     source_ids = validate_sources(raw, record["id"])
     reports = record.get("availability_reports", [])
-    validate_reports(reports, source_ids, record["id"])
+    validate_reports(reports, source_ids, record["id"], record.get("price"))
     qualified = {ref: f"{kind}:{record['id']}:{ref}" for ref in source_ids}
     result = []
     for source in raw:
@@ -70,7 +69,6 @@ def normalize_evidence(record: dict[str, Any], kind: str) -> dict[str, Any]:
         "sources": result,
         "availability_reports": [
             {**report, "source_refs": [qualified[ref] for ref in report["source_refs"]]}
-            if "source_refs" in report else report
             for report in reports
         ],
     }
@@ -154,21 +152,44 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
     return record
 
 
-def main() -> None:
-    pch_doc = load("licensed-personal-care-homes.json")
-    public_doc = load("public-special-care-homes.json")
-    private_doc = load("private-senior-residences.json")
-    nav_doc = load("care-navigation-resources.json")
-    for resource in nav_doc["resources"]:
-        validate_navigation(resource)
-    geocode_file = DATA / "osm-geocodes.json"
-    geocodes = json.loads(geocode_file.read_text(encoding="utf-8")) if geocode_file.exists() else {}
+def build_snapshot(data_dir: Path) -> dict[str, Any]:
+    pch_file = "licensed-personal-care-homes.json"
+    public_file = "public-special-care-homes.json"
+    private_file = "private-senior-residences.json"
+    nav_file = "care-navigation-resources.json"
+    pch_doc = read_json(data_dir / pch_file)
+    public_doc = read_json(data_dir / public_file)
+    private_doc = read_json(data_dir / private_file)
+    nav_doc = read_json(data_dir / nav_file)
+    registry = validate_input(pch_doc, pch_file, "facilities", "pch")
+    public = validate_input(public_doc, public_file, "facilities", "public")
+    private = validate_input(private_doc, private_file, "facilities", "private")
+    validate_input(nav_doc, nav_file, "resources", "navigation")
+    programs = index_records(public_doc.get("related_palliative_programs"), f"{public_file} related_palliative_programs")
+    for identifier, program in programs.items():
+        parent = program.get("parent_facility_id")
+        require(nonblank(parent) and parent in public, f"{identifier} invalid parent_facility_id {parent!r}")
+        require(nonblank(program.get("program_type")), f"{identifier} program_type missing")
 
-    private_by_registry = {
-        item.get("registry_cross_reference"): item
-        for item in private_doc["facilities"]
-        if item.get("registry_cross_reference")
-    }
+    seen_ids = set()
+    for population in (registry, public, private, programs):
+        repeated = seen_ids.intersection(population)
+        require(not repeated, f"duplicate facility IDs across input collections: {sorted(repeated)}")
+        seen_ids.update(population)
+    geocode_file = data_dir / "osm-geocodes.json"
+    geocodes = read_json(geocode_file) if geocode_file.exists() else {}
+    require(isinstance(geocodes, dict), "osm-geocodes.json must be an object")
+
+    private_by_registry = {}
+    for identifier, item in private.items():
+        target = item.get("registry_cross_reference")
+        if target is None:
+            continue
+        require(nonblank(target) and target in registry,
+                f"{identifier} invalid registry_cross_reference {target!r}")
+        require(target not in private_by_registry,
+                f"{identifier} duplicates registry_cross_reference {target}")
+        private_by_registry[target] = item
     used_private_ids: set[str] = set()
     records: list[dict[str, Any]] = []
 
@@ -256,8 +277,14 @@ def main() -> None:
     for record in records:
         if record["map_query"]:
             match = geocodes.get(record["map_query"])
+            require(match is None or isinstance(match, dict),
+                    f"{record['id']} cached geocode must be an object")
             if match and match.get("status") == "ok":
+                require(calendar_day(match.get("retrieved_on")),
+                        f"{record['id']} cached geocode retrieval date is invalid")
                 result_address = match.get("address") or {}
+                require(isinstance(result_address, dict),
+                        f"{record['id']} cached geocode address must be an object")
                 precision = match.get("precision")
                 if not precision:
                     display = (match.get("display_name") or "").casefold()
@@ -268,7 +295,7 @@ def main() -> None:
                     else:
                         precision = "street_or_area_approximation"
                 record["coordinates"] = {
-                    "lat": match["lat"], "lon": match["lon"],
+                    "lat": match.get("lat"), "lon": match.get("lon"),
                     "display_name": match.get("display_name"),
                     "precision": precision,
                     "matched_query": match.get("matched_query", record["map_query"]),
@@ -301,9 +328,15 @@ def main() -> None:
             {"label": "Saskatchewan Health Authority: palliative-care services", "url": "https://www.saskhealthauthority.ca/your-health/conditions-illnesses-services-wellness/all-z/palliative-care/available-palliative-care-services"},
         ],
     }
+    validate_snapshot(output)
+    return output
+
+
+def main() -> None:
+    output = build_snapshot(ROOT / "data")
     SITE.mkdir(parents=True, exist_ok=True)
     (SITE / "facilities.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Built {len(records)} unique directory records; {output['mapped_count']} currently have geocoded points.")
+    print(f"Built {output['record_count']} unique directory records; {output['mapped_count']} currently have geocoded points.")
 
 
 if __name__ == "__main__":

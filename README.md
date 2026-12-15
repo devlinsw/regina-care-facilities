@@ -50,6 +50,33 @@ python3 scripts/validate_site_data.py
 
 `python3 scripts/geocode_site_data.py` refreshes missing or street-level address matches using rate-limited OpenStreetMap Nominatim requests; review the precision and notes before publishing any changed coordinates. The map is not entrance-verified, and eight records are currently unpinned. The HTML includes `noindex`/`nofollow` because this is an early review draft. Cloudflare Pages Direct Upload is static/manual: future Git pushes will not deploy automatically.
 
+## Local regression checks
+
+Run from the repository root with Python and its standard library.
+
+```bash
+python3 -B scripts/validate_site_data.py
+python3 -B -m unittest discover -s tests -v
+```
+
+The validator checks the generated schema, counts, dated sources and report citations, then compares the snapshot with a rebuild from the local inputs. The tests exercise corrupt copies and verify an isolated CLI rebuild matches `site/facilities.json` byte for byte. Both commands use the checked-in geocode cache and work offline.
+
+Serve the production page for a browser walkthrough, following the local setup in [the accessibility audit](ACCESSIBILITY-AUDIT.md).
+
+```bash
+python3 -B -m http.server 8765 --bind 127.0.0.1 --directory site
+```
+
+Open <http://127.0.0.1:8765/>. Use `site/facilities.json` for expected card IDs and counts. Each listing has a `data-id` attribute, and the result count settles after the search input debounce.
+
+1. Compare the initial cards, result count, navigation resources and snapshot date with the JSON.
+2. Search for `  qUEEn vICToria  `, `4518 Montague` and a no-match term. Check results and the settled count. Select Private and Public together to verify category OR. Toggle Memory and Palliative independently and together to verify both evidence requirements. Add a name query with active filters. Clear all and verify the input and pressed states reset and the full list returns.
+3. Open **Evidence & sources** on Helping Hands and Queen Victoria Estates. Compare the report wording, source links, checked dates, excerpts and availability caveat. Helping Hands has an unconfirmed operator report. Queen Victoria lists select apartments with unknown estimated wait and join status, two checked citations and the exact price with exclusions. Both fixtures omit a publisher report date.
+4. Inspect Harvest Haven's published monthly price, the Williston's conflicting prices and research note, Queen Victoria's unknown capability wording, and Archangels' positive capability labels. In Care navigation, compare the provincial assessment resource's conditional waitlist guidance, government source link and checked date.
+5. With map assets loaded, count coordinates in the full list and in Private results and compare them with the map status. Search for the Williston and verify one card and zero pins. In a fresh browser context, block `unpkg.com` and reload. Verify the map fallback appears and search and category filtering still work. Stop the server when finished.
+
+See [the regression run record](REGRESSION-CHECKS.md) for outcomes and coverage gaps.
+
 ## Geography and next scope
 
 Initial geography is Regina proper. Nearby communities should be labeled separately rather than silently mixed in. Useful future work: re-check the dated entries, reconcile official facility lists and registry records, clarify the unresolved conflicts, and systematically research additional residential options before treating the directory as broadly comprehensive.
