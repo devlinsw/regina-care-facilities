@@ -18,11 +18,9 @@ def load(name: str) -> dict[str, Any]:
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
-def clean_map_query(address: str | None, name: str) -> str | None:
+def clean_map_query(address: str | None) -> str | None:
     if not address:
         return None
-    if name == "The Williston — Harbour Landing" or address.lstrip().lower().startswith("the leasing centre"):
-        return None  # Published address is a leasing centre, not a verified residence location.
     # Remove address annotations before the source's conflicting postal note.
     text = address.split(" (", 1)[0].split(";", 1)[0]
     text = re.sub(r",?\s*\d+(?:st|nd|rd|th)\s+and\s+\d+(?:st|nd|rd|th)\s+floor\b", ",", text, flags=re.I)
@@ -100,7 +98,8 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
                 admission: Any = None, parent_facility_id: Any = None) -> dict[str, Any]:
     memory_text = supported_claim(memory)
     end_text = supported_claim(end_of_life)
-    map_query = clean_map_query(address, name)
+    is_leasing = name == "The Williston — Harbour Landing" or (address or "").lstrip().lower().startswith("the leasing centre")
+    map_query = None if is_leasing else clean_map_query(address)
     record = {
         "id": identifier,
         "name": name,
@@ -127,6 +126,9 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
         "sources": sources,
         "coordinates": None,
     }
+    if is_leasing:
+        record["address_role"] = "leasing"
+        record["mapping_note"] = "The published address is for the leasing centre. A residence location has not been verified."
     if availability_reports:
         record["availability_reports"] = availability_reports
     return record

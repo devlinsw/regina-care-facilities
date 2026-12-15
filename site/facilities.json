@@ -3338,7 +3338,7 @@
       "record_type": "supplemental_private_senior_residence",
       "address": "The Leasing Centre, 5501 Parliament Ave, Regina, SK S4W 0T5",
       "map_query": null,
-      "mapping_note": "No facility location geocoded; the published address is missing or is a leasing-office address.",
+      "mapping_note": "The published address is for the leasing centre. A residence location has not been verified.",
       "phone": "306-209-5414; 877-361-7833",
       "operator": "The Williston; its site says it is a joint venture by Porchlight Developments and Marwest Management.",
       "care_types": [
@@ -3406,7 +3406,8 @@
           "source_type": "official_facility_or_operator"
         }
       ],
-      "coordinates": null
+      "coordinates": null,
+      "address_role": "leasing"
     },
     {
       "id": "sk-pch-9118",

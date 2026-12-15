@@ -96,6 +96,13 @@ def main() -> None:
         source_ids = validate_sources(item["sources"], item["id"])
         validate_reports(item.get("availability_reports", []), source_ids, item["id"])
         coords = item.get("coordinates")
+        if item["id"] == "private-the-williston-harbour-landing":
+            require(item.get("address_role") == "leasing", "The Williston needs a leasing address role")
+        if "address_role" in item:
+            require(item["address_role"] in ("leasing", "administrative"), f"invalid address role for {item['id']}")
+            require(nonblank(item.get("address")), f"address role needs a published address for {item['id']}")
+            require(nonblank(item.get("mapping_note")), f"address role needs a mapping explanation for {item['id']}")
+            require(item.get("map_query") is None and coords is None, f"non-care address cannot be geocoded for {item['id']}")
         if coords:
             mapped += 1
             require(50.20 <= float(coords["lat"]) <= 50.70 and -105.00 <= float(coords["lon"]) <= -104.10, f"map point outside Regina review bounds for {item['id']}")
