@@ -8,6 +8,7 @@
     {
       "id": "sha-harmony-meadows",
       "name": "Harmony Meadows Special Care Home",
+      "alternate_names": ["Brightwater Capital Crossing Senior Living"],
       "address": "1325 Argyle Street North, Regina, SK S4X 0R2",
       "phone": "1-306-559-0160",
       "provider_status": "Saskatchewan Health Authority-operated since 2026-11-02",
@@ -476,6 +477,7 @@
     {
       "id": "regina-wascana-grace-hospice",
       "name": "Regina Wascana Grace Hospice",
+      "alternate_names": ["Regina Grace Hospice"],
       "program_type": "residential hospice / palliative care",
       "parent_facility_id": "william-booth-special-care-home",
       "address": "50 Angus Road, Regina, SK S4R 8P6",

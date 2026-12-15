@@ -738,6 +738,7 @@
       ],
       "memory_care": "Not specified in the cited evidence; registry says the home cannot admit or care for residents at risk of wandering.",
       "palliative_end_of_life": null,
+      "feature_terms": ["hospital bed"],
       "services": "Private bathroom and hospital bed, shared kitchen and living area, access to dining and recreation, care manager and trained personal support workers, 24/7 staffing.",
       "price": "$4,799/month.",
       "contact": "306-564-1210",
@@ -779,6 +780,7 @@
       ],
       "memory_care": "Secondary directory lists heavy care including dementia care.",
       "palliative_end_of_life": "Secondary directory says it offers end-of-life care with palliative support.",
+      "feature_terms": ["mechanical-lift transfers"],
       "services": "Secondary directory lists two certified care aides on every shift, mechanical-lift transfers, catheter care, oxygen, wound care and glucose monitoring.",
       "service_display": [
         {

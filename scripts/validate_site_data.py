@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -18,6 +19,24 @@ def require(condition: bool, message: str) -> None:
 
 def nonblank(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def search_term_key(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFC", value).lower().split())
+
+
+def validate_search_terms(item):
+    for field in ("alternate_names", "feature_terms"):
+        if field not in item:
+            continue
+        terms = item[field]
+        require(isinstance(terms, list) and all(nonblank(term) for term in terms),
+                f"{field} must be an array of nonblank strings for {item['id']}")
+        keys = {search_term_key(term) for term in terms}
+        require(len(keys) == len(terms), f"duplicate {field} for {item['id']}")
+        if field == "alternate_names":
+            require(search_term_key(item["name"]) not in keys,
+                    f"alternate name duplicates the canonical title for {item['id']}")
 
 
 def calendar_day(value):
@@ -89,6 +108,7 @@ def main() -> None:
     source_count = 0
     for item in facilities:
         require(item.get("name") and item.get("category_label"), f"record {item['id']} needs a name and category")
+        validate_search_terms(item)
         require(item["category"] in {"private", "public", "unclear", "community"}, f"invalid category for {item['id']}")
         require(isinstance(item.get("sources"), list) and item["sources"], f"record {item['id']} needs source evidence")
         require(item.get("has_memory_support_evidence") == bool(item.get("memory_support_evidence")), f"memory flag/evidence mismatch for {item['id']}")
@@ -97,6 +117,13 @@ def main() -> None:
         source_ids = validate_sources(item["sources"], item["id"])
         validate_reports(item.get("availability_reports", []), source_ids, item["id"])
         coords = item.get("coordinates")
+        if item["id"] == "private-the-williston-harbour-landing":
+            require(item.get("address_role") == "leasing", "The Williston needs a leasing address role")
+        if "address_role" in item:
+            require(item["address_role"] in ("leasing", "administrative"), f"invalid address role for {item['id']}")
+            require(nonblank(item.get("address")), f"address role needs a published address for {item['id']}")
+            require(nonblank(item.get("mapping_note")), f"address role needs a mapping explanation for {item['id']}")
+            require(item.get("map_query") is None and coords is None, f"non-care address cannot be geocoded for {item['id']}")
         if coords:
             mapped += 1
             require(50.20 <= float(coords["lat"]) <= 50.70 and -105.00 <= float(coords["lon"]) <= -104.10, f"map point outside Regina review bounds for {item['id']}")

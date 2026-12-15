@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from validate_site_data import validate_navigation, validate_reports, validate_sources
+from validate_site_data import search_term_key, validate_navigation, validate_reports, validate_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -18,11 +18,9 @@ def load(name: str) -> dict[str, Any]:
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
-def clean_map_query(address: str | None, name: str) -> str | None:
+def clean_map_query(address: str | None) -> str | None:
     if not address:
         return None
-    if name == "The Williston — Harbour Landing" or address.lstrip().lower().startswith("the leasing centre"):
-        return None  # Published address is a leasing centre, not a verified residence location.
     # Remove address annotations before the source's conflicting postal note.
     text = address.split(" (", 1)[0].split(";", 1)[0]
     text = re.sub(r",?\s*\d+(?:st|nd|rd|th)\s+and\s+\d+(?:st|nd|rd|th)\s+floor\b", ",", text, flags=re.I)
@@ -90,10 +88,22 @@ def supported_claim(value: Any) -> str | None:
     return value.strip()
 
 
+def unique_search_terms(terms: list[str], *, excluding: str = "") -> list[str]:
+    seen = {"", search_term_key(excluding)}
+    unique = []
+    for term in terms:
+        key = search_term_key(term)
+        if key not in seen:
+            seen.add(key)
+            unique.append(term.strip())
+    return unique
+
+
 def make_record(*, identifier: str, name: str, kind: str, category: str,
                 care_label: str, address: str | None, phone: str | None,
                 sources: list[dict[str, Any]], availability_reports: list[dict[str, Any]],
                 care_types: list[str] | None = None,
+                alternate_names: list[str] | None = None, feature_terms: list[str] | None = None,
                 memory: Any = None, end_of_life: Any = None, services: Any = None,
                 price: Any = None, capacity: Any = None, notes: Any = None,
                 registry_notes: Any = None, operator: Any = None,
@@ -102,7 +112,8 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
                 inspection_on: Any = None) -> dict[str, Any]:
     memory_text = supported_claim(memory)
     end_text = supported_claim(end_of_life)
-    map_query = clean_map_query(address, name)
+    is_leasing = name == "The Williston — Harbour Landing" or (address or "").lstrip().lower().startswith("the leasing centre")
+    map_query = None if is_leasing else clean_map_query(address)
     record = {
         "id": identifier,
         "name": name,
@@ -129,14 +140,17 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
         "sources": sources,
         "coordinates": None,
     }
-    for field, value in (
-        ("service_display", service_display), ("cost_display", cost_display),
-        ("inspection_on", inspection_on),
-    ):
-        if value is not None:
-            record[field] = value
+    if is_leasing:
+        record["address_role"] = "leasing"
+        record["mapping_note"] = "The published address is for the leasing centre. A residence location has not been verified."
     if availability_reports:
         record["availability_reports"] = availability_reports
+    aliases = unique_search_terms(alternate_names or [], excluding=name)
+    features = unique_search_terms(feature_terms or [])
+    if aliases:
+        record["alternate_names"] = aliases
+    if features:
+        record["feature_terms"] = features
     return record
 
 
@@ -168,7 +182,11 @@ def main() -> None:
         registry = item.get("registry", {})
         options = item.get("care_options", {})
         evidence = normalize_evidence(item, "pch")
+        alternate_names = list(item.get("alternate_names", []))
+        feature_terms = list(item.get("feature_terms", []))
         if profile:
+            alternate_names.extend([profile["name"], *profile.get("alternate_names", [])])
+            feature_terms.extend(profile.get("feature_terms", []))
             for key, values in normalize_evidence(profile, "private").items():
                 evidence[key].extend(values)
         records.append(make_record(
@@ -176,6 +194,7 @@ def main() -> None:
             category="private", care_label="Licensed personal care home · private setting",
             address=addr, phone=contact.get("phone_as_published"), **evidence,
             care_types=profile.get("care_type", []) if profile else ["Licensed personal care home"],
+            alternate_names=alternate_names, feature_terms=feature_terms,
             memory=profile.get("memory_care") if profile else options.get("memory_or_dementia_care"),
             end_of_life=profile.get("palliative_end_of_life") if profile else options.get("palliative_or_end_of_life_care"),
             services=profile.get("services") if profile else None,
@@ -197,6 +216,8 @@ def main() -> None:
             category=category, care_label=label, address=item.get("address"), phone=item.get("phone"),
             **normalize_evidence(item, "public"),
             care_types=[item.get("record_type", "Special care home")],
+            alternate_names=item.get("alternate_names"),
+            feature_terms=[*item.get("feature_terms", []), *item.get("specialized_bed_types", [])],
             memory=item.get("memory_dementia"), end_of_life=item.get("palliative_end_of_life"),
             services=item.get("services"), capacity=item.get("beds"), notes=item.get("notes"),
             operator=item.get("operator") or item.get("provider_status"),
@@ -213,6 +234,7 @@ def main() -> None:
             category="private", care_label="Private senior residence",
             address=item.get("address"), phone=item.get("contact"), **normalize_evidence(item, "private"),
             care_types=item.get("care_type", []), memory=item.get("memory_care"),
+            alternate_names=item.get("alternate_names"), feature_terms=item.get("feature_terms"),
             end_of_life=item.get("palliative_end_of_life"), services=item.get("services"),
             price=item.get("price"), notes=item.get("notes"), operator=item.get("operator"),
             service_display=item.get("service_display"), cost_display=item.get("cost_display"),
@@ -225,6 +247,7 @@ def main() -> None:
             category="community", care_label="Residential hospice · community program",
             address=item.get("address"), phone=item.get("phone"), **normalize_evidence(item, "public"),
             care_types=[item.get("program_type", "Residential hospice")],
+            alternate_names=item.get("alternate_names"), feature_terms=item.get("feature_terms"),
             end_of_life="Residential hospice with documented palliative-care beds.",
             capacity=item.get("beds"), parent_facility_id=item.get("parent_facility_id"),
             inspection_on=item.get("inspection_on"),
