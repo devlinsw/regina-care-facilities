@@ -61,8 +61,6 @@
     .mission-card .eyebrow { margin-bottom: 10px; }
     .mission-card h2 { margin: 0; font-size: 23px; line-height: 1.15; letter-spacing: -.045em; }
     .mission-card p:last-child { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
-    .mission-rule { display: flex; gap: 8px; align-items: center; margin-top: 16px; color: #486777; font-size: 12px; font-weight: 700; }
-    .mission-rule::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); }
 
     .explore { scroll-margin-top: 16px; }
     .filter-shell { padding: 14px 0; border-top: 1px solid rgba(20,38,63,.08); border-bottom: 1px solid var(--line);  }
@@ -115,6 +113,7 @@
     .legend-dot.private { background: var(--teal); }
     .legend-dot.community { background: var(--coral); }
     .legend-dot.unclear { background: var(--violet); }
+    .legend-dot.approx { background: transparent; border: 1px dashed currentColor; }
     .map-fineprint { margin: 0; padding: 0 16px 13px; color: #536579; font-size: 10px; }
     .listing-panel h3 { margin: 0; }
     .facility-list { display: grid; gap: 0; }
@@ -122,7 +121,7 @@
     .facility-card:last-child { border-bottom: 0; }
     .facility-card.is-highlighted { background: #f1f8fb; box-shadow: inset 3px 0 0 var(--teal); }
     .card-topline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .facility-card h4 { margin: 0; font-size: 16px; line-height: 1.22; letter-spacing: -.035em; }
+    .facility-card h3 { margin: 0; font-size: 16px; line-height: 1.22; letter-spacing: -.035em; }
     .category-tag { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; color: #245b7a; background: var(--blue-soft); font-size: 9px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
     .category-tag.private { color: #0d6e67; background: var(--teal-soft); }
     .category-tag.unclear { color: #604d90; background: var(--violet-soft); }
@@ -134,10 +133,11 @@
     .mini-badge.memory { color: #4e5c92; background: #eef0fb; }
     .mini-badge.palliative { color: #a35341; background: #fff0eb; }
     .mini-badge.approx { color: #536579; background: #f1f3f5; }
+    .card-update { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
     .card-summary { margin: 10px 0 0; color: #52667a; font-size: 12px; line-height: 1.48; }
     .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
     .card-actions a { color: var(--blue); font-size: 11px; font-weight: 750; }
-    .card-actions a, .source-item a, .pathway-card a, .resource-card a, .caution-band a, .footer-links a {
+    .card-actions a, .source-item a, .pathway-card a, .resource-card a, .footer-links a {
       display: inline-flex; align-items: center; min-height: 24px;
     }
     .card-actions a, .source-item a { min-height: 44px; }
@@ -178,10 +178,8 @@
     .resource-card p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
     .resource-card a { margin-top: 10px; font-size: 12px; font-weight: 750; }
     .resource-card .source-mini { display: block; margin-top: 12px; color: #536579; font-size: 10px; }
-    .caution-band { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin: 40px 0 54px; padding: 19px 21px; border-radius: var(--radius); color: #496272; background: #eaf2f5; }
-    .caution-band strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 13px; }
+    .caution-band { display: grid; gap: 5px; margin: 14px 0; padding: 16px 21px; border-radius: var(--radius); color: #496272; background: #eaf2f5; }
     .caution-band p { margin: 0; font-size: 12px; }
-    .caution-band a { white-space: nowrap; font-size: 11px; font-weight: 750; }
     footer { padding: 22px 0 32px; border-top: 1px solid var(--line); color: #536579; font-size: 11px; }
     .footer-row { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
     .footer-row p { max-width: 750px; margin: 0; }
@@ -237,12 +235,10 @@
       #map { height: 42vh; min-height: 290px; }
       .map-legend { gap: 8px 11px; font-size: 10px; }
       .facility-card { padding: 14px 12px; }
-      .facility-card h4 { font-size: 15px; }
+      .facility-card h3 { font-size: 15px; }
       .category-tag { max-width: 130px; white-space: normal; text-align: center; }
       .section { padding: 45px 0 8px; }
       .pathway-grid, .resource-grid { grid-template-columns: 1fr; }
-      .caution-band { grid-template-columns: 1fr; padding: 16px; margin: 32px 0 38px; }
-      .caution-band a { white-space: normal; }
       .footer-row { flex-direction: column; }
       .footer-links { justify-content: flex-start; }
     }
@@ -269,14 +265,14 @@
         <p>Explore Regina care settings, compare memory and end-of-life support, and find the next question to ask.</p>
         <div class="hero-actions">
           <a class="primary-link" href="#explore-title">Explore care options <span aria-hidden="true">→</span></a>
+          <a id="admission-shortcut" href="#saskatchewan-special-care-home-admission" hidden>How to apply to a special care home</a>
           <span id="snapshot-label" class="snapshot-label">Research snapshot · loading</span>
         </div>
       </div>
       <aside class="mission-card" aria-label="Our purpose">
         <p class="eyebrow">Our purpose</p>
         <h2>More clarity for families.</h2>
-        <p>A source-backed starting point for care paths; missing details stay unknown, not assumed.</p>
-        <div class="mission-rule">Information, not a placement service</div>
+        <p>Find care settings and follow the sources behind each listing.</p>
       </aside>
     </section>
 
@@ -284,28 +280,34 @@
       <div class="filter-shell">
         <div class="filter-top">
           <h2 id="explore-title" tabindex="-1">Explore the directory</h2>
-          <span>Filter counts cover the full snapshot.</span>
+          <span>Filter counts cover all listings.</span>
         </div>
         <div class="filter-row" role="group" aria-label="Filter care options">
           <div class="filter-group" role="group" aria-label="Care setting">
             <button class="filter-chip" type="button" data-type="public" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Public care <span class="chip-count" data-count="public">—</span></button>
-            <button class="filter-chip" type="button" data-type="private" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Private / licensed <span class="chip-count" data-count="private">—</span></button>
+            <button class="filter-chip" type="button" data-type="private" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Private care settings <span class="chip-count" data-count="private">—</span></button>
             <button class="filter-chip" type="button" data-type="unclear" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Funding to confirm <span class="chip-count" data-count="unclear">—</span></button>
             <button class="filter-chip" type="button" data-type="community" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Hospice / community <span class="chip-count" data-count="community">—</span></button>
           </div>
           <span class="filter-divider" aria-hidden="true"></span>
-          <div class="filter-group" role="group" aria-label="Care support evidence">
+          <div class="filter-group" role="group" aria-label="Support filters">
             <button class="filter-chip" type="button" data-feature="memory" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Memory support noted <span class="chip-count" data-count="memory">—</span></button>
             <button class="filter-chip" type="button" data-feature="palliative" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Palliative / end-of-life noted <span class="chip-count" data-count="palliative">—</span></button>
           </div>
           <label class="searchbox">
-            Search by name, address, or care type
+            Search by name, address, care type, or service
             <input id="search" type="search" autocomplete="off">
           </label>
           <button class="clear-button" id="clear-filters" type="button">Clear filters</button>
         </div>
-        <p class="filter-explainer">Support chips show only records with a source-backed positive mention. Missing from a result means “not confirmed here,” not “not offered.”</p>
+        <p class="filter-explainer"><strong>Support filters</strong> show listings with a documented mention of the selected support.</p>
       </div>
+
+      <aside class="caution-band" aria-label="About directory information">
+        <p>CareMap is an informational directory with incomplete coverage. It does not track live vacancies or provide placement recommendations. Missing details mean we haven’t confirmed them. Confirm current services, eligibility, costs and space with the home or care team.</p>
+        <p>Costs are approximate. Sources may omit the billing period or what’s included.</p>
+        <p>The directory update date shows when the current data was imported.</p>
+      </aside>
 
       <div class="results-head">
         <a class="directory-jump" href="#listing-title">Skip map and go to listings</a>
@@ -313,8 +315,8 @@
 
       <div class="directory-grid">
         <section class="map-panel" aria-labelledby="map-title">
-          <div class="panel-heading"><h3 id="map-title">Care locations in Regina</h3><span class="map-status" id="map-status">Loading map…</span></div>
-          <p id="tile-status" class="map-help"></p>
+          <div class="panel-heading"><h3 id="map-title">Care locations in Regina</h3><span class="map-status" id="map-status" role="status">Loading map…</span></div>
+          <p id="tile-status" class="map-help" role="status"></p>
           <p id="map-help" class="map-help" hidden>Use the pan and zoom buttons, or focus the map and use the arrow and + or − keys. Tab to a pin or cluster and press Enter or Space.</p>
           <div class="map-pan" role="group" aria-label="Pan map" hidden>
             <button type="button" data-pan="0,-100" aria-label="Pan north">↑</button>
@@ -325,9 +327,10 @@
           <div id="map" hidden></div>
           <div class="map-legend" aria-label="Map legend">
             <span class="legend-item"><i class="legend-dot"></i> Public care</span>
-            <span class="legend-item"><i class="legend-dot private"></i> Private / licensed</span>
+            <span class="legend-item"><i class="legend-dot private"></i> Private care settings</span>
             <span class="legend-item"><i class="legend-dot community"></i> Hospice / community</span>
             <span class="legend-item"><i class="legend-dot unclear"></i> Funding to confirm</span>
+            <span class="legend-item"><i class="legend-dot approx" aria-hidden="true"></i> Approximate street/area pin</span>
           </div>
           <p class="map-fineprint" id="map-note">Map location estimates use OpenStreetMap. Some address searches resolve only to a street or area; verify the exact address before travelling.</p>
         </section>
@@ -349,8 +352,8 @@
       </div>
       <div class="pathway-grid">
         <article class="pathway-card"><div class="number">01</div><h3>Special care homes</h3><p>Publicly funded long-term care for people whose needs can no longer be met safely in the community. Admission is assessed through the Saskatchewan Health Authority; it is not the same as applying to a private residence.</p><a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes" target="_blank" rel="noopener noreferrer">Saskatchewan admission information ↗</a></article>
-        <article class="pathway-card"><div class="number">02</div><h3>Licensed personal care homes</h3><p>Privately operated homes listed in the provincial registry. The registry shows published licensing details, not real-time vacancies or a guarantee about a home’s conditions or services.</p><a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/personal-care-homes" target="_blank" rel="noopener noreferrer">Saskatchewan personal-care-home information ↗</a></article>
-        <article class="pathway-card"><div class="number">03</div><h3>Private senior residences</h3><p>Independent, assisted, and other retirement-living options vary by operator. Pricing, care included, and service eligibility can differ—even within the same building—so confirm what a quoted rate covers.</p><a href="#explore-title">Compare source notes in the directory ↑</a></article>
+        <article class="pathway-card"><div class="number">02</div><h3>Licensed personal care homes</h3><p>Privately operated homes listed in the provincial registry. The registry provides published licence details and may list restrictions on whom a home can admit.</p><a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/personal-care-homes" target="_blank" rel="noopener noreferrer">Saskatchewan personal-care-home information ↗</a></article>
+        <article class="pathway-card"><div class="number">03</div><h3>Private senior residences</h3><p>Independent, assisted, and other retirement-living options vary by operator. Care and eligibility can vary within the same building.</p><a href="#explore-title">Compare source notes in the directory ↑</a></article>
       </div>
     </section>
 
@@ -362,21 +365,18 @@
       <div class="resource-grid" id="resource-grid"><div class="resource-card"><h3>Loading resources…</h3></div></div>
     </section>
 
-    <aside class="caution-band" aria-label="Important information">
-      <div><strong>A useful starting point—not a live placement service.</strong><p>Call the home or the care team to confirm current services, eligibility, costs, and space.</p></div>
-    </aside>
   </main>
 
   <footer>
     <div class="wrap footer-row">
-      <p>Research snapshot retrieved <span id="footer-date">—</span>. Source excerpts and retrieval dates are available on each listing. Map data © OpenStreetMap contributors; map pins are approximate and not entrance-verified.</p>
+      <p><span id="footer-date">Loading directory update date…</span>. Source excerpts and retrieval dates are available on each listing. Map data © OpenStreetMap contributors; map pins are approximate and not entrance-verified.</p>
       <nav class="footer-links" aria-label="Source guides" id="footer-links"></nav>
     </div>
   </footer>
 
   <script>
     (() => {
-      const state = { all: [], types: new Set(), features: new Set(), query: "", map: null, cluster: null };
+      const state = { updatedOn: null, all: [], types: new Set(), features: new Set(), query: "", map: null, cluster: null };
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const list = $("#facility-list");
@@ -397,22 +397,93 @@
       syncListingFocus();
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
       const safeLink = (value) => { try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; } catch { return ""; } };
-      const typeName = (category) => ({ public: "Public care", private: "Private / licensed", unclear: "Funding to confirm", community: "Hospice / community" }[category] || "Care option");
+      const typeName = (category) => ({ public: "Public care", private: "Private care settings", unclear: "Funding to confirm", community: "Hospice / community" }[category] || "Care option");
       const typeLetter = (category) => ({ public: "S", private: "P", unclear: "?", community: "H" }[category] || "•");
       const typeClass = (category) => ({ public: "", private: "private", unclear: "unclear", community: "community" }[category] || "");
+      const normalizeSearch = (value) => value.normalize("NFC").toLowerCase()
+        .replace(/[‘’]/g, "'").replace(/[‐‑‒–—―]/g, "-").replace(/\s+/g, " ").trim();
+      const stringEntries = (value) => Array.isArray(value)
+        ? value.filter(entry => typeof entry === "string")
+        : [];
+      const searchIndex = new Map();
+      const searchTerms = (item) => {
+        const values = [
+          item.name, ...stringEntries(item.alternate_names), item.address,
+          item.category_label, typeName(item.category),
+          ...stringEntries(item.care_types).map(type => type.replaceAll("_", " ")),
+          ...stringEntries(item.feature_terms),
+        ];
+        if (typeof item.services === "string") values.push(item.services);
+        else values.push(...stringEntries(item.services));
+        if (item.has_memory_support_evidence) {
+          values.push("Memory support noted", "Memory support", "Memory care");
+        }
+        if (item.has_end_of_life_evidence) {
+          values.push("Palliative / end-of-life noted", "Palliative care", "End-of-life care");
+        }
+        return stringEntries(values).map(normalizeSearch).filter(Boolean);
+      };
       const dateText = (date) => { if (!date) return "Date not recorded"; const d = new Date(`${date}T12:00:00Z`); return Number.isNaN(d.valueOf()) ? date : d.toLocaleDateString("en-CA", {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}); };
       const dateLabel = (label, date) => {
-        if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) return "";
+        if (typeof date !== "string" || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) return "";
         const day = new Date(`${date}T00:00:00Z`);
         if (!Number.isFinite(day.valueOf()) || !day.getUTCFullYear() || day.toISOString().slice(0, 10) !== date) return "";
-        return `<time datetime="${date}">${label} ${escapeHtml(dateText(date))}</time>`;
+        return `<time datetime="${date}">${label} ${dateFormat.format(day)}</time>`;
       };
-      const availabilityCaveat = "Availability can change. Confirm current details with the provider.";
+      const updateDate = (label) => dateLabel(label, state.updatedOn) || "Update date unavailable";
+      const sourceDate = (date) => dateLabel("Source retrieved", date) || "Source date unavailable";
+
+      const registrySummary = (notes) => {
+        const match = /^Initial licen[cs]e(?: date)?:?\s+(?:(\d{4})[- ](\d{2})[- ](\d{2})|([A-Za-z]+) (\d{1,2}),?\s*(\d{4}))(?=[,.]|\s|$)/i.exec(notes);
+        if (!match) return `<strong>Registry notes:</strong> ${escapeHtml(notes)}`;
+        const [, year, month, day, monthName, namedDay, namedYear] = match;
+        const months = ["January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"];
+        const namedMonth = months.findIndex(name => name.toLowerCase() === monthName?.toLowerCase()) + 1;
+        const isoDate = year ? `${year}-${month}-${day}`
+          : `${namedYear}-${String(namedMonth).padStart(2, "0")}-${namedDay.padStart(2, "0")}`;
+        const label = dateLabel("Initial licence date", isoDate);
+        if (!label) return `<strong>Registry notes:</strong> ${escapeHtml(notes)}`;
+        const rest = notes.slice(match[0].length).replace(/^[,.]\s*/, "").trim();
+        return label + (rest ? `<br><strong>Registry notes:</strong> ${escapeHtml(rest)}` : "");
+      };
+
+      const costEntries = (item) => {
+        if (Array.isArray(item.cost_display)) return item.cost_display;
+        const text = typeof item.price_as_published === "string" ? item.price_as_published.trim() : "";
+        if (!text) return [];
+        const amount = String.raw`\$(\d+(?:,\d{3})*(?:\.\d{2})?)`;
+        const period = String.raw`(?:\s*\/\s*(?:day|week|month|year))?\.?`;
+        const band = text.match(new RegExp(String.raw`^${amount}\s*[–—-]\s*${amount}${period}$`));
+        const dollars = value => Number(value.replaceAll(",", ""));
+        if (band && dollars(band[1]) > 0 && dollars(band[2]) > dollars(band[1])) {
+          return [{ kind: "range", text }];
+        }
+        return [{ kind: new RegExp(`^${amount}${period}$`).test(text) ? "amount" : "note", text }];
+      };
+
+      const costLines = (item) => costEntries(item).map(entry => {
+        const label = entry.kind === "range" ? "Approx. cost range"
+          : entry.kind === "amount" ? "Approx. cost" : "Cost note";
+        const attribution = dateLabel("Secondary directory date", entry.secondary_directory_date);
+        return `<strong>${label}:</strong> ${escapeHtml(entry.text)}${attribution ? ` (${attribution})` : ""}`;
+      });
+
+      const serviceLines = (item) => {
+        const entries = item.service_display ?? toList(item.services);
+        return entries.flatMap(entry => {
+          const phrase = (typeof entry === "string" ? entry : entry?.phrase)?.trim();
+          if (!phrase) return [];
+          const context = /^(?:no\b|none\b|unknown\b|unclear\b|n\/a\b|not\b|(?:cannot|unable to)\b|(?:operator|secondary directory|residence features)\b)|^[?—-]+$|\b(?:not (?:offered|available|confirmed|established|verified|documented|provided|listed)|does not offer|doesn’t offer|doesn't offer)\b/i.test(phrase);
+          const note = entry.note ? ` ${escapeHtml(entry.note)}` : "";
+          return [`<strong>${context ? "Service note:" : "May offer"}</strong> ${escapeHtml(phrase)}${note}`];
+        });
+      };
       const availabilityCitation = (source) => {
         const name = escapeHtml(source?.name || source?.source_name || "Source unknown");
         const href = safeLink(source?.url);
         const title = href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${name} ↗</a>` : name;
-        return `<span class="availability-citation">${title} · ${dateLabel("Checked", source?.retrieved_on) || "Date checked unknown"}</span>`;
+        return `<span class="availability-citation">${title} · ${sourceDate(source?.retrieved_on)}</span>`;
       };
       const availabilityReports = (item) => (item.availability_reports || []).filter(
         report => typeof report?.text === "string" && report.text.trim()
@@ -423,9 +494,9 @@
         const citations = refs.map(ref => availabilityCitation(
           ref ? item.sources?.find(source => source.id === ref) : undefined
         ));
-        const price = report.includes_published_price && item.price_as_published
-          ? `<p><strong>Price published:</strong> ${escapeHtml(item.price_as_published)}</p>` : "";
-        return `<div class="availability-report"><p><strong>${escapeHtml(report.text)}</strong></p>${price}${reported ? `<p>${reported}</p>` : ""}<p>${citations.join("")}</p><p>${availabilityCaveat}</p></div>`;
+        const price = report.includes_published_price
+          ? costLines(item).map(line => `<p>${line}</p>`).join("") : "";
+        return `<div class="availability-report"><p><strong>${escapeHtml(report.text)}</strong></p>${price}${reported ? `<p>${reported}</p>` : ""}<p>${citations.join("")}</p></div>`;
       }).join("");
       const toList = (value) => Array.isArray(value) ? value : (value ? [value] : []);
       const formatCapacity = (value) => {
@@ -454,45 +525,53 @@
           const title = escapeHtml(source.name || source.supports || "Source");
           const heading = isAvailability ? availabilityCitation(source)
             : href ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : `<strong>${title}</strong>`;
-          const date = !isAvailability && source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : "";
-          return `<div class="source-item">${heading}<p class="source-meta">${escapeHtml(sourceLabel(source))}${date}${source.supports ? ` · ${escapeHtml(source.supports)}` : ""}</p>${source.evidence_excerpt ? `<blockquote>${escapeHtml(source.evidence_excerpt)}</blockquote>` : ""}${isAvailability ? `<p class="source-meta">${availabilityCaveat}</p>` : ""}</div>`;
+          const date = !isAvailability ? ` · ${sourceDate(source.retrieved_on)}` : "";
+          return `<div class="source-item">${heading}<p class="source-meta">${escapeHtml(sourceLabel(source))}${date}${source.supports ? ` · ${escapeHtml(source.supports)}` : ""}</p>${source.evidence_excerpt ? `<blockquote>${escapeHtml(source.evidence_excerpt)}</blockquote>` : ""}</div>`;
         }).join("")}</details>`;
       };
+      const addressRoleLabels = { leasing: "Leasing address", administrative: "Administrative address" };
+      const precisionLabels = {
+        street_or_area_approximation: "Approximate street/area pin",
+        address_or_building: "Address/building match",
+        named_place: "Named-place match",
+      };
+      const hasPin = item => Boolean(item.coordinates) && !Object.hasOwn(addressRoleLabels, item.address_role);
+      const pinPrecision = item => precisionLabels[item.coordinates.precision] || "Map pin";
       const renderCard = (item) => {
+        const pinned = hasPin(item);
+        const role = Object.hasOwn(addressRoleLabels, item.address_role) ? addressRoleLabels[item.address_role] : "";
         const reports = availabilityReports(item);
-        const address = item.address ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>${escapeHtml(item.address)}</p>` : "";
+        const address = item.address ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>${role ? `<strong>${role}:</strong> ` : ""}${escapeHtml(item.address)}</p>` : "";
         const badges = [
           ...(item.has_memory_support_evidence ? [`<span class="mini-badge memory">Memory support noted</span>`] : []),
           ...(item.has_end_of_life_evidence ? [`<span class="mini-badge palliative">Palliative / end-of-life noted</span>`] : []),
-          ...(item.coordinates?.precision === "street_or_area_approximation" ? [`<span class="mini-badge approx">Approx. map match</span>`] : []),
+          `<span class="mini-badge${pinned && item.coordinates.precision === "street_or_area_approximation" ? " approx" : ""}">${pinned ? pinPrecision(item) : "No map pin"}</span>`,
           ...toList(item.care_types).slice(0, 2).map(x => `<span class="mini-badge">${escapeHtml(x)}</span>`),
         ].join("");
         const summaryParts = [];
         if (item.memory_support_evidence) summaryParts.push(`<strong>Memory support:</strong> ${escapeHtml(item.memory_support_evidence)}`);
         if (item.end_of_life_evidence) summaryParts.push(`<strong>Palliative / end-of-life:</strong> ${escapeHtml(item.end_of_life_evidence)}`);
-        if (item.services) summaryParts.push(`<strong>Services:</strong> ${escapeHtml(toList(item.services).slice(0, 3).join(" · "))}${toList(item.services).length > 3 ? " …" : ""}`);
+        summaryParts.push(...serviceLines(item));
         if (item.operator) summaryParts.push(`<strong>Operator / status:</strong> ${escapeHtml(item.operator)}`);
-        if (item.price_as_published && !reports.some(report => report.includes_published_price)) summaryParts.push(`<strong>Price published:</strong> ${escapeHtml(item.price_as_published)} <span>(confirm current rates and inclusions)</span>`);
+        if (!reports.some(report => report.includes_published_price)) summaryParts.push(...costLines(item));
         if (item.capacity_as_published != null) summaryParts.push(`<span>${formatCapacity(item.capacity_as_published)}</span>`);
         if (item.admission_pathway) summaryParts.push(`<strong>Access:</strong> ${escapeHtml(item.admission_pathway)}`);
-        if (item.registry_notes) summaryParts.push(`<strong>Registry notes:</strong> ${escapeHtml(item.registry_notes)}`);
+        const inspection = dateLabel("Inspection date", item.inspection_on);
+        if (inspection) summaryParts.push(inspection);
+        if (item.registry_notes) summaryParts.push(registrySummary(item.registry_notes));
         if (item.notes) summaryParts.push(`<strong>Research note:</strong> ${escapeHtml(item.notes)}`);
-        if (!item.has_memory_support_evidence && !item.has_end_of_life_evidence) summaryParts.push(`<span class="claim-note">Memory and end-of-life support were not confirmed in this snapshot. That is an unknown, not a claim that these services are unavailable.</span>`);
         if (item.mapping_note) summaryParts.push(`<span class="claim-note">${escapeHtml(item.mapping_note)}</span>`);
         const summary = summaryParts.length ? `<p class="card-summary">${summaryParts.join("<br>")}</p>` : "";
         const phone = item.phone ? `<a href="tel:${escapeHtml(String(item.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(item.phone)}</a>` : "";
-        const mapLink = item.coordinates ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer">Open map ↗</a>` : "";
-        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h4 tabindex="-1">${escapeHtml(item.name)}</h4><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${renderAvailability(item, reports)}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item, reports)}</article>`;
+        const mapLabel = pinned && item.coordinates.precision === "street_or_area_approximation" ? ` aria-label="Open map for ${escapeHtml(item.name)} (approximate street/area pin)"` : "";
+        const mapLink = pinned ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer"${mapLabel}>Open map ↗</a>` : "";
+        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3 tabindex="-1">${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${renderAvailability(item, reports)}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item, reports)}</article>`;
       };
       const currentItems = () => state.all.filter(item => {
         if (state.types.size && !state.types.has(item.category)) return false;
         if (state.features.has("memory") && !item.has_memory_support_evidence) return false;
         if (state.features.has("palliative") && !item.has_end_of_life_evidence) return false;
-        if (state.query) {
-          const text = [item.name, item.address, item.category_label, ...(item.care_types || [])].join(" ").toLocaleLowerCase();
-          if (!text.includes(state.query)) return false;
-        }
-        return true;
+        return !state.query || searchIndex.get(item.id).some(value => value.includes(state.query));
       });
       const updateFilterCounts = () => {
         const counts = { public: 0, private: 0, unclear: 0, community: 0, memory: 0, palliative: 0 };
@@ -507,14 +586,17 @@
         const root = document.createElement("div");
         const title = document.createElement("p"); title.className = "popup-title"; title.textContent = item.name; root.appendChild(title);
         const type = document.createElement("p"); type.className = "popup-type"; type.textContent = `${typeName(item.category)}${item.address ? ` · ${item.address.split("(")[0].trim()}` : ""}`; root.appendChild(type);
-        if (item.coordinates?.precision === "street_or_area_approximation") { const note = document.createElement("p"); note.className="popup-type"; note.textContent="Approximate street/area map match"; root.appendChild(note); }
+        const note = document.createElement("p");
+        note.className = "popup-type";
+        note.textContent = pinPrecision(item);
+        root.appendChild(note);
         const button = document.createElement("button");
         button.type = "button";
         button.className = "popup-link";
         button.textContent = "View listing →";
         button.setAttribute("aria-label", `View listing for ${item.name}`);
         button.addEventListener("click", () => {
-          const heading = $(`#card-${CSS.escape(item.id)} h4`);
+          const heading = $(`#card-${CSS.escape(item.id)} h3`);
           if (!heading) return;
           heading.focus();
           state.map.closePopup();
@@ -539,8 +621,7 @@
         document.head.appendChild(asset);
       });
       const initMap = async () => {
-        const locations = state.all.filter(item => item.coordinates);
-        if (!locations.length) {
+        if (!state.all.some(hasPin)) {
           $("#map-status").textContent = "No reliable map matches";
           return;
         }
@@ -584,8 +665,9 @@
           }) : L.layerGroup();
           state.cluster.addTo(map);
           bindMapControls(map, mapElement);
-          map.fitBounds(L.latLngBounds(locations.map(({coordinates}) => [coordinates.lat, coordinates.lon])), { maxZoom: 12, animate: false });
-          drawMarkers(currentItems());
+          const pins = currentItems().filter(hasPin);
+          if (!pins.length) map.setView([50.45, -104.61], 12);
+          drawMarkers(pins);
           $("#map-help").hidden = false;
           $(".map-pan").hidden = false;
         } catch (error) {
@@ -620,16 +702,18 @@
           $(".popup-link", element).focus({ preventScroll: true });
         });
       };
-      const drawMarkers = (items) => {
+      const drawMarkers = (pins) => {
         if (!state.map || !state.cluster) return;
         state.cluster.clearLayers();
-        const points = [];
-        for (const item of items) {
-          if (!item.coordinates) continue;
+        if (pins.length) {
+          const points = pins.map(({ coordinates }) => [coordinates.lat, coordinates.lon]);
+          state.map.fitBounds(L.latLngBounds(points), { padding: [25, 25], maxZoom: 12, animate: false });
+        }
+        for (const item of pins) {
           const c = item.coordinates;
           const rough = c.precision === "street_or_area_approximation";
           const icon = L.divIcon({ className: "map-marker", html: `<div class="pin pin--${escapeHtml(item.category)}${rough ? " pin--street" : ""}" aria-hidden="true"><span>${typeLetter(item.category)}</span></div>`, iconSize: [44, 44], iconAnchor: [17, 34], popupAnchor: [0, -31] });
-          const label = `${item.name} · ${typeName(item.category)}${rough ? " · approximate location" : ""}`;
+          const label = `${item.name} · ${typeName(item.category)} · ${pinPrecision(item)}`;
           const marker = L.marker([c.lat, c.lon], { icon, title: label });
           marker.on("add", () => marker.getElement().setAttribute("aria-label", label));
           marker.bindPopup(popupContent(item), { maxWidth: Math.min(280, $("#map").clientWidth - 90) });
@@ -638,12 +722,10 @@
             (marker.getElement() || $("#map")).focus({ preventScroll: true });
           });
           state.cluster.addLayer(marker);
-          points.push([c.lat, c.lon]);
         }
-        if (points.length) {
-          state.map.fitBounds(L.latLngBounds(points), { padding: [25, 25], maxZoom: 12, animate: false });
-        }
-        $("#map-status").textContent = `${points.length} of ${items.length} results have map pins`;
+        const status = $("#map-status");
+        const message = pins.length ? "Map ready" : "No matching listings have map pins";
+        if (status.textContent !== message) status.textContent = message;
       };
       const setResultStatus = (message) => {
         const status = $("#result-count");
@@ -653,26 +735,36 @@
       const render = (settleStatus = false) => {
         const items = currentItems();
         list.innerHTML = items.length ? items.map(renderCard).join("") : `<div class="empty-state"><strong>No matches in this snapshot.</strong>Clear a filter or try a broader search. Capability filters show documented mentions only.</div>`;
-        list.scrollTop = 0;
-        const message = items.length ? `${items.length} ${items.length === 1 ? "care option" : "care options"}` : "No matching care options";
+        const pins = items.filter(hasPin);
+        const total = items.length ? `${items.length} ${items.length === 1 ? "care option" : "care options"}` : "No matching care options";
+        const coverage = `${pins.length} of ${items.length} ${items.length === 1 ? "has a map pin" : "have map pins"}`;
+        const message = `${total}. ${coverage}.`;
         clearTimeout(statusTimer);
         if (settleStatus) statusTimer = setTimeout(() => setResultStatus(message), 250);
         else setResultStatus(message);
-        drawMarkers(items);
+        drawMarkers(pins);
       };
       const renderResources = (resources) => {
         const grid = $("#resource-grid");
+        const shortcut = $("#admission-shortcut");
+        const admissionId = shortcut.hash.slice(1);
         grid.innerHTML = resources.map(resource => {
           const source = resource.source_refs?.[0];
-          const url = safeLink(source?.url);
           const phone = resource.phone ? `<a href="tel:${escapeHtml(String(resource.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(resource.phone)}<span class="sr-only"> for ${escapeHtml(resource.name)}</span></a>` : "";
           const fax = resource.fax ? `<span class="source-mini">Fax: ${escapeHtml(resource.fax)}</span>` : "";
           const guidanceSource = resource.waitlist_source_ref
             ? resource.source_refs?.find(entry => entry.id === resource.waitlist_source_ref) : undefined;
           const guidance = resource.waitlist_guidance
             ? `<p>${escapeHtml(resource.waitlist_guidance)} ${availabilityCitation(guidanceSource)}</p>` : "";
-          return `<article class="resource-card"><h3>${escapeHtml(resource.name)}</h3><p>${escapeHtml(resource.service_description || resource.eligibility_or_access || "Confirm details with the care team.")}</p>${guidance}${phone}${fax}${url ? `<span class="source-mini">Source: <a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.source_name || "Official information")} ↗</a>${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}</span>` : ""}</article>`;
+          const headingTarget = resource.id === admissionId ? ` id="${admissionId}" tabindex="-1"` : "";
+          return `<article class="resource-card"><h3${headingTarget}>${escapeHtml(resource.name)}</h3><p>${escapeHtml(resource.service_description || resource.eligibility_or_access || "Confirm details with the care team.")}</p>${guidance}${phone}${fax}${url ? `<span class="source-mini">Source: <a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.source_name || "Official information")} ↗</a>${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}</span>` : ""}</article>`;
         }).join("");
+        const heading = document.getElementById(admissionId);
+        shortcut.hidden = !heading;
+        if (heading && location.hash === shortcut.hash) {
+          heading.scrollIntoView();
+          heading.focus({ preventScroll: true });
+        }
       };
       const renderGuides = (sources) => {
         $("#footer-links").innerHTML = sources.map(source => `<a href="${safeLink(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join("");
@@ -690,7 +782,7 @@
           button.setAttribute("aria-pressed", String(state.features.has(key)));
           render();
         }));
-        $("#search").addEventListener("input", event => { state.query = event.target.value.trim().toLocaleLowerCase(); render(true); });
+        $("#search").addEventListener("input", event => { state.query = normalizeSearch(event.target.value); render(true); });
         $("#clear-filters").addEventListener("click", () => {
           state.types.clear(); state.features.clear(); state.query = ""; $("#search").value = "";
           $$('[data-type],[data-feature]').forEach(button => button.setAttribute("aria-pressed", "false")); render();
@@ -702,6 +794,7 @@
           if (!response.ok) throw new Error(`Directory data returned ${response.status}`);
           const data = await response.json();
           state.all = data.facilities || [];
+          for (const item of state.all) searchIndex.set(item.id, searchTerms(item));
           $("#snapshot-label").textContent = `Research snapshot · ${dateText(data.retrieved_on)}`;
           $("#footer-date").textContent = dateText(data.retrieved_on);
           $("#map-note").textContent = data.map_note || "Map pins are approximate address matches from OpenStreetMap.";
@@ -710,9 +803,12 @@
           document.documentElement.dataset.ready = "true";
           initMap();
         } catch (error) {
+          $("#snapshot-label").textContent = "Update date unavailable";
+          $("#footer-date").textContent = "Update date unavailable";
           setResultStatus("Directory data could not be loaded. Try refreshing the page.");
+          $("#admission-shortcut").hidden = true;
           $("#resource-grid").textContent = "Navigation resources could not be loaded.";
-          list.innerHTML = `<div class="empty-state"><strong>We couldn’t load the research snapshot.</strong>Try refreshing. If the problem continues, check the site’s data file.</div>`;
+          $("#facility-list").innerHTML = `<div class="empty-state"><strong>We couldn’t load the directory.</strong>Try refreshing. If the problem continues, check the site’s data file.</div>`;
           $("#map-status").textContent = "Data unavailable";
         }
       };
