@@ -95,6 +95,7 @@ def validate_navigation(resource):
 
 def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    require(calendar_day(data.get("retrieved_on")), "snapshot date missing or invalid")
     facilities = data["facilities"]
     ids = [item["id"] for item in facilities]
     require(len(ids) == len(set(ids)), "facility IDs must be unique")

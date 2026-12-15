@@ -107,7 +107,9 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
                 memory: Any = None, end_of_life: Any = None, services: Any = None,
                 price: Any = None, capacity: Any = None, notes: Any = None,
                 registry_notes: Any = None, operator: Any = None,
-                admission: Any = None, parent_facility_id: Any = None) -> dict[str, Any]:
+                admission: Any = None, parent_facility_id: Any = None,
+                service_display: Any = None, cost_display: Any = None,
+                inspection_on: Any = None) -> dict[str, Any]:
     memory_text = supported_claim(memory)
     end_text = supported_claim(end_of_life)
     is_leasing = name == "The Williston — Harbour Landing" or (address or "").lstrip().lower().startswith("the leasing centre")
@@ -197,6 +199,9 @@ def main() -> None:
             end_of_life=profile.get("palliative_end_of_life") if profile else options.get("palliative_or_end_of_life_care"),
             services=profile.get("services") if profile else None,
             price=profile.get("price") if profile else None,
+            service_display=profile.get("service_display") if profile else None,
+            cost_display=profile.get("cost_display") if profile else None,
+            inspection_on=registry.get("inspection_on", item.get("inspection_on")),
             capacity=registry.get("authorized_capacity_residents"),
             notes=profile.get("notes") if profile else None,
             registry_notes=registry.get("attributes_as_published"),
@@ -217,6 +222,8 @@ def main() -> None:
             services=item.get("services"), capacity=item.get("beds"), notes=item.get("notes"),
             operator=item.get("operator") or item.get("provider_status"),
             admission=item.get("admission_pathway"),
+            service_display=item.get("service_display"), cost_display=item.get("cost_display"),
+            inspection_on=item.get("inspection_on"),
         ))
 
     for item in private_doc["facilities"]:
@@ -230,6 +237,8 @@ def main() -> None:
             alternate_names=item.get("alternate_names"), feature_terms=item.get("feature_terms"),
             end_of_life=item.get("palliative_end_of_life"), services=item.get("services"),
             price=item.get("price"), notes=item.get("notes"), operator=item.get("operator"),
+            service_display=item.get("service_display"), cost_display=item.get("cost_display"),
+            inspection_on=item.get("inspection_on"),
         ))
 
     for item in public_doc.get("related_palliative_programs", []):
@@ -241,6 +250,7 @@ def main() -> None:
             alternate_names=item.get("alternate_names"), feature_terms=item.get("feature_terms"),
             end_of_life="Residential hospice with documented palliative-care beds.",
             capacity=item.get("beds"), parent_facility_id=item.get("parent_facility_id"),
+            inspection_on=item.get("inspection_on"),
         ))
 
     for record in records:

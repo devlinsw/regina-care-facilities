@@ -481,7 +481,13 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 288117960
-      }
+      },
+      "cost_display": [
+        {
+          "kind": "amount",
+          "text": "Starting at $2,950; no effective date shown."
+        }
+      ]
     },
     {
       "id": "sk-pch-8377",
@@ -1401,6 +1407,16 @@
         "osm_type": "way",
         "osm_id": 373423847
       },
+      "service_display": [
+        {
+          "phrase": "supervision, socializing, assistance, personal care, memory care or nursing.",
+          "note": "Described by the operator."
+        },
+        {
+          "phrase": "meals, special diets, activities, house calls and transportation.",
+          "note": "Reported on the operator’s site."
+        }
+      ],
       "availability_reports": [
         {
           "kind": "vacancy",
@@ -2128,7 +2144,13 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 247358102
-      }
+      },
+      "cost_display": [
+        {
+          "kind": "amount",
+          "text": "Published monthly rents: shared-bath room $1,518; half-bath room $1,821; studios $2,303 or $2,434; one-bedrooms $2,948 or $3,046; larger one-bedroom $3,538 (couple $4,398); one-bedroom $3,046 (couple $3,906). No effective date shown."
+        }
+      ]
     },
     {
       "id": "sk-pch-9082",
@@ -2327,6 +2349,12 @@
         "osm_type": "way",
         "osm_id": 249654305
       },
+      "cost_display": [
+        {
+          "kind": "amount",
+          "text": "Waitlist: studio starting at $2,945/month; two-bedroom starting at $5,495/month. Rates exclude care and medication-management services."
+        }
+      ],
       "availability_reports": [
         {
           "kind": "waitlist",
@@ -3718,7 +3746,13 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 249654306
-      }
+      },
+      "cost_display": [
+        {
+          "kind": "amount",
+          "text": "Operator page lists starting prices of $4,560 and $5,450, and another starting price of $6,675; the extracted evidence does not identify the unit type for the $6,675 figure."
+        }
+      ]
     },
     {
       "id": "sk-pch-8289",
