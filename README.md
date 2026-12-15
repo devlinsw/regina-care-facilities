@@ -39,6 +39,8 @@ The provincial categories are not interchangeable. Personal care homes are priva
 
 `site/` is a static, single-page draft. It includes a Leaflet/OpenStreetMap location map, care-setting filters, source-backed memory and palliative/end-of-life evidence filters, search, source excerpts, care-pathway distinctions, and navigation resources. The capability filters are conservative: a missing positive source note stays unknown, not “not offered.”
 
+At viewport widths above 920 CSS px and heights of at least 600 CSS px, the listing panel is capped at the viewport height minus 96 CSS px. Cards scroll within the panel while the heading, result count and return link stay above them. The page can still scroll outside the cards or when the list reaches an edge. At narrower widths or shorter heights, the cards scroll with the page.
+
 The site dataset is regenerated from the research snapshots and cached geocodes with:
 
 ```bash
