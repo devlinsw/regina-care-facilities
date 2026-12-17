@@ -37,3 +37,9 @@ Run on December 14, 2026 with Python 3.13.7 and headless Chromium 153.0.8010.12.
 | #8 | Checked through data validation and the browser for the provincial assessment resource, conditional wording and checked government citation. |
 
 The automated suite covers persisted retrieval dates. These inputs have no separate import timestamp. Browser cases are repeatable using the README walkthrough. The repository has no tracked automated browser harness. Live-site parity and provider freshness remain unverified.
+
+## December 17 update for f5280aa and the accessibility patch
+
+The December 14 table describes an earlier page. Compare numeric coverage with `#result-count`, including 62 of 70 initially. `#map-status` reports readiness, missing pins or failure. `#tile-status` carries tile warnings. Victoria Park and Campbell now differ in pin coverage. Desktop cards scroll independently above 920 px wide at heights of at least 600 px. Check both sides of these thresholds using the [browser suite](README.md#offline-accessibility-journey).
+
+The data commands above initially failed before validation because the merged scripts lost validator functions and imports. Restoring those and optional display field propagation exposed differences between the inputs and the checked-in JSON. The validator stops at `sk-pch-9224.cost_display`. The CLI parity test errors and three stale-output subtests encounter that earlier difference. In a disposable copy, building from the inputs, validating and running the seven tests succeeded. The published snapshot is unchanged. See the [review](ACCESSIBILITY-AUDIT.md#december-17-2026-review) for scope.

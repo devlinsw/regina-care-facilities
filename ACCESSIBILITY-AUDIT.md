@@ -35,3 +35,71 @@ High severity means substantial impairment with a workaround. Medium means mater
 
 - **High verification priority · Blocked.** No audible screen-reader run or physical mobile device was available. Browser accessibility snapshots and DOM state covered heading focus, map action and listing link names, disclosure expansion and the status mechanism. Audible announcements, interruption behavior, mobile screen-reader gestures and live-region behavior through load/error still need NVDA with Firefox and VoiceOver with Safari on iOS.
 - **Medium verification priority · Blocked in this run.** Actual browser zoom, OS text scaling, and live-tile contrast and map readability. Emulation and contrast sampling cover the cases above.
+
+## December 17, 2026 review
+
+**Scope.** WCAG 2.2 A and AA review of local `f5280aa` plus this patch. Earlier CM-01–07 entries are historical. The baseline stopped during initial rendering. Findings after CM-08 were isolated with loading restored. No FAQ was present in the HTML, snapshot or README. Review it separately if introduced. No conformance conclusion follows from these samples.
+
+**Reproduce.** Use the [offline setup](README.md#offline-accessibility-journey) and run `python3 -B -m unittest discover -s browser_tests -v` twice. Linux x86-64, Python 3.13.7, Playwright 1.58.0, Chromium 145.0.7632.6 headless, Leaflet 1.9.4 and MarkerCluster 1.5.3. Local HTTP, real snapshot, inert tiles. Start each case on a fresh load with blank search and no pressed filters. Desktop means 1280×800 and mobile means 390×844 with touch enabled. Both use keyboard. Reduced motion unless stated. Critical means no workaround for a blocked core task. High, Medium and Low retain the earlier definitions.
+
+### Reproduced findings
+
+| ID, severity, control and criterion | Steps from reset, expected result and observed impact | Repair, workaround and retest |
+|---|---|---|
+| CM-08 Critical · directory load and resource links · availability, status accuracy (4.1.3 context) | 1. Load desktop or mobile with valid JSON. 2. Wait for the count. Expected listings and guidance. Instead the page advised refreshing indefinitely. Logging the caught error revealed undefined `dateFormat` in source dates and then undefined `url` in resource rendering. No usable in-page workaround. | Reuse the UTC date formatter after date validation and derive the escaped HTTPS resource URL. **Passed** `test_filters`, `test_details_and_guidance` and real failure injection in `test_recovery`. |
+| CM-09 Medium · evidence metadata · 1.4.3, regression of CM-05 | 1. Search Victoria Park. 2. Open Evidence & sources. 3. Inspect the 10 px source metadata. Expected ≥4.5:1. #8190a0 on white gave about 3.27:1, making attribution and dates hard to read. Browser color overrides may help. | Changed metadata to #536579. **Passed** `test_visual_samples` at 5.99:1. |
+| CM-10 Medium · phone, directions and evidence · 2.4.4, 2.4.6 usability, CM-06 recurrence | 1. Browse the unfiltered cards. 2. Inspect controls individually in the accessibility tree. Expected facility context. Victoria Park exposed “Open map ↗”, “Evidence & sources (5)” and Call with only a number. Repeated labels hinder choosing the right facility outside reading order. Read the preceding heading as a workaround. Context in the article may suffice for link purpose. | Added facility text to names while keeping visible labels and approximation warnings. **Passed** `test_details_and_guidance` for three homes. Speech remains unverified. |
+| CM-11 High · normal-motion preview dismissal · 2.4.3, CM-03 follow-up | 1. Use desktop with normal motion. 2. Search Victoria Park, Tab to pin, Enter. 3. Escape and wait through fade. Expected pin focus. Focus fell to body when the closing popup disappeared, losing keyboard position. Bypass the map or enable reduced motion. | Restore pin focus when focus remains inside the closing popup, preserving deliberate transfers to a listing. **Passed** `test_map` for Escape, close and View listing with normal and reduced motion. |
+| CM-12 Medium · citation dates · 1.4.12 | 1. At 320×640 apply all spacing overrides below. 2. Search Queen Victoria and expand evidence. 3. Compare list scroll width and client width. Expected text to wrap. A nonwrapping date widened the card to 316 px inside a clipped 294 px panel. Right edges could be lost. A wider window worked around it. | Removed the date nowrap rule. **Passed** `test_reflow` with the card fitting the panel. |
+| CM-13 High · results group paging · 2.4.7, 2.4.11 usability risk | 1. At 1280×800 use the map bypass, Tab past Return to the group. 2. PageDown and immediately Tab as scrolling begins. 3. Wait 400 ms. Expected the first phone to remain visible. In eight timing probes the focused link disappeared above the panel (bottom as low as −206 px versus panel top 113 px). Waiting for scrolling to finish before Tab worked around it. | Page by 90% instantly only for unmodified PageUp/Down on the desktop group when it can scroll in that direction. Preserve normal behavior at edges and on children. **Passed** eight timing probes and `test_entry`. The original animation was browser-driven, so this is recorded as a usability barrier without attributing a normative failure to authored obscuration. |
+
+### Test evidence
+
+- **Entry and resizing, observed pass.** `test_entry` follows the first skip, Explore, first category, map bypass, listing heading, Return, later cards and both directions at the pathway boundary. Checks viewport intersection and solid focus outlines at sampled stops. Desktop adds a named results group with PageDown scrolling. Mobile omits it. `test_boundaries` moves from 921×600 to 920×600 and 921×599 and back with group and child focus. Group focus moves to the heading, child focus survives. This supersedes the CM-01 document-only result.
+- **Filtering and updates, observed pass on both.** `test_filters` compares ordered IDs, eligibility excluding non-care address roles, grammar, visible selection and stable names against the JSON. 70 cards, 62 eligible pins. Padded mixed-case Queen Victoria, 4518 Montague, Private OR Public, each support flag, both together, combined Archangels and Clear. `test_feedback` observes all three status nodes. Rapid Victoria Park input settled once. Queen Victoria also has 1/1 and produced no repeat. Campbell Care Home stayed available through evidence with 0/1. No matches and immediate Clear left no stale update. Counts are atomic. Map state and tile warnings are separate. This replaces the old CM-04 example.
+- **Map, observed pass.** `test_map` checks the named group and help, arrows, plus/minus, cluster expansion, Tab from search through four pan buttons, map and pin, Enter and Space, preview dismissal, matching card ID, next phone and reverse exit. Desktop also repeated the popup path with normal motion. `test_touch` on mobile taps Private, east/west, both zoom controls, Victoria Park pin, preview action, disclosure, Clear and bypass. Movement checks use map transforms and tile URLs. Real imagery and dense pin overlap remain open.
+- **Details and guidance, observed pass on both.** `test_details_and_guidance` exercises Space, Tab, Shift+Tab and Enter, checks excerpts, retrieval dates, call and directions destinations, Queen Victoria’s select-apartment uncertainty and price exclusions, and Helping Hands’ unconfirmed report. Three pathways, hero admission shortcut, three resource cards, conditional guidance and footer guide order and URLs checked locally. No external activation.
+- **Recovery, observed pass on desktop.** `test_delayed_requests` holds JSON on direct admission fragment load and separately holds Leaflet JS while filtering. `test_recovery` blocks CSS, Leaflet JS, cluster JS, tiles and JSON one at a time. Listing fallback, 62 individual markers, tile warning with usable pin, distinct refresh advice and successful reload were observed as applicable. Each case exercised search, Private, disclosure and Clear. No unexpected page exceptions in passing runs.
+- **Stress, observed pass for sampled content.** `test_reflow` checks 320×640, 667×375 and 1280×420 at default and with line height 1.5, paragraph bottom margin 2em, letter spacing 0.12em and word spacing 0.16em together. Checked document width, expanded Queen Victoria, list, resources, footer and focus samples. These widths do not establish zoom behavior.
+
+### Measurements
+
+`test_visual_samples` checked both core sizes. Computed opaque backgrounds were resolved through transparent ancestors. Relative luminance ratios below use 4.5:1 for ordinary text and 3:1 for essential borders and focus. No large-text exception needed.
+
+| Sample | Foreground on background | Ratio |
+|---|---|---|
+| Filter help | #536579 on #f5f8fb | 5.62 |
+| Source metadata | #536579 on white | 5.99 |
+| Caution band | #496272 on #eaf2f5 | 5.66 |
+| Action link | #286b93 on white | 5.81 |
+| Selected Private and visible checkmark | #0c6d67 on #e2f5f1 | 5.46 |
+| Popup address | #63758a on white | 4.73 |
+| Private pin | white on #08726b | 5.79 |
+| Evidence excerpt | #607286 on white | 4.94 |
+| Search border and focus against paper | #65778a and #14263f on #f5f8fb | 4.32 and 14.29 |
+
+Sampled CSS rectangles passed the 24×24 minimum and center hit tests on both sizes. Pan, zoom-in, pin and preview close were 44×44. Preview action was 86×44, phone 122×44, Clear 99×44, jumps 204×44 and 189×44. Private was 217×44 desktop and 213×44 mobile. Search widths were 619 and 366, summary widths 464 and 340, first citation widths 447 and 340, all 44 high. First guide was 214×24. Rounded to nearest pixel. No exception needed for these samples. Other small targets, including inline citations and map attribution, need individual spacing or inline assessment before claiming coverage.
+
+### A and AA checklist and manual follow-up
+
+| Criteria | Disposition and evidence or next action |
+|---|---|
+| 1.1.1, 1.3.1–3, 1.3.4, 1.4.1 | Partial observed pass for named map controls, listing alternative, markup, reading and focus sequence, orientations and checkmarks in entry, map and stress tests. Manually check icon alternatives and linearized reading order across all cards. |
+| 1.2.1–5, 1.4.2, 1.4.5 | Inapplicable to reviewed content. No time-based media, autoplay audio or authored images of text. Live tile labels excluded. |
+| 1.3.5 | No collection of personal user information. Search requests directory terms. |
+| 1.4.3, 1.4.10–12 | CM-09 and CM-12 failed then passed sampled retests above. Inspect remaining colors, basemap, wrapping and focus clipping visually. |
+| 1.4.4, 1.4.13 | Real text resizing blocked. Hover and focus content untested beyond preview dismissal. Check tooltips and any added content for persistence, pointer access and dismissal. |
+| 2.1.1–2, 2.4.1–4, 2.4.6–7, 2.4.11 | Sampled keyboard path passed after fixes. Descriptive document title present. See entry, map and details. Inspect every remaining stop for obscuration and visible focus, especially against live tiles. |
+| 2.1.4, 2.2.1–2, 2.3.1 | No global character shortcuts, timed task, auto-advancing content or flashing sequence identified. Zoom shortcuts require map focus. |
+| 2.4.5, 3.2.3–4, 3.2.6 | No set of pages or repeated cross-page navigation or help in this single document. Reassess if pages are added. |
+| 2.5.1, 2.5.3, 2.5.7–8 | Observed pass for sampled names, taps, alternatives to dragging and measured targets. Check remaining target spacing on device. |
+| 2.5.2, 2.5.4 | Cancellation untested. Press, move off and release on physical controls. No motion input feature. |
+| 3.1.1–2, 3.2.1–2 | English root language and no unexpected navigation on tested focus or input. Review all excerpt language changes manually. |
+| 3.3.1–4, 3.3.7–8 | 3.3.2 visible search label and help sampled. No invalid query format, consequential submission, repeated entry or authentication. Empty results offer recovery. |
+| 4.1.2–3 | Names, pressed states, disclosure, load errors and DOM updates sampled above. Speech blocked. 4.1.1 was removed in WCAG 2.2. |
+
+**Blocked manual runs.** No Windows NVDA/Firefox or iOS VoiceOver/Safari device was available. Run each independently. Record device, OS, browser and reader versions, browse/forms or swipe mode, exact expected and heard words, focus order, interruptions and duplicates. Navigate headings, landmarks and links, activate both skips and Return, search, toggle supports, reach zero and Clear. Expect named controls, pressed states, one settled result with pin coverage and no card flood. Try cluster, pin, View listing and dismissal, then bypass to Campbell. Verify expanded/collapsed speech, contextual links and dates. Repeat delayed, unavailable and reload cases, expecting distinct map, tile and data guidance. Check touch swipes and double-taps on iOS.
+
+**Other gaps.** In a headed browser start at 1280 px wide and run actual 400% zoom, then reset and test 200% text-only resizing separately. Repeat the core route and expanded evidence, checking clipping, loss and sideways reading. On physical hardware repeat in portrait and landscape, check finger accuracy and cancellation. Separately inspect map imagery, marker overlap and focus contrast with authorized real tiles. No hardware, headed zoom or live imagery was available in this local run.
+
+**Data verification remains incomplete.** The existing offline validator and seven-test suite exposed a merge break, then stale output after restoring the missing routines. The checked-in snapshot lacks cost and service display fields on sk-pch-9224, cost display on private-the-williston-harbour-landing, and service display on sk-pch-9118 and sk-pch-8399. A disposable rebuild passed validation and all seven tests. Review those display changes in a separate data update and rerun both suites. This audit used the unchanged checked-in JSON.

@@ -146,12 +146,11 @@
     .source-item { padding: 10px 0; border-bottom: 1px dashed #e3eaf0; }
     .source-item:last-child { border-bottom: 0; }
     .source-item a { display: inline-block; margin-bottom: 3px; font-size: 11px; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-    .source-meta { margin: 0 0 5px; color: #8190a0; font-size: 10px; }
+    .source-meta { margin: 0 0 5px; color: #536579; font-size: 10px; }
     .availability-report { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 12px; }
     .availability-report p { margin: 0 0 5px; }
     .availability-report p:last-child { margin-bottom: 0; }
     .availability-citation { display: block; overflow-wrap: anywhere; }
-    .availability-citation time { white-space: nowrap; }
     .resource-card .availability-citation a { display: inline; }
     .source-item blockquote { margin: 5px 0 0; padding-left: 10px; border-left: 2px solid #d9e8ed; color: #607286; font-size: 11px; white-space: pre-wrap; }
     .claim-note { margin-top: 10px; padding: 9px 10px; border-radius: 9px; color: #637286; background: #f5f7f9; font-size: 10px; }
@@ -393,6 +392,16 @@
           list.removeAttribute("aria-label");
         }
       };
+      list.addEventListener("keydown", event => {
+        if (event.target !== list || !listingLayout.matches || event.altKey || event.ctrlKey ||
+            event.metaKey || event.shiftKey || !["PageDown", "PageUp"].includes(event.key)) return;
+        // Finish paging before a quick Tab can move focus into a still-scrolling panel.
+        const direction = event.key === "PageDown" ? 1 : -1;
+        const remaining = list.scrollHeight - list.clientHeight - list.scrollTop;
+        if (direction > 0 ? remaining < 1 : list.scrollTop < 1) return;
+        event.preventDefault();
+        list.scrollBy({ top: direction * list.clientHeight * 0.9, behavior: "instant" });
+      });
       listingLayout.addEventListener("change", syncListingFocus);
       syncListingFocus();
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -428,7 +437,7 @@
         if (typeof date !== "string" || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) return "";
         const day = new Date(`${date}T00:00:00Z`);
         if (!Number.isFinite(day.valueOf()) || !day.getUTCFullYear() || day.toISOString().slice(0, 10) !== date) return "";
-        return `<time datetime="${date}">${label} ${dateFormat.format(day)}</time>`;
+        return `<time datetime="${date}">${label} ${dateText(date)}</time>`;
       };
       const updateDate = (label) => dateLabel(label, state.updatedOn) || "Update date unavailable";
       const sourceDate = (date) => dateLabel("Source retrieved", date) || "Source date unavailable";
@@ -519,7 +528,7 @@
         const sources = item.sources || [];
         if (!sources.length) return "";
         const availabilityRefs = new Set(reports.flatMap(report => report.source_refs || []));
-        return `<details class="source-details"><summary>Evidence & sources (${sources.length})</summary>${sources.map(source => {
+        return `<details class="source-details"><summary>Evidence & sources (${sources.length})<span class="sr-only"> for ${escapeHtml(item.name)}</span></summary>${sources.map(source => {
           const isAvailability = availabilityRefs.has(source.id);
           const href = safeLink(source.url);
           const title = escapeHtml(source.name || source.supports || "Source");
@@ -562,8 +571,8 @@
         if (item.notes) summaryParts.push(`<strong>Research note:</strong> ${escapeHtml(item.notes)}`);
         if (item.mapping_note) summaryParts.push(`<span class="claim-note">${escapeHtml(item.mapping_note)}</span>`);
         const summary = summaryParts.length ? `<p class="card-summary">${summaryParts.join("<br>")}</p>` : "";
-        const phone = item.phone ? `<a href="tel:${escapeHtml(String(item.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(item.phone)}</a>` : "";
-        const mapLabel = pinned && item.coordinates.precision === "street_or_area_approximation" ? ` aria-label="Open map for ${escapeHtml(item.name)} (approximate street/area pin)"` : "";
+        const phone = item.phone ? `<a href="tel:${escapeHtml(String(item.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(item.phone)}<span class="sr-only"> for ${escapeHtml(item.name)}</span></a>` : "";
+        const mapLabel = pinned && item.coordinates.precision === "street_or_area_approximation" ? ` aria-label="Open map for ${escapeHtml(item.name)} (approximate street/area pin)"` : ` aria-label="Open map for ${escapeHtml(item.name)}"`;
         const mapLink = pinned ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer"${mapLabel}>Open map ↗</a>` : "";
         return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3 tabindex="-1">${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${renderAvailability(item, reports)}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item, reports)}</article>`;
       };
@@ -717,8 +726,8 @@
           const marker = L.marker([c.lat, c.lon], { icon, title: label });
           marker.on("add", () => marker.getElement().setAttribute("aria-label", label));
           marker.bindPopup(popupContent(item), { maxWidth: Math.min(280, $("#map").clientWidth - 90) });
-          marker.on("popupclose", () => {
-            if (document.activeElement !== document.body) return;
+          marker.on("popupclose", ({popup}) => {
+            if (document.activeElement !== document.body && !popup.getElement().contains(document.activeElement)) return;
             (marker.getElement() || $("#map")).focus({ preventScroll: true });
           });
           state.cluster.addLayer(marker);
@@ -750,6 +759,7 @@
         const admissionId = shortcut.hash.slice(1);
         grid.innerHTML = resources.map(resource => {
           const source = resource.source_refs?.[0];
+          const url = escapeHtml(safeLink(source?.url));
           const phone = resource.phone ? `<a href="tel:${escapeHtml(String(resource.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(resource.phone)}<span class="sr-only"> for ${escapeHtml(resource.name)}</span></a>` : "";
           const fax = resource.fax ? `<span class="source-mini">Fax: ${escapeHtml(resource.fax)}</span>` : "";
           const guidanceSource = resource.waitlist_source_ref
