@@ -7,14 +7,13 @@ import re
 from pathlib import Path
 from typing import Any
 
-from validate_site_data import search_term_key, validate_navigation, validate_reports, validate_sources
+from validate_site_data import (
+    calendar_day, index_records, nonblank, read_json, require, search_term_key,
+    validate_input, validate_reports, validate_snapshot, validate_sources,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-
-
-def load(name: str) -> dict[str, Any]:
-    return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
 def clean_map_query(address: str | None) -> str | None:
@@ -141,6 +140,14 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
     if is_leasing:
         record["address_role"] = "leasing"
         record["mapping_note"] = "The published address is for the leasing centre. A residence location has not been verified."
+    # Preserve the directory's existing display coverage. Keep raw wording
+    # for multi-part prices and single service descriptions.
+    if service_display and len(service_display) > 1:
+        record["service_display"] = service_display
+    if cost_display and len(cost_display) == 1:
+        record["cost_display"] = cost_display
+    if inspection_on:
+        record["inspection_on"] = inspection_on
     if availability_reports:
         record["availability_reports"] = availability_reports
     aliases = unique_search_terms(alternate_names or [], excluding=name)
