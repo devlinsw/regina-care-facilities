@@ -1,6 +1,7 @@
 """Local regression checks for the CareMap research snapshot."""
 import copy
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 import shutil
 import subprocess
@@ -19,6 +20,74 @@ PRIVATE = "private-senior-residences.json"
 PUBLIC = "public-special-care-homes.json"
 NAV = "care-navigation-resources.json"
 OUTPUT = ROOT / "site" / "facilities.json"
+
+
+class PageHeadParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.title_parts = []
+        self.meta = {}
+        self.canonical_urls = []
+        self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "title":
+            self.in_title = True
+        elif tag == "meta" and attributes.get("name"):
+            self.meta[attributes["name"].lower()] = attributes.get("content", "")
+        elif tag == "link" and "canonical" in attributes.get("rel", "").lower().split():
+            self.canonical_urls.append(attributes.get("href", ""))
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+
+class PageMetadataRegressions(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.page = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        cls.head = PageHeadParser()
+        cls.head.feed(cls.page)
+        cls.head.close()
+
+    def test_production_page_title_matches_approved_copy(self):
+        self.assertEqual(
+            "".join(self.head.title_parts),
+            "CareMap Regina | Explore Senior Care Options in Regina",
+        )
+
+    def test_production_page_description_matches_approved_copy(self):
+        self.assertEqual(
+            self.head.meta.get("description"),
+            "Explore Regina care homes and support services, compare source-backed information, and find next steps for families.",
+        )
+
+    def test_production_page_canonical_uses_public_site_url(self):
+        self.assertEqual(self.head.canonical_urls, ["https://caremap-regina.pages.dev/"])
+
+    def test_preview_page_remains_noindex(self):
+        self.assertEqual(self.head.meta.get("robots"), "noindex, nofollow")
+
+    def test_page_metadata_avoids_unsupported_claims(self):
+        metadata = " ".join(("".join(self.head.title_parts), self.head.meta.get("description", ""))).lower()
+        for claim in (
+            "complete directory",
+            "all care homes",
+            "live vacancies",
+            "current vacancies",
+            "available now",
+            "personalized matching",
+            "personalized match",
+            "we recommend",
+        ):
+            with self.subTest(claim=claim):
+                self.assertNotIn(claim, metadata)
 
 
 def by_id(rows):
