@@ -56,10 +56,13 @@ Run from the repository root with Python and its standard library.
 
 ```bash
 python3 -B scripts/validate_site_data.py
+python3 -B scripts/report_duplicates.py --check
 python3 -B -m unittest discover -s tests -v
 ```
 
-The validator checks the generated schema, counts, dated sources and report citations, then compares the snapshot with a rebuild from the local inputs. The tests exercise corrupt copies and verify an isolated CLI rebuild matches `site/facilities.json` byte for byte. Both commands use the checked-in geocode cache and work offline.
+The validator checks the generated schema, counts, dated sources and report citations, then compares the snapshot with a rebuild from the local inputs. The tests exercise corrupt copies and verify an isolated CLI rebuild matches `site/facilities.json` byte for byte. All three commands use the checked-in geocode cache and work offline.
+
+After reviewing input changes, regenerate with `python3 -B scripts/build_site_data.py` and then `python3 -B scripts/report_duplicates.py`. Review the [candidate pairs](DUPLICATES.md) and record decisions separately in [the run record](REGRESSION-CHECKS.md). The report compares all raw pairs and all displayed pairs separately. Only explicit registry links combine evidence. Check mode fails on a missing or changed report and leaves it untouched.
 
 Serve the production page for a browser walkthrough, following the local setup in [the accessibility audit](ACCESSIBILITY-AUDIT.md).
 
