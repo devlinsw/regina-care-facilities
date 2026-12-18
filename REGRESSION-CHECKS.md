@@ -48,3 +48,21 @@ Run on December 14, 2026 with Python 3.13.7 and headless Chromium 153.0.8010.12.
 | #8 | Checked through data validation and the browser for the provincial assessment resource, conditional wording and checked government citation. |
 
 The automated suite covers persisted retrieval dates. These inputs have no separate import timestamp. Browser cases are repeatable using the README walkthrough. The repository has no tracked automated browser harness. Live-site parity and provider freshness remain unverified.
+
+## Duplicate review · December 18, 2026
+
+[Generated comparisons](DUPLICATES.md) cover 3,160 raw pairs (19 candidates) and 2,415 displayed pairs (7 candidates). No unresolved exact pair in either layer. These decisions apply to both layers wherever the pair survives. The ten declared joins below are keyed by registry ID, each with one private profile as shown in the report.
+
+| Pair or pairs | Decision and evidence |
+| --- | --- |
+| sk-pch-7960 Harvest Haven, sk-pch-8221 Victoria Park, sk-pch-8457 College Park II, sk-pch-9090 Harbour Landing Village, sk-pch-9224 Archangels, sk-pch-9233 Rise Again 3 | Retain each declared join. Each profile matches its own registry name and full street without conflict. |
+| sk-pch-8399 Wintergreene Development Corporation / Wintergreene Estates Retirement Residence | Retain explicit join and alias. Different names, same 4950 Pasqua Street. |
+| sk-pch-9093 Green Falls Landing / private-green-falls-landing | Retain explicit join at 3850 Green Falls Drive. Registry specifies floors and S4V 3M1. Operator address cites S4V 3N5. Postal and floor scope unresolved. |
+| sk-pch-9118 Trinity Manor / private-trinity-manor-at-westerra and sk-pch-9237 Helping Hands / private-helping-hands-personal-care-home | Retain each explicit join. Same respective street and names after legal suffix removal. Preserve Helping Hands’ contact conflict. |
+| regina-wascana-grace-hospice / william-booth-special-care-home | Separate program and parent at 50 Angus Road. Shared building is expected. |
+| private-broadway-terrace / sk-pch-7960 and private-broadway-terrace / private-harvest-haven | Unresolved. Both raw comparisons and the surviving Broadway Terrace / Harvest Haven cards share 1150 Broadway Avenue. No explicit cross-link between the two names. Keep separate. |
+| private-college-park-retirement-residence-college-park-i / sk-pch-8457 and / private-college-park-ii-retirement-residence | Keep separate pending review. Shared prefix, distinct I and II and different streets. |
+| sk-pch-9131 / sk-pch-9220 | Keep separate. J and C prefix at 3217 Green Water Drive and 2315 E Arens Road. |
+| sha-elmview / sha-parkside, sha-elmview / sha-sunset, sha-parkside / sha-sunset | Keep each separate. The common tokens name the health authority. Each facility has a distinct name and building. |
+
+Similarity is a review heuristic. Unlisted aliases or unusual address formats can escape it. No evidence was deleted and no new relationship was inferred.
