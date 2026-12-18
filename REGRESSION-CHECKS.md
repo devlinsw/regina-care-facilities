@@ -66,3 +66,9 @@ The automated suite covers persisted retrieval dates. These inputs have no separ
 | sha-elmview / sha-parkside, sha-elmview / sha-sunset, sha-parkside / sha-sunset | Keep each separate. The common tokens name the health authority. Each facility has a distinct name and building. |
 
 Similarity is a review heuristic. Unlisted aliases or unusual address formats can escape it. No evidence was deleted and no new relationship was inferred.
+
+## PR #54 integration · December 18, 2026
+
+At PR head `8f78285`, the builder began emitting every non-null `service_display`, `cost_display` and `inspection_on` value. The checked-in snapshot was built with selective projection (`service_display` only for multiple entries, `cost_display` only for a single entry, and `inspection_on` when present), so the strict parity check correctly stopped at `facilities sk-pch-9224.cost_display differs from rebuilt inputs`; dependent unit tests then reported three failures and one error from that same first mismatch. This was a builder regression, not stale source data. Integrating current `main` (including merged PRs #53 and #55) restored the existing projection rules; the validator was not weakened and no data edit was needed to fix this parity issue.
+
+The merged FAQ added a filter-top link and additional focusable content, so two keyboard-test assumptions were updated to traverse those links rather than skipping them. Final integration checks: validator PASS (70 listings, 62 mapped, 153 excerpts); duplicate-report check PASS; 12/12 standard-library tests PASS; browser accessibility suite 11/11 PASS twice (Python 3.14.9, Playwright 1.58.0, Chromium 145.0.7632.6); family-navigation test PASS at 1280 × 800 and 320 × 700. Screen-reader, physical-device, actual zoom/text scaling and live-tile checks remain unverified.

@@ -86,9 +86,33 @@ Open <http://127.0.0.1:8765/>. Use `site/facilities.json` for expected card IDs 
 2. Search for `  qUEEn vICToria  `, `4518 Montague` and a no-match term. Check results and the settled count. Select Private and Public together to verify category OR. Toggle Memory and Palliative independently and together to verify both evidence requirements. Add a name query with active filters. Clear all and verify the input and pressed states reset and the full list returns.
 3. Open **Evidence & sources** on Helping Hands and Queen Victoria Estates. Compare the report wording, source links, checked dates, excerpts and availability caveat. Helping Hands has an unconfirmed operator report. Queen Victoria lists select apartments with unknown estimated wait and join status, two checked citations and the exact price with exclusions. Both fixtures omit a publisher report date.
 4. Inspect Harvest Haven's published monthly price, the Williston's conflicting prices and research note, Queen Victoria's unknown capability wording, and Archangels' positive capability labels. In Care navigation, compare the provincial assessment resource's conditional waitlist guidance, government source link and checked date.
-5. With map assets loaded, count coordinates in the full list and in Private results and compare them with the map status. Search for the Williston and verify one card and zero pins. In a fresh browser context, block `unpkg.com` and reload. Verify the map fallback appears and search and category filtering still work. Stop the server when finished.
+5. With map assets loaded, compare eligible coordinates in the full list and Private results with the listing count. Exclude leasing and administrative addresses. The separate map status reports readiness or no matching pins. Tile failures have their own warning. Search for the Williston and verify one card and zero pins. In a fresh browser context, block `unpkg.com` and reload. Verify the map fallback appears and search and category filtering still work. Stop the server when finished.
 
 See [the regression run record](REGRESSION-CHECKS.md) for outcomes and coverage gaps.
+
+### Offline accessibility journey
+
+The separate [browser suite](browser_tests/test_accessibility.py) uses Python 3.13.7, Playwright 1.58.0 and its headless Chromium 145.0.7632.6 (build 1208) on Linux. Set up once with network access and Chromium system dependencies installed. The assets match the production URLs for Leaflet 1.9.4 and Leaflet.markercluster 1.5.3. Both Leaflet files also undergo the page’s browser integrity checks.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r browser_tests/requirements.txt
+python3 -m playwright install chromium
+mkdir -p browser_tests/assets
+for asset in leaflet@1.9.4/dist/leaflet.css leaflet@1.9.4/dist/leaflet.js leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js; do
+  curl -fsSL "https://unpkg.com/$asset" -o "browser_tests/assets/${asset##*/}" || exit 1
+done
+sha256sum -c browser_tests/SHA256SUMS
+```
+
+From the root with that environment active, run twice for fresh contexts.
+
+```bash
+python3 -B -m unittest discover -s browser_tests -v
+```
+
+The suite verifies SHA-256 before launch, serves only `site/` on an ephemeral loopback port, fulfills library requests from disk, substitutes blank tiles and rejects other destinations. Missing assets or browser binaries fail setup. No live map, calls or external guide visits are required. See the [December 17 audit](ACCESSIBILITY-AUDIT.md#december-17-2026-review) for the tested combinations, remaining manual work and the resolution of the initial snapshot-parity failure.
 
 ## Geography and next scope
 
