@@ -143,6 +143,8 @@ class Journey(unittest.TestCase):
                 for attempt in range(2):
                     self.focused(p, "#explore-title")
                     key("Tab")
+                    self.focused(p, '.filter-top a[href="#faq"]')
+                    key("Tab")
                     self.focused(p, "[data-type=public]")
                     for _ in range(8):
                         key("Tab")
@@ -409,7 +411,7 @@ class Journey(unittest.TestCase):
                     if resource.get("waitlist_guidance"):
                         expect(card).to_contain_text(resource["waitlist_guidance"])
                     expect(card.locator(".source-mini a")).to_have_attribute("href", resource["source_refs"][0]["url"])
-                for selector in (".resource-card a", "#footer-links a"):
+                for selector in (".resource-card a", "#navigation > p a", ".faq a:visible", "#footer-links a"):
                     for link in p.locator(selector).all():
                         p.keyboard.press("Tab")
                         expect(link).to_be_focused()

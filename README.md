@@ -37,7 +37,7 @@ The provincial categories are not interchangeable. Personal care homes are priva
 
 ## Draft website
 
-`site/` is a static, single-page draft. It includes a Leaflet/OpenStreetMap location map, care-setting filters, source-backed memory and palliative/end-of-life evidence filters, search, source excerpts, care-pathway distinctions, and navigation resources. The capability filters are conservative: a missing positive source note stays unknown, not “not offered.”
+`site/` is a static, single-page draft. It includes a Leaflet/OpenStreetMap location map, care-setting filters, source-backed memory and palliative/end-of-life evidence filters, search, source excerpts, care-pathway distinctions, navigation resources and a Family FAQ. Use `#faq` for help or `#saskatchewan-special-care-home-admission` for the assessment steps. The capability filters are conservative: a missing positive source note stays unknown, not “not offered.”
 
 At viewport widths above 920 CSS px and heights of at least 600 CSS px, the listing panel is capped at the viewport height minus 96 CSS px. Cards scroll within the panel while the heading, result count and return link stay above them. The page can still scroll outside the cards or when the list reaches an edge. At narrower widths or shorter heights, the cards scroll with the page.
 
@@ -56,16 +56,29 @@ Run from the repository root with Python and its standard library.
 
 ```bash
 python3 -B scripts/validate_site_data.py
+python3 -B scripts/report_duplicates.py --check
 python3 -B -m unittest discover -s tests -v
 ```
 
-The validator checks the generated schema, counts, dated sources and report citations, then compares the snapshot with a rebuild from the local inputs. The tests exercise corrupt copies and verify an isolated CLI rebuild matches `site/facilities.json` byte for byte. Both commands use the checked-in geocode cache and work offline.
+The validator checks the generated schema, counts, dated sources and report citations, then compares the snapshot with a rebuild from the local inputs. The tests exercise corrupt copies and verify an isolated CLI rebuild matches `site/facilities.json` byte for byte. All three commands use the checked-in geocode cache and work offline.
+
+After reviewing input changes, regenerate with `python3 -B scripts/build_site_data.py` and then `python3 -B scripts/report_duplicates.py`. Review the [candidate pairs](DUPLICATES.md) and record decisions separately in [the run record](REGRESSION-CHECKS.md). The report compares all raw pairs and all displayed pairs separately. Only explicit registry links combine evidence. Check mode fails on a missing or changed report and leaves it untouched.
 
 Serve the production page for a browser walkthrough, following the local setup in [the accessibility audit](ACCESSIBILITY-AUDIT.md).
 
 ```bash
 python3 -B -m http.server 8765 --bind 127.0.0.1 --directory site
 ```
+
+For the automated family navigation check, leave that server running and use a second terminal with a Python virtual environment. Install Playwright and its Chromium browser once. The standard-library tests above work without either dependency.
+
+```bash
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 -B tests/check_family_navigation.py
+```
+
+This check blocks external requests and exercises keyboard routes, source-backed cards, filtering, delayed loads and unavailable data at desktop and phone widths.
 
 Open <http://127.0.0.1:8765/>. Use `site/facilities.json` for expected card IDs and counts. Each listing has a `data-id` attribute, and the result count settles after the search input debounce.
 
@@ -99,7 +112,7 @@ From the root with that environment active, run twice for fresh contexts.
 python3 -B -m unittest discover -s browser_tests -v
 ```
 
-The suite verifies SHA-256 before launch, serves only `site/` on an ephemeral loopback port, fulfills library requests from disk, substitutes blank tiles and rejects other destinations. Missing assets or browser binaries fail setup. No live map, calls or external guide visits are required. See the [December 17 audit](ACCESSIBILITY-AUDIT.md#december-17-2026-review) for the tested combinations, remaining manual work and snapshot parity issue.
+The suite verifies SHA-256 before launch, serves only `site/` on an ephemeral loopback port, fulfills library requests from disk, substitutes blank tiles and rejects other destinations. Missing assets or browser binaries fail setup. No live map, calls or external guide visits are required. See the [December 17 audit](ACCESSIBILITY-AUDIT.md#december-17-2026-review) for the tested combinations, remaining manual work and the resolution of the initial snapshot-parity failure.
 
 ## Geography and next scope
 

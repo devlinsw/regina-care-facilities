@@ -1,3 +1,14 @@
+# Family FAQ and navigation · December 17, 2026
+
+Ran the README loopback server and `python3 -B tests/check_family_navigation.py` with Playwright 1.58.0 and headless Chromium 145.0.7632.6. Both 1280 × 800 and 320 × 700 passed with external requests blocked. Applying scroll margin before focus fixed a slight heading clip on mobile direct entry.
+
+- Keyboard routes from the hero, filters, FAQ and resources reached unique, fully visible headings. Next Tab, Back, zero matches, retained query and pressed filters, Clear filters and horizontal fit passed. Direct admission entry and reload worked with JSON held back. Navigating to the FAQ before releasing JSON preserved that destination.
+- All three resource cards matched local purposes, actions, source links and retrieval dates by ID. The admission card separately cites the conditional wait list. Only the home team had a phone and fax. Missing admission left the other two cards usable. Empty resources and failed fetches showed unavailable messages. In all three cases shortcuts stayed hidden and provincial guidance remained available.
+- Checked Public and Private together and both support filters. Helping Hands qualified its vacancy as unconfirmed. Queen Victoria Estates limited the waitlist to select apartments and excluded care and medication management from quoted rates. Neither displayed a publisher date. The Williston showed conflicting prices and no pin. The FAQ explains those uncertainties and makes no placement or vacancy promises. Both snapshot labels agree with the latest dataset retrieval date.
+- The README build, validator and eight unit tests passed, including isolated byte parity. Compared generated JSON with the pre-change file. All 70 facilities (62 mapped, 153 source excerpts) and all fields outside the six resource prose values matched.
+
+Issue #8 reported two live resources including Regina Intermediate Care Services. The local three are special care home admission, the Regina Palliative Home Care Team and Pasqua Hospital Palliative Care Unit. Live parity and the reason for the difference remain unknown. An authorized release review should compare served JSON, visible cards and the direct admission journey. No live site, online map, external destination, screen reader or other browser was tested in this run.
+
 # CareMap local regression run
 
 Run on December 14, 2026 with Python 3.13.7 and headless Chromium 153.0.8010.12. The worktree was based on `4e7ce24c0b49f07f988fe795448db0190a48d250` with local regression changes in the scripts, tests and documentation. The research inputs, geocode cache, generated snapshot and page were the checked-in versions. The deployed source revision is unknown.
@@ -38,8 +49,26 @@ Run on December 14, 2026 with Python 3.13.7 and headless Chromium 153.0.8010.12.
 
 The automated suite covers persisted retrieval dates. These inputs have no separate import timestamp. Browser cases are repeatable using the README walkthrough. The repository has no tracked automated browser harness. Live-site parity and provider freshness remain unverified.
 
-## December 17 update for f5280aa and the accessibility patch
+## Duplicate review · December 18, 2026
 
-The December 14 table describes an earlier page. Compare numeric coverage with `#result-count`, including 62 of 70 initially. `#map-status` reports readiness, missing pins or failure. `#tile-status` carries tile warnings. Victoria Park and Campbell now differ in pin coverage. Desktop cards scroll independently above 920 px wide at heights of at least 600 px. Check both sides of these thresholds using the [browser suite](README.md#offline-accessibility-journey).
+[Generated comparisons](DUPLICATES.md) cover 3,160 raw pairs (19 candidates) and 2,415 displayed pairs (7 candidates). No unresolved exact pair in either layer. These decisions apply to both layers wherever the pair survives. The ten declared joins below are keyed by registry ID, each with one private profile as shown in the report.
 
-The data commands above initially failed before validation because the merged scripts lost validator functions and imports. Restoring those and optional display field propagation exposed differences between the inputs and the checked-in JSON. The validator stops at `sk-pch-9224.cost_display`. The CLI parity test errors and three stale-output subtests encounter that earlier difference. In a disposable copy, building from the inputs, validating and running the seven tests succeeded. The published snapshot is unchanged. See the [review](ACCESSIBILITY-AUDIT.md#december-17-2026-review) for scope.
+| Pair or pairs | Decision and evidence |
+| --- | --- |
+| sk-pch-7960 Harvest Haven, sk-pch-8221 Victoria Park, sk-pch-8457 College Park II, sk-pch-9090 Harbour Landing Village, sk-pch-9224 Archangels, sk-pch-9233 Rise Again 3 | Retain each declared join. Each profile matches its own registry name and full street without conflict. |
+| sk-pch-8399 Wintergreene Development Corporation / Wintergreene Estates Retirement Residence | Retain explicit join and alias. Different names, same 4950 Pasqua Street. |
+| sk-pch-9093 Green Falls Landing / private-green-falls-landing | Retain explicit join at 3850 Green Falls Drive. Registry specifies floors and S4V 3M1. Operator address cites S4V 3N5. Postal and floor scope unresolved. |
+| sk-pch-9118 Trinity Manor / private-trinity-manor-at-westerra and sk-pch-9237 Helping Hands / private-helping-hands-personal-care-home | Retain each explicit join. Same respective street and names after legal suffix removal. Preserve Helping Hands’ contact conflict. |
+| regina-wascana-grace-hospice / william-booth-special-care-home | Separate program and parent at 50 Angus Road. Shared building is expected. |
+| private-broadway-terrace / sk-pch-7960 and private-broadway-terrace / private-harvest-haven | Unresolved. Both raw comparisons and the surviving Broadway Terrace / Harvest Haven cards share 1150 Broadway Avenue. No explicit cross-link between the two names. Keep separate. |
+| private-college-park-retirement-residence-college-park-i / sk-pch-8457 and / private-college-park-ii-retirement-residence | Keep separate pending review. Shared prefix, distinct I and II and different streets. |
+| sk-pch-9131 / sk-pch-9220 | Keep separate. J and C prefix at 3217 Green Water Drive and 2315 E Arens Road. |
+| sha-elmview / sha-parkside, sha-elmview / sha-sunset, sha-parkside / sha-sunset | Keep each separate. The common tokens name the health authority. Each facility has a distinct name and building. |
+
+Similarity is a review heuristic. Unlisted aliases or unusual address formats can escape it. No evidence was deleted and no new relationship was inferred.
+
+## PR #54 integration · December 18, 2026
+
+At PR head `8f78285`, the builder began emitting every non-null `service_display`, `cost_display` and `inspection_on` value. The checked-in snapshot was built with selective projection (`service_display` only for multiple entries, `cost_display` only for a single entry, and `inspection_on` when present), so the strict parity check correctly stopped at `facilities sk-pch-9224.cost_display differs from rebuilt inputs`; dependent unit tests then reported three failures and one error from that same first mismatch. This was a builder regression, not stale source data. Integrating current `main` (including merged PRs #53 and #55) restored the existing projection rules; the validator was not weakened and no data edit was needed to fix this parity issue.
+
+The merged FAQ added a filter-top link and additional focusable content, so two keyboard-test assumptions were updated to traverse those links rather than skipping them. Final integration checks: validator PASS (70 listings, 62 mapped, 153 excerpts); duplicate-report check PASS; 12/12 standard-library tests PASS; browser accessibility suite 11/11 PASS twice (Python 3.14.9, Playwright 1.58.0, Chromium 145.0.7632.6); family-navigation test PASS at 1280 × 800 and 320 × 700. Screen-reader, physical-device, actual zoom/text scaling and live-tile checks remain unverified.

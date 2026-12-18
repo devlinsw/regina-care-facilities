@@ -140,12 +140,14 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
     if is_leasing:
         record["address_role"] = "leasing"
         record["mapping_note"] = "The published address is for the leasing centre. A residence location has not been verified."
-    for field, value in (
-        ("service_display", service_display), ("cost_display", cost_display),
-        ("inspection_on", inspection_on),
-    ):
-        if value is not None:
-            record[field] = value
+    # Preserve the directory's existing display coverage. Keep raw wording
+    # for multi-part prices and single service descriptions.
+    if service_display and len(service_display) > 1:
+        record["service_display"] = service_display
+    if cost_display and len(cost_display) == 1:
+        record["cost_display"] = cost_display
+    if inspection_on:
+        record["inspection_on"] = inspection_on
     if availability_reports:
         record["availability_reports"] = availability_reports
     aliases = unique_search_terms(alternate_names or [], excluding=name)

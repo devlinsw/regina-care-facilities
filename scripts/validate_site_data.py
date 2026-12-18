@@ -109,12 +109,15 @@ def validate_reports(reports, source_ids, record_id, price):
 def validate_navigation(resource):
     record_id = resource["id"]
     require(nonblank(resource.get("resource_type")), f"resource_type missing for {record_id}")
-    require(any(nonblank(resource.get(key)) for key in ("service_description", "eligibility_or_access")),
-            f"resource description or access text required for {record_id}")
+    for field in ("service_description", "eligibility_or_access"):
+        require(nonblank(resource.get(field)), f"{field} missing for {record_id}")
     ids = validate_sources(resource.get("source_refs"), record_id)
     if record_id == ADMISSION_ID or "waitlist_guidance" in resource or "waitlist_source_ref" in resource:
         require(nonblank(resource.get("waitlist_guidance")), f"wait-list guidance needs text for {record_id}")
         validate_references([resource.get("waitlist_source_ref")], ids, record_id)
+        if record_id == ADMISSION_ID:
+            require(resource["waitlist_source_ref"] == "provincial-waitlist",
+                    f"wait-list guidance must cite provincial-waitlist for {record_id}")
 
 
 def index_records(records, context):
@@ -176,6 +179,7 @@ def validate_snapshot(data):
     source_count = 0
     categories = set()
     for record_id, item in facilities.items():
+        validate_search_terms(item)
         for key in ("category_label", "record_type"):
             require(nonblank(item.get(key)), f"{record_id} {key} missing")
         category = item.get("category")
@@ -191,14 +195,13 @@ def validate_snapshot(data):
         source_ids = validate_sources(sources, record_id, output=True)
         source_count += len(sources)
         validate_reports(item.get("availability_reports", []), source_ids, record_id, item.get("price_as_published"))
-        validate_search_terms(item)
         coords = item.get("coordinates")
         if item["id"] == "private-the-williston-harbour-landing":
             require(item.get("address_role") == "leasing", "The Williston needs a leasing address role")
         if "address_role" in item:
             require(item["address_role"] in ("leasing", "administrative"), f"invalid address role for {item['id']}")
             require(nonblank(item.get("address")), f"address role needs a published address for {item['id']}")
-            require(nonblank(item.get("mapping_note")), f"address role needs a mapping_note explanation for {item['id']}")
+            require(nonblank(item.get("mapping_note")), f"address role needs a mapping_note for {item['id']}")
             require(item.get("map_query") is None and coords is None, f"non-care address cannot be geocoded for {item['id']}")
         if coords is None:
             require(nonblank(item.get("mapping_note")), f"unmapped record {record_id} needs a mapping_note")
