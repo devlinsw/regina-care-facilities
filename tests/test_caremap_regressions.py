@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_site_data import build_snapshot
-from validate_site_data import validate_against_inputs, validate_snapshot
+from validate_site_data import ADMISSION_ID, RESOURCE_IDS, validate_against_inputs, validate_snapshot
 
 PCH = "licensed-personal-care-homes.json"
 PRIVATE = "private-senior-residences.json"
@@ -134,6 +134,23 @@ class CareMapRegressions(unittest.TestCase):
         self.assertEqual(actual["availability_reports"][0]["reported_on"], "2024-02-29")
         self.assertEqual(actual["sources"][0]["retrieved_on"], queen["sources"][0]["retrieved_on"])
 
+    def test_navigation_contract(self):
+        resources = self.snapshot["navigation_resources"]
+        self.assertEqual(set(by_id(resources)), RESOURCE_IDS)
+        for resource in resources:
+            for field in ("service_description", "eligibility_or_access"):
+                for value in (None, "   "):
+                    with self.subTest(resource=resource["id"], field=field, value=value):
+                        document = read(ROOT / "data" / NAV)
+                        row = by_id(document["resources"])[resource["id"]]
+                        if value is None:
+                            del row[field]
+                        else:
+                            row[field] = value
+                        self.write(NAV, document)
+                        with self.assertRaisesRegex(SystemExit, f"{field} missing for {row['id']}"):
+                            build_snapshot(self.data)
+
     def test_rejects_corrupt_inputs(self):
         cases = [
             (PRIVATE, "schema_version", lambda d: d.update(schema_version=1)),
@@ -193,6 +210,9 @@ class CareMapRegressions(unittest.TestCase):
             ("invalid report price flag", lambda d, q: q["availability_reports"][0].update(includes_published_price=1)),
             ("needs published price", lambda d, q: q.update(price_as_published=" ")),
             ("mapping_note", lambda d, q: by_id(d["facilities"])["private-the-williston-harbour-landing"].update(mapping_note=None)),
+            ("nonblank id", lambda d, q: d["navigation_resources"][0].pop("id")),
+            ("duplicate ID", lambda d, q: d["navigation_resources"].append(d["navigation_resources"][0])),
+            ("unresolved source reference", lambda d, q: by_id(d["navigation_resources"])[ADMISSION_ID].update(waitlist_source_ref="unknown")),
             ("missing navigation resources", lambda d, q: d["navigation_resources"].pop()),
             ("mapped_count", lambda d, q: d.update(mapped_count=0)),
             ("record_count", lambda d, q: d.update(record_count=0)),

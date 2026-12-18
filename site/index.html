@@ -38,7 +38,7 @@
     button, input { font: inherit; }
     button { color: inherit; }
     :focus-visible, [tabindex="-1"]:focus { outline: 3px solid #14263f; outline-offset: 3px; }
-    :focus { scroll-margin: 10px; }
+    :focus, [tabindex="-1"] { scroll-margin: 10px; }
     .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .skip-link:focus { position: absolute; z-index: 1100; top: 10px; left: 12px; color: var(--ink); background: white; padding: 12px; }
     .wrap { width: min(1480px, calc(100% - 48px)); margin-inline: auto; }
@@ -172,6 +172,11 @@
     .pathway-card h3 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
     .pathway-card p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
     .pathway-card a { margin-top: 10px; font-size: 11px; font-weight: 750; }
+    .hero-actions, #navigation, .faq { overflow-wrap: anywhere; }
+    .faq { max-width: 72ch; }
+    .faq h3 { margin: 24px 0 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .faq p { margin: 6px 0 12px; }
+    .resource-card { min-width: 0; }
     .resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
     .resource-card { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; }
     .resource-card h3 { margin: 0; font-size: 14px; }
@@ -266,6 +271,8 @@
         <div class="hero-actions">
           <a class="primary-link" href="#explore-title">Explore care options <span aria-hidden="true">→</span></a>
           <a id="admission-shortcut" href="#saskatchewan-special-care-home-admission" hidden>How to apply to a special care home</a>
+          <a href="#faq">Family FAQ</a>
+          <a href="#navigation-title">Care navigation</a>
           <span id="snapshot-label" class="snapshot-label">Research snapshot · loading</span>
         </div>
       </div>
@@ -280,7 +287,7 @@
       <div class="filter-shell">
         <div class="filter-top">
           <h2 id="explore-title" tabindex="-1">Explore the directory</h2>
-          <span>Filter counts cover all listings.</span>
+          <span>Filter counts cover all listings. <a href="#faq">Family FAQ</a></span>
         </div>
         <div class="filter-row" role="group" aria-label="Filter care options">
           <div class="filter-group" role="group" aria-label="Care setting">
@@ -306,7 +313,7 @@
       <aside class="caution-band" aria-label="About directory information">
         <p>CareMap is an informational directory with incomplete coverage. It does not track live vacancies or provide placement recommendations. Missing details mean we haven’t confirmed them. Confirm current services, eligibility, costs and space with the home or care team.</p>
         <p>Costs are approximate. Sources may omit the billing period or what’s included.</p>
-        <p>The directory update date shows when the current data was imported.</p>
+        <p>The research snapshot shows the latest date we retrieved information across the four datasets.</p>
       </aside>
 
       <div class="results-head">
@@ -359,17 +366,58 @@
 
     <section class="section" id="navigation" aria-labelledby="navigation-title">
       <div class="section-head">
-        <div><p class="eyebrow">A next step, not a dead end</p><h2 id="navigation-title">Care navigation resources.</h2></div>
-
+        <div><p class="eyebrow">Next steps</p><h2 id="navigation-title" tabindex="-1">Care navigation resources</h2></div>
+        <p>Choose the service that fits your needs. Check with the team about current steps before you apply.</p>
       </div>
       <div class="resource-grid" id="resource-grid"><div class="resource-card"><h3>Loading resources…</h3></div></div>
+      <p><a href="#explore-title">Return to directory filters</a> · <a href="#faq">Family FAQ</a></p>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq">
+      <div class="section-head"><h2 id="faq" tabindex="-1">Family FAQ</h2></div>
+      <a href="#explore-title">Return to directory filters</a>
+
+      <h3>What can CareMap help us do?</h3>
+      <p>Compare some of Regina’s care options and prepare questions for a visit or call. CareMap doesn’t rank homes, recommend placements, assess suitability, approve applications or track live bed availability.</p>
+
+      <h3>How do I narrow the list or start over?</h3>
+      <p>Search by name, alternate name, address, care type or service. Try a shorter phrase if you get few results. Select Public care and Private care settings together to see either. Each result must also match your search and every support filter you select.</p>
+      <p>Filter counts cover all listings. Choose <strong>Clear filters</strong> to reset your search. Use <a href="#listing-title">Skip map and go to listings</a> to include homes without pins.</p>
+
+      <h3>Which type of care am I looking at?</h3>
+      <p><strong>Public care</strong> includes publicly funded special care homes assessed through the Saskatchewan Health Authority (SHA). <strong>Private care settings</strong> include privately operated <a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/personal-care-homes">personal care homes licensed and monitored by Saskatchewan</a>. Retirement and assisted-living services and entry requirements vary by residence.</p>
+      <p><strong>Funding to confirm</strong> means we couldn’t establish who pays. <strong>Hospice / community</strong> identifies programs such as hospice care. One building may host several programs. For each one, ask who runs and oversees it, who pays, what restrictions apply and how to apply. Each answer needs its own confirmation.</p>
+
+      <h3>How do we apply to a special care home?</h3>
+      <p>Contact SHA for an assessment. A coordinator reviews your care needs and decides whether to approve admission. If approved when no bed is available, you go on a wait list.</p>
+      <p><a hidden href="#saskatchewan-special-care-home-admission">See the special care home admission steps</a> <a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes">Read Saskatchewan’s application guidance</a>. For private residences, ask the operator how to apply.</p>
+
+      <h3>What does “May offer” mean?</h3>
+      <p>A source mentions the service. Read the <strong>Service note</strong> for limits or uncertainties. Ask whether the service is available today and whether it meets your needs.</p>
+      <p>Memory and palliative support filters require a documented mention. Without one, support is unknown. Open <strong>Evidence &amp; sources</strong> to compare names, excerpts and dates. If sources disagree or use different names, confirm they describe the same program.</p>
+
+      <h3>What will we actually pay?</h3>
+      <p><strong>Approx. cost</strong> shows a published figure. <strong>Approx. cost range</strong> shows lower and upper figures. Read the <strong>Cost note</strong> for context. A starting price may cover only one unit or level of care. Missing or conflicting quotes can’t tell you the final bill.</p>
+      <p>Ask for the current total for your unit, the billing period, what’s included and what costs extra, such as medication management.</p>
+
+      <h3>Is there space now?</h3>
+      <p>A reported vacancy describes an opening when the source checked. A waitlist may cover only certain units. Neither guarantees a place, enrollment or a particular wait time. Without a report, availability is unknown. Published capacity counts beds or residents, not openings.</p>
+      <p>Ask the home or SHA what’s available today, how to join a list and how long you might wait.</p>
+
+      <h3>What does “Updated” mean here?</h3>
+      <p><strong>Research snapshot</strong> gives the latest retrieval date across four datasets. <strong>Source retrieved</strong> tells you when we checked one source. <strong>Reported</strong> appears only when we know the publisher’s report date. <strong>Inspection date</strong> tells you when an inspection took place. None confirms current openings.</p>
+
+      <h3>Where can we ask about palliative support?</h3>
+      <p>For help at home, ask your physician or nurse practitioner about a referral to the Regina team. For hospital care, ask your care team or SHA how to access the Pasqua unit.</p>
+      <p>Find contacts in <a href="#navigation-title">Care navigation</a> or read about <a href="https://www.saskhealthauthority.ca/your-health/conditions-illnesses-services-wellness/all-z/palliative-care/available-palliative-care-services">SHA palliative care services</a>.</p>
+      <a href="#explore-title">Return to directory filters</a>
     </section>
 
   </main>
 
   <footer>
     <div class="wrap footer-row">
-      <p><span id="footer-date">Loading directory update date…</span>. Source excerpts and retrieval dates are available on each listing. Map data © OpenStreetMap contributors; map pins are approximate and not entrance-verified.</p>
+      <p><span id="footer-date">Loading research snapshot…</span>. Source excerpts and retrieval dates are available on each listing. Map data © OpenStreetMap contributors; map pins are approximate and not entrance-verified.</p>
       <nav class="footer-links" aria-label="Source guides" id="footer-links"></nav>
     </div>
   </footer>
@@ -423,14 +471,14 @@
         }
         return stringEntries(values).map(normalizeSearch).filter(Boolean);
       };
-      const dateText = (date) => { if (!date) return "Date not recorded"; const d = new Date(`${date}T12:00:00Z`); return Number.isNaN(d.valueOf()) ? date : d.toLocaleDateString("en-CA", {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}); };
+      const dateFormat = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
       const dateLabel = (label, date) => {
         if (typeof date !== "string" || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) return "";
         const day = new Date(`${date}T00:00:00Z`);
         if (!Number.isFinite(day.valueOf()) || !day.getUTCFullYear() || day.toISOString().slice(0, 10) !== date) return "";
         return `<time datetime="${date}">${label} ${dateFormat.format(day)}</time>`;
       };
-      const updateDate = (label) => dateLabel(label, state.updatedOn) || "Update date unavailable";
+      const updateDate = (label) => dateLabel(label, state.updatedOn) || "Research snapshot date unavailable";
       const sourceDate = (date) => dateLabel("Source retrieved", date) || "Source date unavailable";
 
       const registrySummary = (notes) => {
@@ -750,6 +798,7 @@
         const admissionId = shortcut.hash.slice(1);
         grid.innerHTML = resources.map(resource => {
           const source = resource.source_refs?.[0];
+          const url = safeLink(source?.url);
           const phone = resource.phone ? `<a href="tel:${escapeHtml(String(resource.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(resource.phone)}<span class="sr-only"> for ${escapeHtml(resource.name)}</span></a>` : "";
           const fax = resource.fax ? `<span class="source-mini">Fax: ${escapeHtml(resource.fax)}</span>` : "";
           const guidanceSource = resource.waitlist_source_ref
@@ -757,10 +806,20 @@
           const guidance = resource.waitlist_guidance
             ? `<p>${escapeHtml(resource.waitlist_guidance)} ${availabilityCitation(guidanceSource)}</p>` : "";
           const headingTarget = resource.id === admissionId ? ` id="${admissionId}" tabindex="-1"` : "";
-          return `<article class="resource-card"><h3${headingTarget}>${escapeHtml(resource.name)}</h3><p>${escapeHtml(resource.service_description || resource.eligibility_or_access || "Confirm details with the care team.")}</p>${guidance}${phone}${fax}${url ? `<span class="source-mini">Source: <a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.source_name || "Official information")} ↗</a>${source.retrieved_on ? ` · retrieved ${escapeHtml(dateText(source.retrieved_on))}` : ""}</span>` : ""}</article>`;
+          const sourceName = source?.source_name || "SHA palliative care services";
+          const citation = url
+            ? `<span class="source-mini">Source: <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceName)} ↗</a> · ${sourceDate(source.retrieved_on)}</span>`
+            : "";
+          return `<article class="resource-card" data-id="${escapeHtml(resource.id)}">
+            <h3${headingTarget}>${escapeHtml(resource.name)}</h3>
+            <p>${escapeHtml(resource.service_description)}</p>
+            <p><strong>How to start</strong> ${escapeHtml(resource.eligibility_or_access)}</p>
+            ${guidance}${phone}${fax}${citation}
+          </article>`;
         }).join("");
         const heading = document.getElementById(admissionId);
-        shortcut.hidden = !heading;
+        if (!resources.length) grid.textContent = "Care navigation resources are unavailable right now.";
+        for (const link of $$('a[href="' + shortcut.hash + '"]')) link.hidden = !heading;
         if (heading && location.hash === shortcut.hash) {
           heading.scrollIntoView();
           heading.focus({ preventScroll: true });
@@ -795,16 +854,16 @@
           const data = await response.json();
           state.all = data.facilities || [];
           for (const item of state.all) searchIndex.set(item.id, searchTerms(item));
-          $("#snapshot-label").textContent = `Research snapshot · ${dateText(data.retrieved_on)}`;
-          $("#footer-date").textContent = dateText(data.retrieved_on);
+          state.updatedOn = data.retrieved_on;
+          $("#snapshot-label").innerHTML = $("#footer-date").innerHTML = updateDate("Research snapshot ·");
           $("#map-note").textContent = data.map_note || "Map pins are approximate address matches from OpenStreetMap.";
           updateFilterCounts(); bindFilters(); render();
           renderResources(data.navigation_resources || []); renderGuides(data.source_guides || []);
           document.documentElement.dataset.ready = "true";
           initMap();
         } catch (error) {
-          $("#snapshot-label").textContent = "Update date unavailable";
-          $("#footer-date").textContent = "Update date unavailable";
+          $("#snapshot-label").textContent = "Research snapshot date unavailable";
+          $("#footer-date").textContent = "Research snapshot date unavailable";
           setResultStatus("Directory data could not be loaded. Try refreshing the page.");
           $("#admission-shortcut").hidden = true;
           $("#resource-grid").textContent = "Navigation resources could not be loaded.";

@@ -4065,8 +4065,8 @@
       "resource_type": "provincial admission and eligibility pathway",
       "city": "Regina (province-wide process)",
       "phone": null,
-      "service_description": "To apply to a special care home, contact the Saskatchewan Health Authority. A coordinator reviews your health, what you can do day to day, where you live and what support you have. They determine what care you need and decide whether to approve admission.",
-      "eligibility_or_access": "Contact SHA for an assessment. The general pathway applies to special-care-home placements; independently marketed assisted-living suites may have separate terms.",
+      "service_description": "A coordinator assesses your care needs and decides whether to approve admission to a special care home.",
+      "eligibility_or_access": "Contact the Saskatchewan Health Authority (SHA) to request an assessment.",
       "source_refs": [
         {
           "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes",
@@ -4094,8 +4094,8 @@
       "resource_type": "community-based home-care team",
       "phone": "306-766-2918",
       "fax": "306-766-7222",
-      "service_description": "Local home-care teams support people with palliative needs; a physician or nurse practitioner can make a referral to connect with the local team.",
-      "eligibility_or_access": "Ask the person’s physician or nurse practitioner about referral; confirm current intake details with SHA.",
+      "service_description": "The Regina team supports people who need palliative care at home.",
+      "eligibility_or_access": "Ask your physician or nurse practitioner about a referral to the home care team.",
       "source_refs": [
         {
           "url": "https://www.saskhealthauthority.ca/your-health/conditions-illnesses-services-wellness/all-z/palliative-care/available-palliative-care-services",
@@ -4111,8 +4111,8 @@
       "city": "Regina",
       "address": null,
       "phone": null,
-      "service_description": "The unit provides short-term care, symptom management, plans for discharge, or end-of-life care.",
-      "eligibility_or_access": "Not specified on the captured page; confirm through SHA or the treating care team.",
+      "service_description": "The unit provides short-term care, helps manage symptoms and plans for discharge. It also provides end-of-life care.",
+      "eligibility_or_access": "Ask your care team or the Saskatchewan Health Authority how to access the unit.",
       "source_refs": [
         {
           "url": "https://www.saskhealthauthority.ca/your-health/conditions-illnesses-services-wellness/all-z/palliative-care/available-palliative-care-services",

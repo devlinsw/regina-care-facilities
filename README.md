@@ -37,7 +37,7 @@ The provincial categories are not interchangeable. Personal care homes are priva
 
 ## Draft website
 
-`site/` is a static, single-page draft. It includes a Leaflet/OpenStreetMap location map, care-setting filters, source-backed memory and palliative/end-of-life evidence filters, search, source excerpts, care-pathway distinctions, and navigation resources. The capability filters are conservative: a missing positive source note stays unknown, not “not offered.”
+`site/` is a static, single-page draft. It includes a Leaflet/OpenStreetMap location map, care-setting filters, source-backed memory and palliative/end-of-life evidence filters, search, source excerpts, care-pathway distinctions, navigation resources and a Family FAQ. Use `#faq` for help or `#saskatchewan-special-care-home-admission` for the assessment steps. The capability filters are conservative: a missing positive source note stays unknown, not “not offered.”
 
 At viewport widths above 920 CSS px and heights of at least 600 CSS px, the listing panel is capped at the viewport height minus 96 CSS px. Cards scroll within the panel while the heading, result count and return link stay above them. The page can still scroll outside the cards or when the list reaches an edge. At narrower widths or shorter heights, the cards scroll with the page.
 
@@ -66,6 +66,16 @@ Serve the production page for a browser walkthrough, following the local setup i
 ```bash
 python3 -B -m http.server 8765 --bind 127.0.0.1 --directory site
 ```
+
+For the automated family navigation check, leave that server running and use a second terminal with a Python virtual environment. Install Playwright and its Chromium browser once. The standard-library tests above work without either dependency.
+
+```bash
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 -B tests/check_family_navigation.py
+```
+
+This check blocks external requests and exercises keyboard routes, source-backed cards, filtering, delayed loads and unavailable data at desktop and phone widths.
 
 Open <http://127.0.0.1:8765/>. Use `site/facilities.json` for expected card IDs and counts. Each listing has a `data-id` attribute, and the result count settles after the search input debounce.
 
