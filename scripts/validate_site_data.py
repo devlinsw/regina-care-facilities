@@ -120,6 +120,31 @@ def validate_navigation(resource):
                     f"wait-list guidance must cite provincial-waitlist for {record_id}")
 
 
+def validate_display(row, sources):
+    identifier = row["id"]
+    for container in (row, row.get("registry", {})):
+        if "inspection_on" in container:
+            require(calendar_day(container["inspection_on"]), f"invalid inspection_on for {identifier}")
+    for key in ("service_display", "cost_display", "field_notes"):
+        if key not in row:
+            continue
+        entries = row[key]
+        require(isinstance(entries, list) and entries, f"invalid {key} for {identifier}")
+        for entry in entries:
+            field = "phrase" if key == "service_display" else "text"
+            require(isinstance(entry, dict) and nonblank(entry.get(field)), f"invalid {key} {field} for {identifier}")
+            if key == "service_display":
+                require("note" not in entry or nonblank(entry["note"]), f"blank service note for {identifier}")
+            elif key == "cost_display":
+                require(entry.get("kind") in ("amount", "range", "note"), f"invalid cost kind for {identifier}")
+                if "secondary_directory_date" in entry:
+                    require(calendar_day(entry["secondary_directory_date"]), f"invalid secondary_directory_date for {identifier}")
+            else:
+                require(entry.get("field") in ("address", "phone", "operator", "capacity", "care", "memory"),
+                        f"invalid field note for {identifier}")
+                validate_references(entry.get("source_urls"), {source["url"] for source in sources}, identifier)
+
+
 def index_records(records, context):
     require(isinstance(records, list), f"{context} must be a list")
     indexed = {}
@@ -149,6 +174,8 @@ def validate_input(document, filename, collection, kind):
         context = f"{filename} {identifier}"
         if kind in ("private", "public"):
             require(calendar_day(record.get("retrieved_on")), f"{context} retrieved_on is invalid")
+        if kind == "navigation":
+            validate_navigation(record)
         if kind != "navigation":
             require(nonblank(record.get("record_type")), f"{context} record_type missing")
         if kind == "private":
@@ -186,6 +213,10 @@ def validate_snapshot(data):
         require(nonblank(category) and category in CATEGORIES, f"invalid category for {record_id}")
         categories.add(category)
         validate_care_types(item.get("care_types"), record_id)
+        parent = item.get("parent_facility_id")
+        if parent is not None:
+            require(nonblank(parent) and parent in facilities and parent != record_id,
+                    f"invalid parent_facility_id for {record_id}")
         for key in ("memory_support_evidence", "end_of_life_evidence"):
             value = item.get(key)
             require(value is None or nonblank(value), f"invalid {key} for {record_id}")
@@ -194,6 +225,7 @@ def validate_snapshot(data):
         sources = item.get("sources")
         source_ids = validate_sources(sources, record_id, output=True)
         source_count += len(sources)
+        validate_display(item, sources)
         validate_reports(item.get("availability_reports", []), source_ids, record_id, item.get("price_as_published"))
         coords = item.get("coordinates")
         if item["id"] == "private-the-williston-harbour-landing":

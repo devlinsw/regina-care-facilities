@@ -274,7 +274,7 @@
           <a id="admission-shortcut" href="#saskatchewan-special-care-home-admission" hidden>How to apply to a special care home</a>
           <a href="#faq">Family FAQ</a>
           <a href="#navigation-title">Care navigation</a>
-          <span id="snapshot-label" class="snapshot-label">Research snapshot · loading</span>
+          <span id="snapshot-label" class="snapshot-label">Loading update date…</span>
         </div>
       </div>
       <aside class="mission-card" aria-label="Our purpose">
@@ -299,8 +299,8 @@
           </div>
           <span class="filter-divider" aria-hidden="true"></span>
           <div class="filter-group" role="group" aria-label="Support filters">
-            <button class="filter-chip" type="button" data-feature="memory" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Memory support noted <span class="chip-count" data-count="memory">—</span></button>
-            <button class="filter-chip" type="button" data-feature="palliative" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>Palliative / end-of-life noted <span class="chip-count" data-count="palliative">—</span></button>
+            <button class="filter-chip" type="button" data-feature="memory" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>May offer memory support <span class="chip-count" data-count="memory">—</span></button>
+            <button class="filter-chip" type="button" data-feature="palliative" aria-pressed="false"><span class="checkmark" aria-hidden="true">✓</span>May offer palliative / end-of-life care <span class="chip-count" data-count="palliative">—</span></button>
           </div>
           <label class="searchbox">
             Search by name, address, care type, or service
@@ -312,9 +312,9 @@
       </div>
 
       <aside class="caution-band" aria-label="About directory information">
-        <p>CareMap is an informational directory with incomplete coverage. It does not track live vacancies or provide placement recommendations. Missing details mean we haven’t confirmed them. Confirm current services, eligibility, costs and space with the home or care team.</p>
+        <p>CareMap is an incomplete directory for general information. It does not recommend placements or track live vacancies. Missing details mean we haven’t confirmed them. Check current services, eligibility, costs and space with the home or care team.</p>
         <p>Costs are approximate. Sources may omit the billing period or what’s included.</p>
-        <p>The research snapshot shows the latest date we retrieved information across the four datasets.</p>
+        <p>“Updated” shows the date of the imported directory snapshot.</p>
       </aside>
 
       <div class="results-head">
@@ -361,7 +361,7 @@
       <div class="pathway-grid">
         <article class="pathway-card"><div class="number">01</div><h3>Special care homes</h3><p>Publicly funded long-term care for people whose needs can no longer be met safely in the community. Admission is assessed through the Saskatchewan Health Authority; it is not the same as applying to a private residence.</p><a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/special-care-homes" target="_blank" rel="noopener noreferrer">Saskatchewan admission information ↗</a></article>
         <article class="pathway-card"><div class="number">02</div><h3>Licensed personal care homes</h3><p>Privately operated homes listed in the provincial registry. The registry provides published licence details and may list restrictions on whom a home can admit.</p><a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/personal-care-homes" target="_blank" rel="noopener noreferrer">Saskatchewan personal-care-home information ↗</a></article>
-        <article class="pathway-card"><div class="number">03</div><h3>Private senior residences</h3><p>Independent, assisted, and other retirement-living options vary by operator. Care and eligibility can vary within the same building.</p><a href="#explore-title">Compare source notes in the directory ↑</a></article>
+        <article class="pathway-card"><div class="number">03</div><h3>Private senior residences</h3><p>Independent, assisted, and other retirement-living options vary by operator. Care and eligibility can vary within the same building.</p><a href="#explore-title">Compare listings in the directory ↑</a></article>
       </div>
     </section>
 
@@ -475,26 +475,37 @@
         if (typeof item.services === "string") values.push(item.services);
         else values.push(...stringEntries(item.services));
         if (item.has_memory_support_evidence) {
-          values.push("Memory support noted", "Memory support", "Memory care");
+          values.push("May offer memory support", "Memory support", "Memory care");
         }
         if (item.has_end_of_life_evidence) {
-          values.push("Palliative / end-of-life noted", "Palliative care", "End-of-life care");
+          values.push("May offer palliative / end-of-life care", "Palliative care", "End-of-life care");
         }
         return stringEntries(values).map(normalizeSearch).filter(Boolean);
       };
-      const dateFormat = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+      const dateFormat = new Intl.DateTimeFormat("en-US", {
+        year: "numeric", month: "long", day: "numeric", timeZone: "UTC"
+      });
       const dateLabel = (label, date) => {
         if (typeof date !== "string" || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) return "";
         const day = new Date(`${date}T00:00:00Z`);
         if (!Number.isFinite(day.valueOf()) || !day.getUTCFullYear() || day.toISOString().slice(0, 10) !== date) return "";
-        return `<time datetime="${date}">${label} ${dateFormat.format(day)}</time>`;
+        return `<time datetime="${date}">${label ? label + " " : ""}${dateFormat.format(day)}</time>`;
       };
-      const updateDate = (label) => dateLabel(label, state.updatedOn) || "Research snapshot date unavailable";
+      const updateDate = () => dateLabel("Updated", state.updatedOn) || "Update date unavailable";
       const sourceDate = (date) => dateLabel("Source retrieved", date) || "Source date unavailable";
+
+      // Raw research annotations stay in the snapshot. Exclude internal passages
+      // even when embedded in an otherwise public field.
+      const internal = /handout match|matched by|reconcil|research (?:note|status|pending)|unresolved research|redirect|troubleshoot|broken (?:link|url)|failed to load|not established in this review|source.page troubleshooting|pending verification|unresolved match/i;
+      const publicText = value => typeof value === "string" ? value.split(/\n|(?<=[.!?])\s+/)
+        .filter(part => !internal.test(part))
+        .join(" ").trim() : "";
+      const summaryText = value => escapeHtml(publicText(value)).replace(/\b\d{4}-\d{2}-\d{2}\b/g,
+        date => dateLabel("", date) || "date unavailable");
 
       const registrySummary = (notes) => {
         const match = /^Initial licen[cs]e(?: date)?:?\s+(?:(\d{4})[- ](\d{2})[- ](\d{2})|([A-Za-z]+) (\d{1,2}),?\s*(\d{4}))(?=[,.]|\s|$)/i.exec(notes);
-        if (!match) return `<strong>Registry notes:</strong> ${escapeHtml(notes)}`;
+        if (!match) return notes ? `<strong>Licence details:</strong> ${summaryText(notes)}` : "";
         const [, year, month, day, monthName, namedDay, namedYear] = match;
         const months = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"];
@@ -502,44 +513,48 @@
         const isoDate = year ? `${year}-${month}-${day}`
           : `${namedYear}-${String(namedMonth).padStart(2, "0")}-${namedDay.padStart(2, "0")}`;
         const label = dateLabel("Initial licence date", isoDate);
-        if (!label) return `<strong>Registry notes:</strong> ${escapeHtml(notes)}`;
         const rest = notes.slice(match[0].length).replace(/^[,.]\s*/, "").trim();
-        return label + (rest ? `<br><strong>Registry notes:</strong> ${escapeHtml(rest)}` : "");
+        return [label, rest && `<strong>Licence details:</strong> ${summaryText(rest)}`].filter(Boolean).join("<br>");
       };
 
       const costEntries = (item) => {
         if (Array.isArray(item.cost_display)) return item.cost_display;
-        const text = typeof item.price_as_published === "string" ? item.price_as_published.trim() : "";
-        if (!text) return [];
-        const amount = String.raw`\$(\d+(?:,\d{3})*(?:\.\d{2})?)`;
-        const period = String.raw`(?:\s*\/\s*(?:day|week|month|year))?\.?`;
-        const band = text.match(new RegExp(String.raw`^${amount}\s*[–—-]\s*${amount}${period}$`));
+        const text = publicText(item.price_as_published);
+        if (!text || /^(unknown|n\/a|none|[?—-]+)$/i.test(text)) return [];
+        const amount = String.raw`\$((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?)`;
+        const period = String.raw`(?:\s*\/\s*(day|week|month|year))?`;
+        const band = text.match(new RegExp(String.raw`^${amount}${period}\s*[–—-]\s*${amount}${period}\.?$`, "i"));
         const dollars = value => Number(value.replaceAll(",", ""));
-        if (band && dollars(band[1]) > 0 && dollars(band[2]) > dollars(band[1])) {
+        if (band && (!band[2] || band[2].toLowerCase() === band[4]?.toLowerCase()) &&
+            dollars(band[1]) > 0 && dollars(band[3]) > dollars(band[1])) {
           return [{ kind: "range", text }];
         }
-        return [{ kind: new RegExp(`^${amount}${period}$`).test(text) ? "amount" : "note", text }];
+        const single = text.match(new RegExp(String.raw`^(?:from\s+)?${amount}${period}\.?$`, "i"));
+        return [{ kind: single && dollars(single[1]) > 0 ? "amount" : "note", text }];
       };
 
       const costLines = (item) => costEntries(item).map(entry => {
         const label = entry.kind === "range" ? "Approx. cost range"
           : entry.kind === "amount" ? "Approx. cost" : "Cost note";
         const attribution = dateLabel("Secondary directory date", entry.secondary_directory_date);
-        return `<strong>${label}:</strong> ${escapeHtml(entry.text)}${attribution ? ` (${attribution})` : ""}`;
+        return `<strong>${label}:</strong> ${summaryText(entry.text)}${attribution ? ` (${attribution})` : ""}`;
       });
 
       const serviceLines = (item) => {
         const entries = item.service_display ?? toList(item.services);
         return entries.flatMap(entry => {
-          const phrase = (typeof entry === "string" ? entry : entry?.phrase)?.trim();
-          if (!phrase) return [];
-          const context = /^(?:no\b|none\b|unknown\b|unclear\b|n\/a\b|not\b|(?:cannot|unable to)\b|(?:operator|secondary directory|residence features)\b)|^[?—-]+$|\b(?:not (?:offered|available|confirmed|established|verified|documented|provided|listed)|does not offer|doesn’t offer|doesn't offer)\b/i.test(phrase);
-          const note = entry.note ? ` ${escapeHtml(entry.note)}` : "";
-          return [`<strong>${context ? "Service note:" : "May offer"}</strong> ${escapeHtml(phrase)}${note}`];
+          const phrase = publicText(typeof entry === "string" ? entry : entry?.phrase);
+          if (!phrase || /^(unknown|n\/a|[?—-]+)$/i.test(phrase)) return [];
+          const negative = /\b(?:no|none|unknown|unclear|unavailable|unconfirmed|prohibited|restricted|denied|not|cannot|unable|doesn’t|doesn't|without)\b/i;
+          const administrative = /\b(?:licen[cs]e|admit|admission|must|administrative|eligibility|funding|contact|confirm|verify|application|waitlist|office hours)\b/i;
+          const context = negative.test(phrase) || administrative.test(phrase) ||
+            (!item.service_display && /^(?:operator|secondary directory|residence features|call|ask|see|check|please)\b/i.test(phrase));
+          const note = entry.note ? ` ${summaryText(entry.note)}` : "";
+          return [`<strong>${context ? "Service note:" : "May offer"}</strong> ${summaryText(phrase)}${note}`];
         });
       };
       const availabilityCitation = (source) => {
-        const name = escapeHtml(source?.name || source?.source_name || "Source unknown");
+        const name = escapeHtml(publicText(source?.name || source?.source_name) || "Source unknown");
         const href = safeLink(source?.url);
         const title = href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${name} ↗</a>` : name;
         return `<span class="availability-citation">${title} · ${sourceDate(source?.retrieved_on)}</span>`;
@@ -555,7 +570,7 @@
         ));
         const price = report.includes_published_price
           ? costLines(item).map(line => `<p>${line}</p>`).join("") : "";
-        return `<div class="availability-report"><p><strong>${escapeHtml(report.text)}</strong></p>${price}${reported ? `<p>${reported}</p>` : ""}<p>${citations.join("")}</p></div>`;
+        return `<div class="availability-report"><p><strong>${summaryText(report.text)}</strong></p>${price}${reported ? `<p>${reported}</p>` : ""}<p>${citations.join("")}</p></div>`;
       }).join("");
       const toList = (value) => Array.isArray(value) ? value : (value ? [value] : []);
       const formatCapacity = (value) => {
@@ -571,21 +586,22 @@
         const sourceType = (source.source_type || "").toLowerCase();
         if (sourceType.includes("secondary")) return "Secondary source";
         if (sourceType.includes("registry")) return "Government registry";
+        if (sourceType === "official_or_unspecified") return "Published information";
+        if (sourceType.includes("government")) return "Government source";
         if (sourceType.includes("official")) return "Official source";
         return "Source record";
       };
-      const sourceDetails = (item, reports) => {
+      const sourceDetails = item => {
         const sources = item.sources || [];
         if (!sources.length) return "";
-        const availabilityRefs = new Set(reports.flatMap(report => report.source_refs || []));
-        return `<details class="source-details"><summary>Evidence & sources (${sources.length})<span class="sr-only"> for ${escapeHtml(item.name)}</span></summary>${sources.map(source => {
-          const isAvailability = availabilityRefs.has(source.id);
+        return `<details class="source-details"><summary>Sources (${sources.length})<span class="sr-only"> for ${escapeHtml(item.name)}</span></summary>${sources.map(source => {
           const href = safeLink(source.url);
-          const title = escapeHtml(source.name || source.supports || "Source");
-          const heading = isAvailability ? availabilityCitation(source)
-            : href ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : `<strong>${title}</strong>`;
-          const date = !isAvailability ? ` · ${sourceDate(source.retrieved_on)}` : "";
-          return `<div class="source-item">${heading}<p class="source-meta">${escapeHtml(sourceLabel(source))}${date}${source.supports ? ` · ${escapeHtml(source.supports)}` : ""}</p>${source.evidence_excerpt ? `<blockquote>${escapeHtml(source.evidence_excerpt)}</blockquote>` : ""}</div>`;
+          const name = source.name !== source.supports && source.name !== source.url && publicText(source.name);
+          const title = escapeHtml(name || (href ? new URL(href).hostname : "Source"));
+          const heading = href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : title;
+          const excerpt = source.evidence_excerpt;
+          const quote = excerpt && !internal.test(excerpt) ? `<blockquote>${escapeHtml(excerpt)}</blockquote>` : "";
+          return `<div class="source-item">${heading}<p class="source-meta">${sourceLabel(source)} · ${sourceDate(source.retrieved_on)}</p>${quote}</div>`;
         }).join("")}</details>`;
       };
       const addressRoleLabels = { leasing: "Leasing address", administrative: "Administrative address" };
@@ -600,32 +616,51 @@
         const pinned = hasPin(item);
         const role = Object.hasOwn(addressRoleLabels, item.address_role) ? addressRoleLabels[item.address_role] : "";
         const reports = availabilityReports(item);
-        const address = item.address ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>${role ? `<strong>${role}:</strong> ` : ""}${escapeHtml(item.address)}</p>` : "";
-        const badges = [
-          ...(item.has_memory_support_evidence ? [`<span class="mini-badge memory">Memory support noted</span>`] : []),
-          ...(item.has_end_of_life_evidence ? [`<span class="mini-badge palliative">Palliative / end-of-life noted</span>`] : []),
-          `<span class="mini-badge${pinned && item.coordinates.precision === "street_or_area_approximation" ? " approx" : ""}">${pinned ? pinPrecision(item) : "No map pin"}</span>`,
-          ...toList(item.care_types).slice(0, 2).map(x => `<span class="mini-badge">${escapeHtml(x)}</span>`),
-        ].join("");
-        const summaryParts = [];
-        if (item.memory_support_evidence) summaryParts.push(`<strong>Memory support:</strong> ${escapeHtml(item.memory_support_evidence)}`);
-        if (item.end_of_life_evidence) summaryParts.push(`<strong>Palliative / end-of-life:</strong> ${escapeHtml(item.end_of_life_evidence)}`);
-        summaryParts.push(...serviceLines(item));
-        if (item.operator) summaryParts.push(`<strong>Operator / status:</strong> ${escapeHtml(item.operator)}`);
-        if (!reports.some(report => report.includes_published_price)) summaryParts.push(...costLines(item));
-        if (item.capacity_as_published != null) summaryParts.push(`<span>${formatCapacity(item.capacity_as_published)}</span>`);
-        if (item.admission_pathway) summaryParts.push(`<strong>Access:</strong> ${escapeHtml(item.admission_pathway)}`);
-        const inspection = dateLabel("Inspection date", item.inspection_on);
-        if (inspection) summaryParts.push(inspection);
-        if (item.registry_notes) summaryParts.push(registrySummary(item.registry_notes));
-        if (item.notes) summaryParts.push(`<strong>Research note:</strong> ${escapeHtml(item.notes)}`);
-        if (item.mapping_note) summaryParts.push(`<span class="claim-note">${escapeHtml(item.mapping_note)}</span>`);
-        const summary = summaryParts.length ? `<p class="card-summary">${summaryParts.join("<br>")}</p>` : "";
+        const location = item.address?.replace(/\s*\([^)]*(?:redirect|page extraction|handout match)[^)]*\)\.?$/i, "");
+        const address = location ? `<p class="card-address"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>${role ? `<strong>${role}:</strong> ` : ""}${escapeHtml(location)}</p>` : "";
+        const notes = field => (item.field_notes || []).filter(note => note.field === field)
+          .map(note => summaryText(note.text)).join(" ");
+        const paragraph = lines => {
+          const content = lines.filter(Boolean).join("<br>");
+          return content ? `<p class="card-summary">${content}</p>` : "";
+        };
+        const operator = notes("operator") || summaryText(item.operator);
+        const pin = `<div class="card-badges"><span class="mini-badge${pinned && item.coordinates.precision === "street_or_area_approximation" ? " approx" : ""}">${pinned ? pinPrecision(item) : "No map pin"}</span></div>`;
+        const care = toList(item.care_types).map(type => summaryText(type.replaceAll("_", " "))).filter(Boolean);
+        const memory = notes("memory") || summaryText(item.memory_support_evidence);
+        const palliative = summaryText(item.end_of_life_evidence);
+        const support = (label, evidence) => {
+          if (!evidence || /^(unknown|n\/a|[?—-]+)$/i.test(evidence)) return "";
+          const prefix = /^(?:no|not|cannot|unknown|unclear)\b/i.test(evidence) ? "Service note:" : `May offer ${label}.`;
+          return `<strong>${prefix}</strong> ${evidence}`;
+        };
+        const summary = paragraph([
+          care.length && `<strong>Care types:</strong> ${care.join(" · ")}`,
+          notes("care"),
+          support("memory support", memory),
+          support("palliative / end-of-life care", palliative),
+          ...serviceLines(item),
+          formatCapacity(item.capacity_as_published), notes("capacity"),
+          item.admission_pathway && `<strong>Access:</strong> ${summaryText(item.admission_pathway)}`,
+          registrySummary(publicText(item.registry_notes)),
+          dateLabel("Inspection date", item.inspection_on),
+        ]);
+        const costs = reports.some(report => report.includes_published_price) ? "" : paragraph(costLines(item));
         const phone = item.phone ? `<a href="tel:${escapeHtml(String(item.phone).replace(/[^+\d]/g, ""))}">Call ${escapeHtml(item.phone)}<span class="sr-only"> for ${escapeHtml(item.name)}</span></a>` : "";
         const mapLabel = pinned && item.coordinates.precision === "street_or_area_approximation" ? ` aria-label="Open map for ${escapeHtml(item.name)} (approximate street/area pin)"` : ` aria-label="Open map for ${escapeHtml(item.name)}"`;
         const mapLink = pinned ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer"${mapLabel}>Open map ↗</a>` : "";
-        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}"><div class="card-topline"><h3 tabindex="-1">${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>${address}${badges ? `<div class="card-badges">${badges}</div>` : ""}${renderAvailability(item, reports)}${summary}${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}${sourceDetails(item, reports)}</article>`;
+        return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}">
+          <div class="card-topline"><h3 tabindex="-1">${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>
+          ${paragraph([operator && `<strong>Operator / status:</strong> ${operator}`])}
+          ${address}${paragraph([notes("address")])}${pin}
+          ${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}
+          ${paragraph([notes("phone")])}
+          ${summary}${costs}${renderAvailability(item, reports)}
+          ${sourceDetails(item)}
+          <p class="card-summary card-update">${updateDate()}</p>
+        </article>`;
       };
+
       const currentItems = () => state.all.filter(item => {
         if (state.types.size && !state.types.has(item.category)) return false;
         if (state.features.has("memory") && !item.has_memory_support_evidence) return false;
@@ -795,7 +830,7 @@
       let statusTimer;
       const render = (settleStatus = false) => {
         const items = currentItems();
-        list.innerHTML = items.length ? items.map(renderCard).join("") : `<div class="empty-state"><strong>No matches in this snapshot.</strong>Clear a filter or try a broader search. Capability filters show documented mentions only.</div>`;
+        list.innerHTML = items.length ? items.map(renderCard).join("") : `<div class="empty-state"><strong>No matches.</strong>Clear filters or try a broader search.</div>`;
         const pins = items.filter(hasPin);
         const total = items.length ? `${items.length} ${items.length === 1 ? "care option" : "care options"}` : "No matching care options";
         const coverage = `${pins.length} of ${items.length} ${items.length === 1 ? "has a map pin" : "have map pins"}`;
@@ -817,7 +852,7 @@
           const guidanceSource = resource.waitlist_source_ref
             ? resource.source_refs?.find(entry => entry.id === resource.waitlist_source_ref) : undefined;
           const guidance = resource.waitlist_guidance
-            ? `<p>${escapeHtml(resource.waitlist_guidance)} ${availabilityCitation(guidanceSource)}</p>` : "";
+            ? `<p>${summaryText(resource.waitlist_guidance)} ${availabilityCitation(guidanceSource)}</p>` : "";
           const headingTarget = resource.id === admissionId ? ` id="${admissionId}" tabindex="-1"` : "";
           const sourceName = source?.source_name || "SHA palliative care services";
           const citation = url
@@ -868,7 +903,8 @@
           state.all = data.facilities || [];
           for (const item of state.all) searchIndex.set(item.id, searchTerms(item));
           state.updatedOn = data.retrieved_on;
-          $("#snapshot-label").innerHTML = $("#footer-date").innerHTML = updateDate("Research snapshot ·");
+          $("#snapshot-label").innerHTML = updateDate();
+          $("#footer-date").innerHTML = updateDate();
           $("#map-note").textContent = data.map_note || "Map pins are approximate address matches from OpenStreetMap.";
           updateFilterCounts(); bindFilters(); render();
           renderResources(data.navigation_resources || []); renderGuides(data.source_guides || []);
@@ -880,7 +916,7 @@
           setResultStatus("Directory data could not be loaded. Try refreshing the page.");
           $("#admission-shortcut").hidden = true;
           $("#resource-grid").textContent = "Navigation resources could not be loaded.";
-          $("#facility-list").innerHTML = `<div class="empty-state"><strong>We couldn’t load the directory.</strong>Try refreshing. If the problem continues, check the site’s data file.</div>`;
+          $("#facility-list").innerHTML = `<div class="empty-state"><strong>We couldn’t load the directory.</strong>Try refreshing the page.</div>`;
           $("#map-status").textContent = "Data unavailable";
         }
       };

@@ -9,7 +9,7 @@ from typing import Any
 
 from validate_site_data import (
     calendar_day, index_records, nonblank, read_json, require, search_term_key,
-    validate_input, validate_reports, validate_snapshot, validate_sources,
+    validate_display, validate_input, validate_reports, validate_snapshot, validate_sources,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +39,7 @@ def clean_map_query(address: str | None) -> str | None:
 def normalize_evidence(record: dict[str, Any], kind: str) -> dict[str, Any]:
     raw = record.get("source_refs" if kind == "public" else "sources")
     source_ids = validate_sources(raw, record["id"])
+    validate_display(record, raw)
     reports = record.get("availability_reports", [])
     validate_reports(reports, source_ids, record["id"], record.get("price"))
     qualified = {ref: f"{kind}:{record['id']}:{ref}" for ref in source_ids}
@@ -66,6 +67,7 @@ def normalize_evidence(record: dict[str, Any], kind: str) -> dict[str, Any]:
             result[-1]["id"] = qualified[source["id"]]
     return {
         "sources": result,
+        "field_notes": list(record.get("field_notes", [])),
         "availability_reports": [
             {**report, "source_refs": [qualified[ref] for ref in report["source_refs"]]}
             for report in reports
@@ -106,7 +108,7 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
                 registry_notes: Any = None, operator: Any = None,
                 admission: Any = None, parent_facility_id: Any = None,
                 service_display: Any = None, cost_display: Any = None,
-                inspection_on: Any = None) -> dict[str, Any]:
+                inspection_on: Any = None, field_notes: Any = None) -> dict[str, Any]:
     memory_text = supported_claim(memory)
     end_text = supported_claim(end_of_life)
     is_leasing = name == "The Williston — Harbour Landing" or (address or "").lstrip().lower().startswith("the leasing centre")
@@ -137,6 +139,10 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
         "sources": sources,
         "coordinates": None,
     }
+    for key, value in (("inspection_on", inspection_on), ("service_display", service_display),
+                       ("cost_display", cost_display), ("field_notes", field_notes)):
+        if value:
+            record[key] = value
     if is_leasing:
         record["address_role"] = "leasing"
         record["mapping_note"] = "The published address is for the leasing centre. A residence location has not been verified."
@@ -227,9 +233,9 @@ def build_snapshot(data_dir: Path) -> dict[str, Any]:
             end_of_life=profile.get("palliative_end_of_life") if profile else options.get("palliative_or_end_of_life_care"),
             services=profile.get("services") if profile else None,
             price=profile.get("price") if profile else None,
-            service_display=profile.get("service_display") if profile else None,
-            cost_display=profile.get("cost_display") if profile else None,
-            inspection_on=registry.get("inspection_on", item.get("inspection_on")),
+            service_display=item.get("service_display", []) + (profile or {}).get("service_display", []),
+            cost_display=item.get("cost_display", []) + (profile or {}).get("cost_display", []),
+            inspection_on=registry.get("inspection_on") or item.get("inspection_on") or (profile or {}).get("inspection_on"),
             capacity=registry.get("authorized_capacity_residents"),
             notes=profile.get("notes") if profile else None,
             registry_notes=registry.get("attributes_as_published"),
@@ -277,6 +283,7 @@ def build_snapshot(data_dir: Path) -> dict[str, Any]:
             care_types=[item.get("program_type", "Residential hospice")],
             alternate_names=item.get("alternate_names"), feature_terms=item.get("feature_terms"),
             end_of_life="Residential hospice with documented palliative-care beds.",
+            service_display=item.get("service_display"), cost_display=item.get("cost_display"),
             capacity=item.get("beds"), parent_facility_id=item.get("parent_facility_id"),
             inspection_on=item.get("inspection_on"),
         ))
