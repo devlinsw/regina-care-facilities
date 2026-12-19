@@ -157,6 +157,11 @@ class CareMapRegressions(unittest.TestCase):
                 self.assertEqual(actual["notes"], (profile or row).get("notes"))
                 self.assertEqual(actual["price_as_published"], profile.get("price"))
                 self.assertEqual(actual["parent_facility_id"], row.get("parent_facility_id"))
+                for field in ("service_display", "cost_display", "field_notes"):
+                    entries = [entry for _, _, original in raw_groups for entry in original.get(field, [])]
+                    self.assertEqual(actual.get(field), entries or None)
+                inspection = row.get("registry", {}).get("inspection_on") or row.get("inspection_on") or profile.get("inspection_on")
+                self.assertEqual(actual.get("inspection_on"), inspection)
                 expected_sources = []
                 expected_reports = []
                 for kind, sources, original in raw_groups:
@@ -220,6 +225,38 @@ class CareMapRegressions(unittest.TestCase):
                         with self.assertRaisesRegex(SystemExit, f"{field} missing for {row['id']}"):
                             build_snapshot(self.data)
 
+    def test_registry_inspection_and_merged_display(self):
+        document = read(self.data / PCH)
+        row = by_id(document["facilities"])["sk-pch-9224"]
+        row["registry"]["inspection_on"] = "2024-02-29"
+        row["service_display"] = [{"phrase": "Respite?", "note": "Weekdays only."}]
+        self.write(PCH, document)
+        actual = by_id(build_snapshot(self.data)["facilities"])[row["id"]]
+        self.assertEqual(actual["inspection_on"], "2024-02-29")
+        self.assertEqual(actual["service_display"], row["service_display"] +
+                         by_id(self.snapshot["facilities"])[row["id"]]["service_display"])
+
+    def test_invalid_display_and_field_references(self):
+        for field, value in (
+            ("inspection_on", "2026-02-29"),
+            ("service_display", [{"phrase": " "}]),
+            ("service_display", [{"phrase": "Respite?", "note": ""}]),
+            ("cost_display", [{"kind": "estimate", "text": "$1"}]),
+            ("cost_display", [{"kind": "range", "text": " "}]),
+            ("cost_display", [{"kind": "amount", "text": "$1", "secondary_directory_date": "2024-04-31"}]),
+            ("field_notes", [{"field": "phone", "text": "Numbers differ.", "source_urls": ["foreign"]}]),
+        ):
+            with self.subTest(field=field, value=value):
+                document = read(ROOT / "data" / PRIVATE)
+                document["facilities"][0][field] = value
+                self.write(PRIVATE, document)
+                with self.assertRaises(SystemExit):
+                    build_snapshot(self.data)
+                snapshot = copy.deepcopy(self.snapshot)
+                snapshot["facilities"][0][field] = value
+                with self.assertRaises(SystemExit):
+                    validate_snapshot(snapshot)
+
     def test_rejects_corrupt_inputs(self):
         cases = [
             (PRIVATE, "schema_version", lambda d: d.update(schema_version=1)),
@@ -263,6 +300,7 @@ class CareMapRegressions(unittest.TestCase):
         cases = [
             ("schema_version", lambda d, q: d.update(schema_version=True)),
             ("needs a name", lambda d, q: q.update(name=" ")),
+            ("parent_facility_id", lambda d, q: q.update(parent_facility_id="missing")),
             ("record_type", lambda d, q: q.pop("record_type")),
             ("care types", lambda d, q: q.update(care_types=[7])),
             ("flag/evidence mismatch", lambda d, q: q.update(has_memory_support_evidence=0)),

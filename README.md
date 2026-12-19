@@ -67,7 +67,7 @@ After reviewing input changes, regenerate with `python3 -B scripts/build_site_da
 Serve the production page for a browser walkthrough, following the local setup in [the accessibility audit](ACCESSIBILITY-AUDIT.md).
 
 ```bash
-python3 -B -m http.server 8765 --bind 127.0.0.1 --directory site
+python3 -B -m http.server 18765 --bind 127.0.0.1 --directory site
 ```
 
 For the automated family navigation check, leave that server running and use a second terminal with a Python virtual environment. Install Playwright and its Chromium browser once. The standard-library tests above work without either dependency.
@@ -80,13 +80,23 @@ python3 -B tests/check_family_navigation.py
 
 This check blocks external requests and exercises keyboard routes, source-backed cards, filtering, delayed loads and unavailable data at desktop and phone widths.
 
-Open <http://127.0.0.1:8765/>. Use `site/facilities.json` for expected card IDs and counts. Each listing has a `data-id` attribute, and the result count settles after the search input debounce.
+For the automated browser regression, leave the server running and use a second terminal at the repository root. Install Node.js dependencies in a disposable local folder. Skip the browser install if you set `CHROMIUM_PATH` to an existing Chromium executable.
+
+```bash
+npm install --prefix .browser playwright leaflet@1.9.4
+.browser/node_modules/.bin/playwright install chromium
+NODE_PATH="$PWD/.browser/node_modules" node tests/browser.cjs
+```
+
+The suite serves Leaflet from the local package, blocks other external requests and checks a second layout with all map assets blocked. Synthetic data changes are confined to intercepted browser responses. The Python suite needs none of these packages.
+
+For a manual walkthrough, open <http://127.0.0.1:18765/>. Use `site/facilities.json` for expected card IDs and counts. Each listing has a `data-id` attribute, and the result count settles after the search input debounce.
 
 1. Compare the initial cards, result count, navigation resources and snapshot date with the JSON.
 2. Search for `  qUEEn vICToria  `, `4518 Montague` and a no-match term. Check results and the settled count. Select Private and Public together to verify category OR. Toggle Memory and Palliative independently and together to verify both evidence requirements. Add a name query with active filters. Clear all and verify the input and pressed states reset and the full list returns.
-3. Open **Evidence & sources** on Helping Hands and Queen Victoria Estates. Compare the report wording, source links, checked dates, excerpts and availability caveat. Helping Hands has an unconfirmed operator report. Queen Victoria lists select apartments with unknown estimated wait and join status, two checked citations and the exact price with exclusions. Both fixtures omit a publisher report date.
-4. Inspect Harvest Haven's published monthly price, the Williston's conflicting prices and research note, Queen Victoria's unknown capability wording, and Archangels' positive capability labels. In Care navigation, compare the provincial assessment resource's conditional waitlist guidance, government source link and checked date.
-5. With map assets loaded, compare eligible coordinates in the full list and Private results with the listing count. Exclude leasing and administrative addresses. The separate map status reports readiness or no matching pins. Tile failures have their own warning. Search for the Williston and verify one card and zero pins. In a fresh browser context, block `unpkg.com` and reload. Verify the map fallback appears and search and category filtering still work. Stop the server when finished.
+3. Open **Sources (N)** on Helping Hands and Queen Victoria Estates. Compare the report wording, source links, source retrieval dates, excerpts and report limitations. Helping Hands has an unconfirmed operator report. Queen Victoria lists select apartments with unknown estimated wait and join status, two checked citations and the exact price with exclusions. Both fixtures omit a publisher report date.
+4. Inspect Harvest Haven's published monthly price, the Williston's conflicting prices and leasing address, Queen Victoria's report-linked rates, and Archangels' qualified “May offer” descriptions. In Care navigation, compare the provincial assessment resource's conditional waitlist guidance, government source link and retrieval date.
+5. With map assets loaded, count coordinates in the full list and in Private results and compare them with the map status. Search for the Williston and verify one card and zero pins. In a fresh browser context, block `unpkg.com` and reload. Verify the map fallback appears and search and category filtering still work. Stop the server when finished.
 
 See [the regression run record](REGRESSION-CHECKS.md) for outcomes and coverage gaps.
 
