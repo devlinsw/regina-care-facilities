@@ -96,7 +96,23 @@
           "source_type": "secondary_local_guide"
         }
       ],
-      "notes": "The facility website still refers to the former regional health authority; do not assume that its historical funding wording establishes the present contract/operator. Assisted-suite eligibility and subsidy details were not established."
+      "notes": "The facility website still refers to the former regional health authority; do not assume that its historical funding wording establishes the present contract/operator. Assisted-suite eligibility and subsidy details were not established.",
+      "field_notes": [
+        {
+          "field": "address",
+          "text": "The Ministry lists S4P 1B3. An earlier SHA listing gave S4P 1B4.",
+          "source_urls": [
+            "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections"
+          ]
+        },
+        {
+          "field": "operator",
+          "text": "Current operator and funding arrangements are unconfirmed.",
+          "source_urls": [
+            "https://quappellehouse.ca/about"
+          ]
+        }
+      ]
     },
     {
       "id": "regina-lutheran-home",
@@ -137,6 +153,16 @@
           "evidence_excerpt": "Eden Care Communities will continue to operate RLH on a transitional basis while ownership of the facility is transferred to the SHA.",
           "source_type": "government",
           "supports": "2023 government transition announcement; does not establish the current operating entity."
+        }
+      ],
+      "field_notes": [
+        {
+          "field": "operator",
+          "text": "The province announced a transition to SHA ownership in 2023. The current operator is unconfirmed.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/regina-lutheran-home-eden-care-community",
+            "https://www.saskatchewan.ca/government/news-and-media/2023/november/17/regina-lutheran-home-to-remain-open"
+          ]
         }
       ]
     },
@@ -225,6 +251,15 @@
           "evidence_excerpt": "Special care homes – also called nursing homes – provide care when your needs can no longer be met in the community. Special care homes are run by the Saskatchewan Health Authority or operated by a provider that has a contract with the health authority.",
           "retrieved_on": "2026-11-25"
         }
+      ],
+      "field_notes": [
+        {
+          "field": "operator",
+          "text": "SHA lists this home. Its operator and ownership are unconfirmed.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/riverbend-special-care-home"
+          ]
+        }
       ]
     },
     {
@@ -292,7 +327,17 @@
           "supports": "Ministry inspection inventory entry and address."
         }
       ],
-      "notes": "A previously reported SHA facilities URL redirected to the generic SHA home during this review, so no SHA-postal-code discrepancy or resident-capacity figure from that page is treated as verified here. The facility site and Ministry inspection inventory agree on postal code S4S 0J5."
+      "notes": "A previously reported SHA facilities URL redirected to the generic SHA home during this review, so no SHA-postal-code discrepancy or resident-capacity figure from that page is treated as verified here. The facility site and Ministry inspection inventory agree on postal code S4S 0J5.",
+      "field_notes": [
+        {
+          "field": "operator",
+          "text": "The home describes an Emmanuel Health affiliation. The current legal operator is unconfirmed.",
+          "source_urls": [
+            "https://santamariaregina.ca/our-history",
+            "https://santamariaregina.ca/"
+          ]
+        }
+      ]
     },
     {
       "id": "sha-elmview",
@@ -382,6 +427,17 @@
           "source_type": "secondary_local_guide",
           "supports": "Spring 2026 local guide address; agrees with SHA page, conflicts with Ministry inventory."
         }
+      ],
+      "field_notes": [
+        {
+          "field": "address",
+          "text": "SHA lists 4520 Rae Street. The Ministry inspection inventory lists 4540 Rae Street.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/saskatchewan-health-authority-parkside-special-care-home",
+            "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections",
+            "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf"
+          ]
+        }
       ]
     },
     {
@@ -469,6 +525,16 @@
           "evidence_excerpt": "Admissions are handled by the System Wide Admission Discharge Department (SWADD).",
           "source_type": "official_facility_or_operator",
           "supports": "Operator admissions page."
+        }
+      ],
+      "field_notes": [
+        {
+          "field": "capacity",
+          "text": "SHA lists 51 long-term-care beds. The Salvation Army lists 53.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/william-booth-special-care-home",
+            "https://salvationarmyregina.ca/residential-services/"
+          ]
         }
       ]
     }

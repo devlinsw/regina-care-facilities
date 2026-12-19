@@ -275,6 +275,23 @@
         "osm_type": "way",
         "osm_id": 686204656
       },
+      "service_display": [
+        {
+          "phrase": "two certified care aides on every shift, mechanical-lift transfers, catheter care, oxygen, wound care and glucose monitoring.",
+          "note": "Listed by a secondary directory."
+        }
+      ],
+      "cost_display": [
+        {
+          "kind": "amount",
+          "text": "Light care from $5,300/month, intermediate from $6,500/month, and heavy care including dementia from $7,500/month.",
+          "secondary_directory_date": "2026-11-18"
+        },
+        {
+          "kind": "note",
+          "text": "The secondary directory’s summary also shows a malformed $5,300–$0 range."
+        }
+      ],
       "feature_terms": [
         "mechanical-lift transfers"
       ]
@@ -691,7 +708,16 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 427863149
-      }
+      },
+      "field_notes": [
+        {
+          "field": "memory",
+          "text": "The operator lists memory care. Eligibility for Alzheimer’s or dementia care is unspecified.",
+          "source_urls": [
+            "https://www.allseniorscare.com/retirement-residences/college-park-ii-retirement-residence/"
+          ]
+        }
+      ]
     },
     {
       "id": "private-college-park-retirement-residence-college-park-i",
@@ -754,7 +780,16 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 288753369
-      }
+      },
+      "field_notes": [
+        {
+          "field": "memory",
+          "text": "The operator offers optional BLOSSOM Living for residents with early memory loss. A dedicated dementia unit is unconfirmed.",
+          "source_urls": [
+            "https://allseniorscare.com/retirement-residences/college-park-retirement-residence/"
+          ]
+        }
+      ]
     },
     {
       "id": "sk-pch-8077",
@@ -1121,7 +1156,30 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "node",
         "osm_id": 12962269381
-      }
+      },
+      "cost_display": [
+        {
+          "kind": "note",
+          "text": "The operator says prices and inclusions vary."
+        }
+      ],
+      "field_notes": [
+        {
+          "field": "address",
+          "text": "The registry and operator list different postal codes.",
+          "source_urls": [
+            "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/green-falls-landing",
+            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=3"
+          ]
+        },
+        {
+          "field": "memory",
+          "text": "Memory care is listed. Dementia-specific programming is unconfirmed.",
+          "source_urls": [
+            "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/green-falls-landing"
+          ]
+        }
+      ]
     },
     {
       "id": "sk-pch-9090",
@@ -1415,6 +1473,23 @@
         {
           "phrase": "meals, special diets, activities, house calls and transportation.",
           "note": "Reported on the operator’s site."
+        }
+      ],
+      "field_notes": [
+        {
+          "field": "phone",
+          "text": "The registry and operator list different phone numbers for Regina.",
+          "source_urls": [
+            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina",
+            "https://helpinghandscarehome.ca/"
+          ]
+        },
+        {
+          "field": "memory",
+          "text": "The operator does not specify dementia services.",
+          "source_urls": [
+            "https://helpinghandscarehome.ca/"
+          ]
         }
       ],
       "availability_reports": [
@@ -2448,7 +2523,23 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 427863245
-      }
+      },
+      "field_notes": [
+        {
+          "field": "address",
+          "text": "The Ministry lists S4P 1B3. An earlier SHA listing gave S4P 1B4.",
+          "source_urls": [
+            "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections"
+          ]
+        },
+        {
+          "field": "operator",
+          "text": "Current operator and funding arrangements are unconfirmed.",
+          "source_urls": [
+            "https://quappellehouse.ca/about"
+          ]
+        }
+      ]
     },
     {
       "id": "regina-lutheran-home",
@@ -2518,7 +2609,17 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 1574909490
-      }
+      },
+      "field_notes": [
+        {
+          "field": "operator",
+          "text": "The province announced a transition to SHA ownership in 2023. The current operator is unconfirmed.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/regina-lutheran-home-eden-care-community",
+            "https://www.saskatchewan.ca/government/news-and-media/2023/november/17/regina-lutheran-home-to-remain-open"
+          ]
+        }
+      ]
     },
     {
       "id": "sha-regina-pioneer-village",
@@ -2735,7 +2836,17 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 427540461
-      }
+      },
+      "field_notes": [
+        {
+          "field": "phone",
+          "text": "The registry and operator list different phone numbers.",
+          "source_urls": [
+            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+            "https://riseagainsl.com/"
+          ]
+        }
+      ]
     },
     {
       "id": "sha-riverbend",
@@ -2790,7 +2901,16 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 289000863
-      }
+      },
+      "field_notes": [
+        {
+          "field": "operator",
+          "text": "SHA lists this home. Its operator and ownership are unconfirmed.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/riverbend-special-care-home"
+          ]
+        }
+      ]
     },
     {
       "id": "sk-pch-9201",
@@ -2932,7 +3052,17 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 251871229
-      }
+      },
+      "field_notes": [
+        {
+          "field": "operator",
+          "text": "The home describes an Emmanuel Health affiliation. The current legal operator is unconfirmed.",
+          "source_urls": [
+            "https://santamariaregina.ca/our-history",
+            "https://santamariaregina.ca/"
+          ]
+        }
+      ]
     },
     {
       "id": "sha-elmview",
@@ -3078,7 +3208,18 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 274856011
-      }
+      },
+      "field_notes": [
+        {
+          "field": "address",
+          "text": "SHA lists 4520 Rae Street. The Ministry inspection inventory lists 4540 Rae Street.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/saskatchewan-health-authority-parkside-special-care-home",
+            "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections",
+            "https://irp.cdn-website.com/6e2422d7/files/uploaded/Housing-2026.pdf"
+          ]
+        }
+      ]
     },
     {
       "id": "sha-sunset",
@@ -3455,6 +3596,16 @@
         }
       ],
       "coordinates": null,
+      "cost_display": [
+        {
+          "kind": "amount",
+          "text": "One operator page lists independent apartments from $2,125/month and all-inclusive senior living from $2,950/month."
+        },
+        {
+          "kind": "range",
+          "text": "The Harbour Landing operator listing shows $2,850–$6,950/month for all-inclusive living. The operator pages conflict."
+        }
+      ],
       "address_role": "leasing"
     },
     {
@@ -3535,6 +3686,11 @@
         "osm_type": "way",
         "osm_id": 661916711
       },
+      "service_display": [
+        {
+          "phrase": "meals, social programs, housekeeping, laundry and 24/7 care support in the memory-care offering."
+        }
+      ],
       "alternate_names": [
         "Trinity Manor at Westerra"
       ]
@@ -3750,7 +3906,7 @@
       "cost_display": [
         {
           "kind": "amount",
-          "text": "Operator page lists starting prices of $4,560 and $5,450, and another starting price of $6,675; the extracted evidence does not identify the unit type for the $6,675 figure."
+          "text": "Operator page lists starting prices of $4,560 and $5,450, and another starting price of $6,675. The unit type for $6,675 is unspecified."
         }
       ]
     },
@@ -3972,7 +4128,17 @@
         "retrieved_on": "2026-11-25",
         "osm_type": "way",
         "osm_id": 251871393
-      }
+      },
+      "field_notes": [
+        {
+          "field": "capacity",
+          "text": "SHA lists 51 long-term-care beds. The Salvation Army lists 53.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/william-booth-special-care-home",
+            "https://salvationarmyregina.ca/residential-services/"
+          ]
+        }
+      ]
     },
     {
       "id": "sk-pch-8399",
@@ -4053,6 +4219,12 @@
         "osm_type": "way",
         "osm_id": 1001167311
       },
+      "service_display": [
+        {
+          "phrase": "a café, library, hair salon, activity room, dining room, fitness and wellness centre, and other common areas.",
+          "note": "Listed as residence features."
+        }
+      ],
       "alternate_names": [
         "Wintergreene Estates Retirement Residence"
       ]

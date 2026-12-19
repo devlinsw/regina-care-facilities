@@ -148,7 +148,16 @@
       "id": "private-college-park-retirement-residence-college-park-i",
       "record_type": "supplemental_private_senior_residence",
       "retrieved_on": "2026-11-25",
-      "registry_cross_reference": null
+      "registry_cross_reference": null,
+      "field_notes": [
+        {
+          "field": "memory",
+          "text": "The operator offers optional BLOSSOM Living for residents with early memory loss. A dedicated dementia unit is unconfirmed.",
+          "source_urls": [
+            "https://allseniorscare.com/retirement-residences/college-park-retirement-residence/"
+          ]
+        }
+      ]
     },
     {
       "name": "College Park II Retirement Residence",
@@ -191,7 +200,16 @@
       "id": "private-college-park-ii-retirement-residence",
       "record_type": "supplemental_private_senior_residence",
       "retrieved_on": "2026-11-25",
-      "registry_cross_reference": "sk-pch-8457"
+      "registry_cross_reference": "sk-pch-8457",
+      "field_notes": [
+        {
+          "field": "memory",
+          "text": "The operator lists memory care. Eligibility for Alzheimer’s or dementia care is unspecified.",
+          "source_urls": [
+            "https://www.allseniorscare.com/retirement-residences/college-park-ii-retirement-residence/"
+          ]
+        }
+      ]
     },
     {
       "name": "Harbour Landing Village",
@@ -565,7 +583,30 @@
       "id": "private-green-falls-landing",
       "record_type": "supplemental_private_senior_residence",
       "retrieved_on": "2026-11-25",
-      "registry_cross_reference": "sk-pch-9093"
+      "registry_cross_reference": "sk-pch-9093",
+      "field_notes": [
+        {
+          "field": "address",
+          "text": "The registry and operator list different postal codes.",
+          "source_urls": [
+            "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/green-falls-landing",
+            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=3"
+          ]
+        },
+        {
+          "field": "memory",
+          "text": "Memory care is listed. Dementia-specific programming is unconfirmed.",
+          "source_urls": [
+            "https://cogirseniorliving.ca/retirement-home-regina-saskatchewan/green-falls-landing"
+          ]
+        }
+      ],
+      "cost_display": [
+        {
+          "kind": "note",
+          "text": "The operator says prices and inclusions vary."
+        }
+      ]
     },
     {
       "name": "Victoria Park Personal Care Community",
@@ -581,7 +622,7 @@
       "cost_display": [
         {
           "kind": "amount",
-          "text": "Operator page lists starting prices of $4,560 and $5,450, and another starting price of $6,675; the extracted evidence does not identify the unit type for the $6,675 figure."
+          "text": "Operator page lists starting prices of $4,560 and $5,450, and another starting price of $6,675. The unit type for $6,675 is unspecified."
         }
       ],
       "contact": "306-522-4300",
@@ -633,7 +674,7 @@
       "services": "Meals, social programs, housekeeping, laundry and 24/7 care support in the cited memory-care offering.",
       "service_display": [
         {
-          "phrase": "meals, social programs, housekeeping, laundry and 24/7 care support in the cited memory-care offering."
+          "phrase": "meals, social programs, housekeeping, laundry and 24/7 care support in the memory-care offering."
         }
       ],
       "price": null,
@@ -899,6 +940,23 @@
             "operator-vacancy"
           ]
         }
+      ],
+      "field_notes": [
+        {
+          "field": "phone",
+          "text": "The registry and operator list different phone numbers for Regina.",
+          "source_urls": [
+            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina",
+            "https://helpinghandscarehome.ca/"
+          ]
+        },
+        {
+          "field": "memory",
+          "text": "The operator does not specify dementia services.",
+          "source_urls": [
+            "https://helpinghandscarehome.ca/"
+          ]
+        }
       ]
     },
     {
@@ -948,7 +1006,17 @@
       "id": "private-rise-again-3",
       "record_type": "supplemental_private_senior_residence",
       "retrieved_on": "2026-11-25",
-      "registry_cross_reference": "sk-pch-9233"
+      "registry_cross_reference": "sk-pch-9233",
+      "field_notes": [
+        {
+          "field": "phone",
+          "text": "The registry and operator list different phone numbers.",
+          "source_urls": [
+            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
+            "https://riseagainsl.com/"
+          ]
+        }
+      ]
     }
   ],
   "gaps_and_conflicts": [
