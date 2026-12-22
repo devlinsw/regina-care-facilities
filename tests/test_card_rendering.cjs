@@ -1,0 +1,134 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const { facilities, navigation_resources } = require("../site/facilities.json");
+
+// Expose the production renderers in place of starting fetch and the map.
+const html = fs.readFileSync(require.resolve("../site/index.html"), "utf8");
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const element = (overrides = {}) => ({
+  hash: "",
+  addEventListener() {},
+  removeAttribute() {},
+  setAttribute() {},
+  focus() {},
+  querySelector: () => null,
+  querySelectorAll: () => [],
+  ...overrides,
+});
+const grid = element();
+const context = {
+  URL,
+  matchMedia: () => ({ matches: false, addEventListener() {} }),
+  document: {
+    activeElement: null,
+    querySelector: selector => selector === "#resource-grid" ? grid : element(),
+    querySelectorAll: () => [],
+    getElementById: () => null,
+  },
+};
+vm.runInNewContext(script.replace("load();", "Object.assign(globalThis, { renderCard, renderResources });"), context);
+const { renderCard, renderResources } = context;
+const williston = facilities.find(item => item.id === "private-the-williston-harbour-landing");
+const collapsed = item => renderCard(item).split("<details")[0];
+const calls = card => Array.from(card.matchAll(/<a href="(tel:[^"]+)">([^<]+)/g), m => [m[2], m[1]]);
+const count = (text, part) => text.split(part).length - 1;
+
+test("Williston has separate local and toll-free actions in published order", () => {
+  const card = renderCard(williston);
+  assert.deepEqual(calls(card), [
+    ["Call 306-209-5414", "tel:3062095414"],
+    ["Call 877-361-7833", "tel:8773617833"],
+  ]);
+  assert.doesNotMatch(card, /30620954148773617833/);
+});
+
+test("single numbers keep their spelling and maps follow contacts", () => {
+  for (const [phone, dial] of [
+    ["306-564-1210", "3065641210"], ["1-306-559-0160", "13065590160"],
+    ["+1 (639) 571-2700", "+16395712700"], ["(306) 564-1210", "3065641210"],
+  ]) {
+    const card = collapsed(facilities.find(item => item.phone === phone));
+    assert.deepEqual(calls(card), [[`Call ${phone}`, `tel:${dial}`]]);
+  }
+  const mapped = facilities.find(item => item.coordinates && item.phone === "(306) 586-0689");
+  assert.match(collapsed(mapped), /tel:3065860689.*Open map/s);
+});
+
+test("empty, repeated and unrecognized pieces", () => {
+  const card = phone => collapsed({ name: "Test", phone });
+  for (const empty of [undefined, null, " ", "; ;"]) assert.doesNotMatch(card(empty), /card-actions/);
+  const pair = ["Call 3062095414", "tel:3062095414"];
+  assert.deepEqual(calls(card(" ; 3062095414;;3062095414 ;")), [pair, pair]);
+  for (const bad of ["30620954148773617833", "(3062095414", "306)2095414", "+3062095414", "306--209-5414"]) {
+    assert.ok(card(bad).includes(`<span>${bad}</span>`));
+    assert.deepEqual(calls(card(bad)), []);
+  }
+  const mixed = card("3062095414; <b>room42@example.org</b>");
+  assert.deepEqual(calls(mixed), [pair]);
+  assert.match(mixed, /<span>&lt;b&gt;room42@example.org&lt;\/b&gt;<\/span>/);
+});
+
+test("mixed contacts and navigation fax stay separate", () => {
+  const mixed = facilities.filter(item => item.phone?.includes("@"));
+  assert.equal(mixed.length, 5);
+  for (const item of mixed) {
+    const [phone, email] = item.phone.split("; ");
+    const card = collapsed(item);
+    assert.deepEqual(calls(card), [[`Call ${phone}`, `tel:${phone.replace(/[^+\d]/g, "")}`]]);
+    assert.ok(card.includes(`<span>${email}</span>`));
+  }
+  const resource = navigation_resources.find(item => item.phone === "306-766-2918");
+  renderResources([resource]);
+  assert.deepEqual(calls(grid.innerHTML), [["Call 306-766-2918", "tel:3067662918"]]);
+  assert.ok(grid.innerHTML.includes(`<span class="sr-only"> for ${resource.name}</span>`));
+  assert.match(grid.innerHTML, /Fax: 306-766-7222/);
+});
+
+const warning = "Operator pages disagree on all-inclusive rates.";
+test("Williston separates rent from conflicting rates and keeps evidence intact", () => {
+  const lifestyle = '<a href="https://thewilliston.ca/retirement-lifestyle">Retirement Lifestyle</a>';
+  const listing = '<a href="https://www.thewilliston.ca/your-next-home/harbour-landing-regina/">Harbour Landing listing</a>';
+  const expected = [
+    `<strong>Approx. cost:</strong> Independent apartments from $2,125/month · ${lifestyle}`,
+    `<strong>${warning}</strong>`,
+    `<strong>Approx. cost:</strong> All-inclusive senior living from $2,950/month · ${lifestyle}`,
+    `<strong>Approx. cost range:</strong> All-inclusive senior living $2,850–$6,950/month · ${listing}. The operator pages conflict.`,
+  ].join("<br>");
+  const summary = collapsed(williston);
+  assert.ok(summary.includes(expected));
+  assert.equal(count(summary, "Approx. cost"), 3);
+  assert.ok(!summary.includes(williston.price_as_published));
+  assert.equal(collapsed({ ...williston, sources: [...williston.sources].reverse(), cost_display: [] }), summary);
+  const disclosure = renderCard(williston).split("<details")[1];
+  assert.equal(disclosure, renderCard({ ...williston, id: "ordinary" }).split("<details")[1]);
+  for (const source of williston.sources) assert.ok(disclosure.includes(source.evidence_excerpt));
+});
+
+test("ambiguous or inconsistent evidence preserves ordinary costs", () => {
+  const ordinary = williston.cost_display.map(entry => entry.text);
+  for (const change of [
+    item => item.sources.shift(),
+    item => item.sources.push(item.sources[1]),
+    item => item.sources[2].url = "javascript:alert(1)",
+    item => item.sources[0].evidence_excerpt = item.sources[0].evidence_excerpt.replace("2125", "2200"),
+    item => item.price_as_published = item.price_as_published.replace("2,950", "3,950"),
+    item => item.sources[1].supports += " extra",
+  ]) {
+    const item = structuredClone(williston);
+    change(item);
+    const summary = collapsed(item);
+    for (const text of ordinary) assert.ok(summary.includes(text));
+    assert.doesNotMatch(summary, /thewilliston\.ca|Operator pages disagree/);
+  }
+});
+
+test("other facilities retain waitlist exclusions and simple costs", () => {
+  const queen = facilities.find(item => item.name === "Queen Victoria Estates");
+  const card = collapsed(queen);
+  assert.equal(count(card, queen.price_as_published), 1);
+  assert.equal(count(card, warning), 0);
+  assert.match(collapsed(facilities.find(item => item.name === "Harvest Haven")),
+    /<strong>Approx. cost:<\/strong> \$4,799\/month/);
+});
