@@ -64,6 +64,12 @@ The validator checks the generated schema, counts, dated sources and report cita
 
 After reviewing input changes, regenerate with `python3 -B scripts/build_site_data.py` and then `python3 -B scripts/report_duplicates.py`. Review the [candidate pairs](DUPLICATES.md) and record decisions separately in [the run record](REGRESSION-CHECKS.md). The report compares all raw pairs and all displayed pairs separately. Only explicit registry links combine evidence. Check mode fails on a missing or changed report and leaves it untouched.
 
+The card rendering checks need only Node.js and its built-in test runner:
+
+```bash
+node --test tests/test_card_rendering.cjs
+```
+
 Serve the production page for a browser walkthrough, following the local setup in [the accessibility audit](ACCESSIBILITY-AUDIT.md).
 
 ```bash
