@@ -1,6 +1,8 @@
 // Run against the loopback server in README.md. Never fetch third-party assets.
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const data = require("../site/facilities.json");
 const origin = process.env.CAREMAP_BROWSER_ORIGIN || "http://127.0.0.1:18765/";
 const errors = [];
@@ -13,7 +15,10 @@ async function open(browser, timezoneId, width, map) {
     const url = route.request().url();
     if (url.startsWith(origin)) return route.continue();
     if (map && url.startsWith("https://unpkg.com/leaflet@1.9.4/dist/leaflet.")) {
-      return route.fulfill({path: require.resolve("leaflet/dist/" + url.split("/").pop()),
+      const asset = url.split("/").pop();
+      const local = path.join(__dirname, "..", "browser_tests", "assets", asset);
+      const resolved = fs.existsSync(local) ? local : require.resolve("leaflet/dist/" + asset);
+      return route.fulfill({path: resolved,
         headers: {"Access-Control-Allow-Origin": "*"}});
     }
     return route.abort();
@@ -74,13 +79,14 @@ async function actual(page) {
   assert.match(text("William Booth"), /51 long-term-care beds.*53/);
   for (const name of ["Regina Lutheran", "Santa Maria"]) assert.match(text(name), /operator is unconfirmed/);
   const summary = page.locator("summary").first();
+  await publicAdmissionRoutes(page);
   await summary.focus();
   await page.keyboard.press("Enter");
   assert.equal(await page.locator("details[open]").count(), 1);
   await page.locator("details").evaluateAll(nodes => nodes.forEach(node => node.open = true));
   const expanded = await page.locator("body").innerText();
   assert.doesNotMatch(expanded, /handout match|redirect|research note|capability filters|night marker|cited text|page extraction/i);
-  assert.equal(await page.locator("blockquote").count(), 153);
+  assert.equal(await page.locator("blockquote").count(), data.facilities.reduce((total, item) => total + item.sources.length, 0));
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.locator("#search").fill("Archangels");
   const arch = data.facilities.filter(row => row.name.includes("Archangels"));
@@ -96,6 +102,58 @@ async function actual(page) {
   await cards(page, data.facilities);
   await page.locator("#admission-shortcut").click();
   assert(await page.locator("#saskatchewan-special-care-home-admission").evaluate(node => node === document.activeElement));
+}
+
+async function publicAdmissionRoutes(page) {
+  const homes = data.facilities.filter(item => item.category === "public" && item.record_type === "special_care_home");
+  assert(homes.some(item => item.admission_pathway));
+  assert(homes.some(item => !item.admission_pathway));
+  assert.equal(await page.locator(".admission-guidance a").count(), homes.length);
+  for (const item of homes) {
+    const card = page.locator(`#card-${item.id}`);
+    const route = card.locator(".admission-guidance a");
+    assert.equal(await route.getAttribute("href"), "#saskatchewan-special-care-home-admission", item.name);
+    assert.equal(await card.locator("details[open]").count(), 0, `${item.name} source details should start closed`);
+    const ordered = await card.locator(".admission-guidance a, .card-actions a[href^=tel]")
+      .evaluateAll(nodes => nodes.map(node => ({text: node.innerText, href: node.getAttribute("href")})));
+    assert.equal(ordered[0].href, "#saskatchewan-special-care-home-admission", item.name);
+    const phones = ordered.slice(1);
+    const facilityPhone = Array.from(String(item.phone), character => /[0-9+]/.test(character) ? character : "").join("");
+    if (item.admission_pathway) assert((await card.innerText()).includes(item.admission_pathway), item.name);
+    if (item.admission_contact) {
+      assert(phones[0].text.includes(item.admission_contact.label), item.name);
+      const admissionPhone = Array.from(String(item.admission_contact.phone), character =>
+        /[0-9+]/.test(character) ? character : "").join("");
+      assert.equal(phones[0].href, `tel:${admissionPhone}`, item.name);
+      assert.match(phones[1].text, /Facility enquiries — call/, item.name);
+      assert.equal(phones[1].href, `tel:${facilityPhone}`, item.name);
+    } else {
+      assert.match(phones[0].text, /Facility enquiries — call/, item.name);
+      assert.equal(phones[0].href, `tel:${facilityPhone}`, item.name);
+    }
+  }
+  for (const id of ["private-the-williston-harbour-landing", "regina-wascana-grace-hospice"]) {
+    assert.equal(await page.locator(`#card-${id} .admission-guidance`).count(), 0, id);
+  }
+
+  await page.locator("#search").fill("William Booth");
+  const booth = page.locator("#card-william-booth-special-care-home");
+  const route = booth.locator(".admission-guidance a");
+  const swadd = booth.locator('.card-actions a[href="tel:3067667200"]');
+  const facility = booth.locator('.card-actions a[href="tel:13065430655"]');
+  await route.focus();
+  await page.keyboard.press("Tab");
+  assert(await swadd.evaluate(node => node === document.activeElement));
+  await page.keyboard.press("Tab");
+  assert(await facility.evaluate(node => node === document.activeElement));
+  const rendered = await booth.innerText();
+  assert.match(rendered, /SHA lists 51 long-term-care beds\. The Salvation Army lists 53\./);
+  const sources = booth.locator("details");
+  await sources.locator("summary").press("Enter");
+  assert.match(await sources.innerText(), /Contact the SWADD general information number at \(306\) 766-7200/);
+  await sources.locator("summary").press("Enter");
+  await page.locator("#clear-filters").click();
+  await cards(page, data.facilities);
 }
 
 async function fixtures(page) {
