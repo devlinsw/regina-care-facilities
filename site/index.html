@@ -682,16 +682,17 @@
         const operator = notes("operator") || summaryText(item.operator);
         const pin = `<div class="card-badges"><span class="mini-badge${pinned && item.coordinates.precision === "street_or_area_approximation" ? " approx" : ""}">${pinned ? pinPrecision(item) : "No map pin"}</span></div>`;
         const care = toList(item.care_types).map(type => summaryText(type.replaceAll("_", " "))).filter(Boolean);
+        const careNote = notes("care");
         const memory = notes("memory") || summaryText(item.memory_support_evidence);
         const palliative = summaryText(item.end_of_life_evidence);
         const support = (label, evidence) => {
           if (!evidence || /^(unknown|n\/a|[?—-]+)$/i.test(evidence)) return "";
-          const prefix = /^(?:no|not|cannot|unknown|unclear)\b/i.test(evidence) ? "Service note:" : `May offer ${label}.`;
+          const prefix = /^(?:no|not|cannot|unknown|unclear)\b|\b(?:does\s+not|doesn’t|doesn't)\s+(?:offer|provide|accept|admit|support|allow|include|have|serve)\b|\b(?:without|unable)\b/i.test(evidence) ? "Service note:" : `May offer ${label}.`;
           return `<strong>${prefix}</strong> ${evidence}`;
         };
         const summary = paragraph([
-          care.length && `<strong>Care types:</strong> ${care.join(" · ")}`,
-          notes("care"),
+          careNote && `<strong>Care options:</strong> ${careNote}`,
+          !careNote && care.length && `<strong>Care types:</strong> ${care.join(" · ")}`,
           support("memory support", memory),
           support("palliative / end-of-life care", palliative),
           ...serviceLines(item),
