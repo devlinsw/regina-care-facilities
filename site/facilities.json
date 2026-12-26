@@ -2702,6 +2702,15 @@
         "osm_type": "way",
         "osm_id": 285051059
       },
+      "field_notes": [
+        {
+          "field": "capacity",
+          "text": "This specialized total spans the Dementia, Complex Behavioural and Mental Health units; the source gives no unit-by-unit counts or current openings. Ask SHA about assessment for the appropriate unit.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/regina-pioneer-village"
+          ]
+        }
+      ],
       "feature_terms": [
         "Dementia Unit",
         "Complex Behavioural Unit",

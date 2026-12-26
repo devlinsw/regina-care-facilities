@@ -72,7 +72,16 @@ async function actual(page) {
   assert.doesNotMatch(text("Helping Hands"), /Reported [A-Z]/);
   assert.match(text("Parkside"), /4520 Rae Street.*4540 Rae Street/);
   assert.match(text("William Booth"), /51 long-term-care beds.*53/);
+  const pioneer = data.facilities.find(item => item.id === "sha-regina-pioneer-village");
+  for (const term of ["Dementia Unit", "Complex Behavioural Unit", "Mental Health Unit"]) {
+    await page.locator("#search").fill(term);
+    const result = await cards(page, [pioneer]);
+    assert.match(result("Regina Pioneer Village"), /specialized total: 93.*Dementia, Complex Behavioural and Mental Health units.*no unit-by-unit counts or current openings.*assessment for the appropriate unit/);
+    assert.equal(await page.locator("#card-sha-regina-pioneer-village details[open]").count(), 0);
+  }
   for (const name of ["Regina Lutheran", "Santa Maria"]) assert.match(text(name), /operator is unconfirmed/);
+  await page.locator("#search").fill("");
+  await cards(page, data.facilities);
   const summary = page.locator("summary").first();
   await summary.focus();
   await page.keyboard.press("Enter");
