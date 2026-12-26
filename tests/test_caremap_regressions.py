@@ -12,7 +12,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_site_data import build_snapshot
+from build_site_data import build_snapshot, resolve_contact_methods
 from validate_site_data import ADMISSION_ID, RESOURCE_IDS, validate_against_inputs, validate_snapshot
 
 PCH = "licensed-personal-care-homes.json"
@@ -88,6 +88,46 @@ class PageMetadataRegressions(unittest.TestCase):
         ):
             with self.subTest(claim=claim):
                 self.assertNotIn(claim, metadata)
+
+
+class ContactPrecedenceRegressions(unittest.TestCase):
+    def test_handout_numbers_take_precedence_and_keep_distinct_values(self):
+        sources = [
+            {"id": "registry", "source_type": "official_registry", "source_name": "Registry"},
+            {"id": "operator", "source_type": "official_facility_or_operator", "source_name": "Operator"},
+            {"id": "handout", "source_type": "sha_social_worker_handout", "source_name": "SHA social-worker handout"},
+        ]
+        normalized = [{**source, "id": f"private:test:{source['id']}"} for source in sources]
+        fields = {
+            "phone": [
+                {"value": "306-111-2222", "source_ref": "registry", "source_label": "Registry"},
+                {"value": "306-999-0000", "source_ref": "operator", "source_label": "Operator site"},
+                {"value": "306-333-4444", "source_ref": "handout", "source_label": "SHA handout"},
+                {"value": "+1 (306) 333-4444", "source_ref": "handout", "source_label": "SHA handout"},
+                {"value": "306-555-6666", "source_ref": "handout", "source_label": "SHA handout"},
+            ],
+            "email": [{"value": "admissions@example.org", "source_ref": "operator", "source_label": "Operator site"}],
+        }
+        result = resolve_contact_methods(fields, sources, normalized, "test")
+        self.assertEqual([(item["type"], item["value"], item["source_ref"]) for item in result], [
+            ("phone", "306-333-4444", "private:test:handout"),
+            ("phone", "306-555-6666", "private:test:handout"),
+            ("email", "admissions@example.org", "private:test:operator"),
+        ])
+
+    def test_facility_fallback_keeps_distinct_sources_and_deduplicates_numbers(self):
+        sources = [
+            {"id": "registry", "source_type": "official_registry", "source_name": "Registry"},
+            {"id": "operator", "source_type": "official_facility_or_operator", "source_name": "Operator"},
+        ]
+        normalized = [{**source, "id": f"private:test:{source['id']}"} for source in sources]
+        fields = {"phone": [
+            {"value": "306-111-2222", "source_ref": "registry", "source_label": "Registry"},
+            {"value": "+1 (306) 111-2222", "source_ref": "operator", "source_label": "Operator site"},
+            {"value": "306-999-0000", "source_ref": "operator", "source_label": "Operator site"},
+        ]}
+        result = resolve_contact_methods(fields, sources, normalized, "test")
+        self.assertEqual([item["value"] for item in result], ["306-111-2222", "306-999-0000"])
 
 
 def by_id(rows):
@@ -301,6 +341,14 @@ class CareMapRegressions(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit, diagnostic):
                     build_snapshot(self.data)
                 shutil.copy2(ROOT / "data" / filename, self.data / filename)
+
+    def test_contact_values_must_match_their_cited_source_excerpt(self):
+        document = read(self.data / PRIVATE)
+        helping = by_id(document["facilities"])["private-helping-hands-personal-care-home"]
+        helping["contact_fields"]["phone"][1]["value"] = "306-000-0000"
+        self.write(PRIVATE, document)
+        with self.assertRaisesRegex(SystemExit, "lacks matching source evidence"):
+            build_snapshot(self.data)
 
     def test_rejects_corrupt_raw_reports(self):
         for diagnostic, replacement in (

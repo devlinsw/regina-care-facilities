@@ -922,7 +922,9 @@
           "evidence_excerpt": "10\tRegina\tHelping Hands Personal Care Home Limited\t226 Hansen Drive Regina SK S4Y 1A7\tMr. Babatunde Adejumo\t(306) 501-3936\t9237\tInitial Licence April 1 2026",
           "supports": "Government personal-care-home registry; listing, address, licensee, phone and initial licence date.",
           "retrieved_on": "2026-11-25",
-          "source_type": "government_registry"
+          "source_type": "government_registry",
+          "id": "registry-contact",
+          "source_name": "Saskatchewan Personal Care Homes Registry"
         },
         {
           "url": "https://helpinghandscarehome.ca/",
@@ -941,7 +943,7 @@
           "source_name": "Helping Hands Care Group"
         }
       ],
-      "notes": "Registry and operator website list different Regina phone numbers; confirm which reaches the residence.",
+      "notes": null,
       "id": "private-helping-hands-personal-care-home",
       "record_type": "supplemental_private_senior_residence",
       "retrieved_on": "2026-11-25",
@@ -957,21 +959,27 @@
       ],
       "field_notes": [
         {
-          "field": "phone",
-          "text": "The registry and operator list different phone numbers for Regina.",
-          "source_urls": [
-            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina",
-            "https://helpinghandscarehome.ca/"
-          ]
-        },
-        {
           "field": "memory",
           "text": "The operator does not specify dementia services.",
           "source_urls": [
             "https://helpinghandscarehome.ca/"
           ]
         }
-      ]
+      ],
+      "contact_fields": {
+        "phone": [
+          {
+            "value": "306-501-3936",
+            "source_ref": "registry-contact",
+            "source_label": "Saskatchewan registry"
+          },
+          {
+            "value": "306-545-7733",
+            "source_ref": "operator-vacancy",
+            "source_label": "Helping Hands operator site"
+          }
+        ]
+      }
     },
     {
       "name": "Rise Again 3",
@@ -992,14 +1000,18 @@
           "evidence_excerpt": "12\tRegina\tRise Again 3\t2915 Pasqua St Regina SK S4S 0J5\tKulvinder Badhan\t+1 (639) 571-2700\t9233\tInitial Licence Date: January 16,2026.",
           "supports": "Government personal-care-home registry; listing, address, licensee, phone and initial licence date.",
           "retrieved_on": "2026-11-25",
-          "source_type": "government_registry"
+          "source_type": "government_registry",
+          "id": "registry-contact",
+          "source_name": "Saskatchewan Personal Care Homes Registry"
         },
         {
           "url": "https://riseagainsl.com/",
           "evidence_excerpt": "- info@riseagainsl.com\n- 306-559-3290\n- 2915 Pasqua St Regina",
           "supports": "Official operator; address and contact.",
           "retrieved_on": "2026-11-25",
-          "source_type": "official_facility_or_operator"
+          "source_type": "official_facility_or_operator",
+          "id": "operator-contact",
+          "source_name": "Rise Again Senior Living"
         },
         {
           "url": "https://riseagainsl.com/",
@@ -1021,16 +1033,27 @@
       "record_type": "supplemental_private_senior_residence",
       "retrieved_on": "2026-11-25",
       "registry_cross_reference": "sk-pch-9233",
-      "field_notes": [
-        {
-          "field": "phone",
-          "text": "The registry and operator list different phone numbers.",
-          "source_urls": [
-            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
-            "https://riseagainsl.com/"
-          ]
-        }
-      ]
+      "contact_fields": {
+        "phone": [
+          {
+            "value": "+1 (639) 571-2700",
+            "source_ref": "registry-contact",
+            "source_label": "Saskatchewan registry"
+          },
+          {
+            "value": "306-559-3290",
+            "source_ref": "operator-contact",
+            "source_label": "Rise Again operator site"
+          }
+        ],
+        "email": [
+          {
+            "value": "info@riseagainsl.com",
+            "source_ref": "operator-contact",
+            "source_label": "Rise Again operator site"
+          }
+        ]
+      }
     }
   ],
   "gaps_and_conflicts": [

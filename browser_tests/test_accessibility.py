@@ -409,9 +409,21 @@ class Journey(unittest.TestCase):
                         if report.get("includes_published_price"):
                             expect(card).to_contain_text(row["price_as_published"])
                     if row.get("phone"):
-                        phone = card.locator(".card-actions a[href^=tel]")
-                        expect(phone).to_have_accessible_name("Call " + row["phone"] + " for " + row["name"])
-                        expect(phone).to_have_attribute("href", "tel:" + re.sub(r"[^+0-9]", "", row["phone"]))
+                        if row.get("contact_methods"):
+                            for method in row["contact_methods"]:
+                                if method["type"] == "phone":
+                                    dial = re.sub(r"[^+0-9]", "", method["value"])
+                                    phone = card.locator(f'.card-actions a[href="tel:{dial}"]')
+                                    expect(phone).to_have_accessible_name(
+                                        method["source_label"] + " — call " + method["value"] + " for " + row["name"])
+                                elif method["type"] == "email":
+                                    email = card.locator(f'.card-actions a[href="mailto:{method["value"]}"]')
+                                    expect(email).to_have_accessible_name(
+                                        method["source_label"] + " — email " + method["value"] + " for " + row["name"])
+                        else:
+                            phone = card.locator(".card-actions a[href^=tel]")
+                            expect(phone).to_have_accessible_name("Call " + row["phone"] + " for " + row["name"])
+                            expect(phone).to_have_attribute("href", "tel:" + re.sub(r"[^+0-9]", "", row["phone"]))
                     coords = row["coordinates"]
                     directions = card.locator(".card-actions a[href^=https]")
                     expect(directions).to_have_accessible_name("Open map for " + row["name"])

@@ -1415,7 +1415,7 @@
       "address": "226 Hansen Drive Regina SK S4Y 1A7",
       "map_query": "226 Hansen Drive Regina SK S4Y 1A7, Canada",
       "mapping_note": null,
-      "phone": "(306) 501-3936",
+      "phone": "306-501-3936",
       "operator": "Helping Hands Care Group; Saskatchewan registry licensee: Mr. Babatunde Adejumo.",
       "care_types": [
         "Personal care home",
@@ -1431,7 +1431,7 @@
       "has_memory_support_evidence": true,
       "has_end_of_life_evidence": false,
       "registry_notes": "Initial Licence April 1 2026",
-      "notes": "Registry and operator website list different Regina phone numbers; confirm which reaches the residence.",
+      "notes": null,
       "parent_facility_id": null,
       "sources": [
         {
@@ -1443,12 +1443,13 @@
           "source_type": "official_registry"
         },
         {
-          "name": "Government personal-care-home registry; listing, address, licensee, phone and initial licence date.",
+          "name": "Saskatchewan Personal Care Homes Registry",
           "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina",
           "retrieved_on": "2026-11-25",
           "supports": "Government personal-care-home registry; listing, address, licensee, phone and initial licence date.",
           "evidence_excerpt": "10\tRegina\tHelping Hands Personal Care Home Limited\t226 Hansen Drive Regina SK S4Y 1A7\tMr. Babatunde Adejumo\t(306) 501-3936\t9237\tInitial Licence April 1 2026",
-          "source_type": "government_registry"
+          "source_type": "government_registry",
+          "id": "private:private-helping-hands-personal-care-home:registry-contact"
         },
         {
           "name": "Official operator; listed care types.",
@@ -1491,19 +1492,25 @@
       ],
       "field_notes": [
         {
-          "field": "phone",
-          "text": "The registry and operator list different phone numbers for Regina.",
-          "source_urls": [
-            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina",
-            "https://helpinghandscarehome.ca/"
-          ]
-        },
-        {
           "field": "memory",
           "text": "The operator does not specify dementia services.",
           "source_urls": [
             "https://helpinghandscarehome.ca/"
           ]
+        }
+      ],
+      "contact_methods": [
+        {
+          "type": "phone",
+          "value": "306-501-3936",
+          "source_label": "Saskatchewan registry",
+          "source_ref": "private:private-helping-hands-personal-care-home:registry-contact"
+        },
+        {
+          "type": "phone",
+          "value": "306-545-7733",
+          "source_label": "Helping Hands operator site",
+          "source_ref": "private:private-helping-hands-personal-care-home:operator-vacancy"
         }
       ],
       "availability_reports": [
@@ -2817,20 +2824,22 @@
           "source_type": "official_registry"
         },
         {
-          "name": "Government personal-care-home registry; listing, address, licensee, phone and initial licence date.",
+          "name": "Saskatchewan Personal Care Homes Registry",
           "url": "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
           "retrieved_on": "2026-11-25",
           "supports": "Government personal-care-home registry; listing, address, licensee, phone and initial licence date.",
           "evidence_excerpt": "12\tRegina\tRise Again 3\t2915 Pasqua St Regina SK S4S 0J5\tKulvinder Badhan\t+1 (639) 571-2700\t9233\tInitial Licence Date: January 16,2026.",
-          "source_type": "government_registry"
+          "source_type": "government_registry",
+          "id": "private:private-rise-again-3:registry-contact"
         },
         {
-          "name": "Official operator; address and contact.",
+          "name": "Rise Again Senior Living",
           "url": "https://riseagainsl.com/",
           "retrieved_on": "2026-11-25",
           "supports": "Official operator; address and contact.",
           "evidence_excerpt": "- info@riseagainsl.com\n- 306-559-3290\n- 2915 Pasqua St Regina",
-          "source_type": "official_facility_or_operator"
+          "source_type": "official_facility_or_operator",
+          "id": "private:private-rise-again-3:operator-contact"
         },
         {
           "name": "Official operator; care and services.",
@@ -2860,14 +2869,24 @@
         "osm_type": "way",
         "osm_id": 427540461
       },
-      "field_notes": [
+      "contact_methods": [
         {
-          "field": "phone",
-          "text": "The registry and operator list different phone numbers.",
-          "source_urls": [
-            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2",
-            "https://riseagainsl.com/"
-          ]
+          "type": "phone",
+          "value": "+1 (639) 571-2700",
+          "source_label": "Saskatchewan registry",
+          "source_ref": "private:private-rise-again-3:registry-contact"
+        },
+        {
+          "type": "phone",
+          "value": "306-559-3290",
+          "source_label": "Rise Again operator site",
+          "source_ref": "private:private-rise-again-3:operator-contact"
+        },
+        {
+          "type": "email",
+          "value": "info@riseagainsl.com",
+          "source_label": "Rise Again operator site",
+          "source_ref": "private:private-rise-again-3:operator-contact"
         }
       ]
     },

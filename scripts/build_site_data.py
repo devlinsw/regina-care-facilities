@@ -36,6 +36,55 @@ def clean_map_query(address: str | None) -> str | None:
     return text
 
 
+def resolve_contact_methods(contact_fields: Any, raw_sources: list[dict[str, Any]],
+                            qualified_sources: list[dict[str, Any]], record_id: str) -> list[dict[str, Any]]:
+    """Select contact fields independently and retain the source for each value."""
+    if contact_fields is None:
+        return []
+    require(isinstance(contact_fields, dict), f"contact_fields must be an object for {record_id}")
+    ids = {source.get("id"): source for source in raw_sources if source.get("id")}
+    qualified = {raw.get("id"): normalized.get("id")
+                 for raw, normalized in zip(raw_sources, qualified_sources)
+                 if raw.get("id") and normalized.get("id")}
+    selected: list[dict[str, Any]] = []
+    for field in ("phone", "email"):
+        entries = contact_fields.get(field, [])
+        require(isinstance(entries, list), f"contact_fields.{field} must be a list for {record_id}")
+        candidates = []
+        for entry in entries:
+            require(isinstance(entry, dict) and nonblank(entry.get("value")),
+                    f"contact_fields.{field} has an invalid value for {record_id}")
+            source_ref = entry.get("source_ref")
+            require(source_ref in ids, f"contact_fields.{field} has an unknown source_ref for {record_id}")
+            source = ids[source_ref]
+            candidates.append((entry, source))
+        if field == "phone":
+            handout = [(entry, source) for entry, source in candidates
+                       if source.get("source_type") == "sha_social_worker_handout"]
+            if handout:
+                candidates = handout
+            else:
+                facility_types = {"official_registry", "government_registry", "official_facility_or_operator"}
+                candidates = [(entry, source) for entry, source in candidates
+                              if source.get("source_type") in facility_types]
+        seen = set()
+        for entry, source in candidates:
+            value = entry["value"].strip()
+            key = re.sub(r"\D", "", value) if field == "phone" else value.casefold()
+            if field == "phone" and len(key) == 11 and key.startswith("1"):
+                key = key[1:]
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            selected.append({
+                "type": field,
+                "value": value,
+                "source_label": entry.get("source_label") or source.get("source_name") or source.get("supports") or "Source",
+                "source_ref": qualified.get(entry["source_ref"]),
+            })
+    return selected
+
+
 def normalize_evidence(record: dict[str, Any], kind: str) -> dict[str, Any]:
     raw = record.get("source_refs" if kind == "public" else "sources")
     source_ids = validate_sources(raw, record["id"])
@@ -109,7 +158,8 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
                 admission: Any = None, parent_facility_id: Any = None,
                 admission_contact: Any = None,
                 service_display: Any = None, cost_display: Any = None,
-                inspection_on: Any = None, field_notes: Any = None) -> dict[str, Any]:
+                inspection_on: Any = None, field_notes: Any = None,
+                contact_methods: Any = None) -> dict[str, Any]:
     memory_text = supported_claim(memory)
     end_text = supported_claim(end_of_life)
     is_leasing = name == "The Williston — Harbour Landing" or (address or "").lstrip().lower().startswith("the leasing centre")
@@ -149,6 +199,11 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
         record["mapping_note"] = "The published address is for the leasing centre. A residence location has not been verified."
     if admission_contact:
         record["admission_contact"] = admission_contact
+    if contact_methods:
+        record["contact_methods"] = contact_methods
+        selected_phone = next((method["value"] for method in contact_methods if method["type"] == "phone"), None)
+        if selected_phone:
+            record["phone"] = selected_phone
     # Preserve the directory's existing display coverage. Keep raw wording
     # for multi-part prices and single service descriptions.
     if service_display and len(service_display) > 1:
@@ -224,8 +279,13 @@ def build_snapshot(data_dir: Path) -> dict[str, Any]:
         if profile:
             alternate_names.extend([profile["name"], *profile.get("alternate_names", [])])
             feature_terms.extend(profile.get("feature_terms", []))
-            for key, values in normalize_evidence(profile, "private").items():
+            profile_evidence = normalize_evidence(profile, "private")
+            profile_contact_methods = resolve_contact_methods(profile.get("contact_fields"), profile.get("sources", []),
+                                                              profile_evidence["sources"], profile["id"])
+            for key, values in profile_evidence.items():
                 evidence[key].extend(values)
+        else:
+            profile_contact_methods = []
         records.append(make_record(
             identifier=item["id"], name=item["name"], kind="licensed_personal_care_home",
             category="private", care_label="Licensed personal care home · private setting",
@@ -243,6 +303,7 @@ def build_snapshot(data_dir: Path) -> dict[str, Any]:
             notes=profile.get("notes") if profile else None,
             registry_notes=registry.get("attributes_as_published"),
             operator=profile.get("operator") if profile else None,
+            contact_methods=profile_contact_methods,
         ))
 
     for item in public_doc["facilities"]:
@@ -267,16 +328,20 @@ def build_snapshot(data_dir: Path) -> dict[str, Any]:
     for item in private_doc["facilities"]:
         if item["id"] in used_private_ids:
             continue
+        evidence = normalize_evidence(item, "private")
+        contact_methods = resolve_contact_methods(item.get("contact_fields"), item.get("sources", []),
+                                                  evidence["sources"], item["id"])
         records.append(make_record(
             identifier=item["id"], name=item["name"], kind=item.get("record_type", "private_senior_residence"),
             category="private", care_label="Private senior residence",
-            address=item.get("address"), phone=item.get("contact"), **normalize_evidence(item, "private"),
+            address=item.get("address"), phone=item.get("contact"), **evidence,
             care_types=item.get("care_type", []), memory=item.get("memory_care"),
             alternate_names=item.get("alternate_names"), feature_terms=item.get("feature_terms"),
             end_of_life=item.get("palliative_end_of_life"), services=item.get("services"),
             price=item.get("price"), notes=item.get("notes"), operator=item.get("operator"),
             service_display=item.get("service_display"), cost_display=item.get("cost_display"),
             inspection_on=item.get("inspection_on"),
+            contact_methods=contact_methods,
         ))
 
     for item in public_doc.get("related_palliative_programs", []):

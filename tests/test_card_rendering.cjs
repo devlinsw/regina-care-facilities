@@ -52,6 +52,13 @@ test("single numbers keep their spelling and maps follow contacts", () => {
   ]) {
     const item = facilities.find(row => row.phone === phone);
     const card = collapsed(item);
+    if (Array.isArray(item.contact_methods)) {
+      assert.deepEqual(calls(card), item.contact_methods.filter(method => method.type === "phone").map(method => {
+        const dial = method.value.replace(/[^+\d]/g, "");
+        return [`${method.source_label} — call ${method.value}`, `tel:${dial}`];
+      }));
+      continue;
+    }
     const label = item.category === "public" && item.record_type === "special_care_home"
       ? "Facility enquiries — call" : "Call";
     assert.deepEqual(calls(card), [[`${label} ${phone}`, `tel:${dial}`]]);
@@ -88,6 +95,42 @@ test("mixed contacts and navigation fax stay separate", () => {
   assert.deepEqual(calls(grid.innerHTML), [["Call 306-766-2918", "tel:3067662918"]]);
   assert.ok(grid.innerHTML.includes(`<span class="sr-only"> for ${resource.name}</span>`));
   assert.match(grid.innerHTML, /Fax: 306-766-7222/);
+});
+
+test("field-level contact methods retain source labels and independent email", () => {
+  const helpingHands = facilities.find(item => item.id === "sk-pch-9237");
+  const helpingCard = collapsed(helpingHands);
+  assert.deepEqual(calls(helpingCard), [
+    ["Saskatchewan registry — call 306-501-3936", "tel:3065013936"],
+    ["Helping Hands operator site — call 306-545-7733", "tel:3065457733"],
+  ]);
+  assert.doesNotMatch(helpingCard, /different phone numbers|confirm which reaches/);
+
+  const riseAgain = facilities.find(item => item.id === "sk-pch-9233");
+  const riseCard = collapsed(riseAgain);
+  assert.deepEqual(calls(riseCard), [
+    ["Saskatchewan registry — call +1 (639) 571-2700", "tel:+16395712700"],
+    ["Rise Again operator site — call 306-559-3290", "tel:3065593290"],
+  ]);
+  assert.match(riseCard, /mailto:info@riseagainsl\.com/);
+  assert.match(riseCard, /Rise Again operator site — email info@riseagainsl\.com/);
+
+  const handoutFixture = { name: "Fixture", contact_methods: [
+    { type: "phone", value: "306-333-4444", source_label: "SHA social-worker handout" },
+    { type: "phone", value: "306-555-6666", source_label: "SHA social-worker handout" },
+    { type: "email", value: "admissions@example.org", source_label: "Facility site" },
+  ] };
+  const card = collapsed(handoutFixture);
+  assert.deepEqual(calls(card), [
+    ["SHA social-worker handout — call 306-333-4444", "tel:3063334444"],
+    ["SHA social-worker handout — call 306-555-6666", "tel:3065556666"],
+  ]);
+  assert.match(card, /mailto:admissions@example\.org/);
+  const emailOnly = collapsed({ name: "Legacy fallback", phone: "306-777-8888",
+    field_notes: [{ field: "phone", text: "Facility phone attribution remains in Sources.", source_urls: [] }],
+    contact_methods: [{ type: "email", value: "admissions@example.org", source_label: "Facility site" }] });
+  assert.deepEqual(calls(emailOnly), [["Call 306-777-8888", "tel:3067778888"]]);
+  assert.match(emailOnly, /Facility site — email admissions@example\.org/);
 });
 
 test("College Park II attributes its first memory-care mention and scopes capacity", () => {

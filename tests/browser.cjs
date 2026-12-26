@@ -84,8 +84,15 @@ async function actual(page) {
   assert.match(queen, /select apartments.*estimated wait.*join are unknown.*Approx. cost:.*exclude care and medication-management/);
   for (const amount of ["$2,945/month", "$5,495/month"]) assert.equal(queen.split(amount).length, 2);
   assert.equal(await page.locator("#card-private-queen-victoria-estates .availability-citation a").count(), 2);
-  assert.match(text("Helping Hands"), /different phone numbers.*May offer supervision.*Described by the operator.*May offer meals.*operator’s site.*individual or a couple.*not independently confirmed/);
+  assert.match(text("Helping Hands"), /Saskatchewan registry — call 306-501-3936.*Helping Hands operator site — call 306-545-7733.*May offer supervision.*Described by the operator.*May offer meals.*operator’s site.*individual or a couple.*not independently confirmed/);
   assert.doesNotMatch(text("Helping Hands"), /Reported [A-Z]/);
+  const helpingCard = page.locator("#card-sk-pch-9237");
+  assert.equal(await helpingCard.locator('a[href="tel:3065013936"]').count(), 1);
+  assert.equal(await helpingCard.locator('a[href="tel:3065457733"]').count(), 1);
+  const riseCard = page.locator("#card-sk-pch-9233");
+  assert.equal(await riseCard.locator('a[href="tel:+16395712700"]').count(), 1);
+  assert.equal(await riseCard.locator('a[href="tel:3065593290"]').count(), 1);
+  assert.equal(await riseCard.locator('a[href="mailto:info@riseagainsl.com"]').count(), 1);
   assert.match(text("Parkside"), /4520 Rae Street.*4540 Rae Street/);
   assert.match(text("William Booth"), /51 long-term-care beds.*53/);
   const pioneer = data.facilities.find(item => item.id === "sha-regina-pioneer-village");
