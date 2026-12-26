@@ -60,8 +60,7 @@ def run_browser_smoke(env: dict[str, str]) -> bool:
             return False
         browser_env = env.copy()
         browser_env["CAREMAP_BROWSER_ORIGIN"] = f"http://127.0.0.1:{port}/"
-        browser_env["CAREMAP_MAP_FALLBACK_ONLY"] = "1"
-        return run("Chromium directory interaction smoke test (map fallback)",
+        return run("Chromium directory interaction smoke test",
                    ["node", "tests/browser.cjs"], env=browser_env)
     finally:
         if server.poll() is None:
