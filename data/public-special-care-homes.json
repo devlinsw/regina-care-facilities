@@ -282,7 +282,10 @@
       "province": "SK",
       "retrieved_on": "2026-11-25",
       "admission_pathway": "Long-term-care admissions are handled by SWADD; the facility says SHA completes eligibility assessment and arranges approval and placement.",
-      "admission_contact": "System Wide Admission Discharge Department (SWADD): 306-766-7200",
+      "admission_contact": {
+        "label": "SHA System Wide Admission & Discharge Department (SWADD) general information",
+        "phone": "306-766-7200"
+      },
       "source_refs": [
         {
           "url": "https://santamariaregina.ca/admissions",
@@ -501,6 +504,10 @@
       "province": "SK",
       "retrieved_on": "2026-11-25",
       "memory_dementia_note": "Not stated in the cited facility page; unknown, not a negative capability claim.",
+      "admission_contact": {
+        "label": "SHA System Wide Admission & Discharge Department (SWADD) admissions information",
+        "phone": "306-766-7200"
+      },
       "source_refs": [
         {
           "url": "https://www.saskhealthauthority.ca/facilities-locations/william-booth-special-care-home",
@@ -525,6 +532,13 @@
           "evidence_excerpt": "Admissions are handled by the System Wide Admission Discharge Department (SWADD).",
           "source_type": "official_facility_or_operator",
           "supports": "Operator admissions page."
+        },
+        {
+          "url": "https://williamboothregina.ca/admissions/",
+          "retrieved_on": "2026-12-26",
+          "evidence_excerpt": "Contact the SWADD general information number at (306) 766-7200 if you require more information on gaining admission to any of our programs.",
+          "source_type": "official_facility_or_operator",
+          "supports": "Admissions information telephone number on the William Booth admissions page."
         }
       ],
       "field_notes": [
