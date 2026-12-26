@@ -6,10 +6,18 @@ const path = require("node:path");
 const data = require("../site/facilities.json");
 const origin = process.env.CAREMAP_BROWSER_ORIGIN || "http://127.0.0.1:18765/";
 const errors = [];
+let sessionOrder = [];
 
-async function open(browser, timezoneId, width, map) {
+async function open(browser, timezoneId, width, map, randomSeed) {
   const page = await browser.newPage({timezoneId, viewport: {width, height: 900}, reducedMotion: "reduce"});
   page.setDefaultTimeout(6000);
+  await page.addInitScript(seed => {
+    let state = seed;
+    Math.random = () => {
+      state = state * 48271 % 2147483647;
+      return state / 2147483647;
+    };
+  }, randomSeed);
   page.on("pageerror", error => errors.push(error.message));
   await page.route("**/*", route => {
     const url = route.request().url();
@@ -38,7 +46,9 @@ async function cards(page, expected, date = "Updated November 25, 2026") {
     closed: node.lastElementChild.previousElementSibling.matches("details:not([open])"),
     text: node.innerText
   })));
-  assert.deepEqual(rows.map(row => row.id), expected.map(item => item.id));
+  const expectedIds = new Set(expected.map(item => item.id));
+  const expectedOrder = sessionOrder.filter(id => expectedIds.has(id));
+  assert.deepEqual(rows.map(row => row.id), expectedOrder);
   for (const row of rows) {
     assert.equal(row.bottom, date);
     assert.equal(row.dates, 1);
@@ -57,6 +67,7 @@ async function cards(page, expected, date = "Updated November 25, 2026") {
 }
 
 async function actual(page) {
+  assert.match(await page.locator(".listing-panel header").innerText(), /randomized order.*does not indicate ranking or suitability/i);
   const text = await cards(page, data.facilities);
   assert.match(text("Albert Park"), /Call .*Published capacity/);
   assert.doesNotMatch(text("Albert Park"), /cost|May offer|vacancy/i);
@@ -205,7 +216,25 @@ async function run() {
       ? [["Pacific/Kiritimati", 375, false]]
       : [["America/Regina", 1440, true], ["Pacific/Kiritimati", 375, false]];
     for (const [zone, width, map] of cases) {
-      const page = await open(browser, zone, width, map);
+      const page = await open(browser, zone, width, map, 12345);
+      sessionOrder = await page.locator(".facility-card").evaluateAll(nodes => nodes.map(node => node.dataset.id));
+      assert.equal(sessionOrder.length, data.facilities.length, "shuffle keeps every listing");
+      assert.equal(new Set(sessionOrder).size, data.facilities.length, "shuffle does not duplicate listings");
+      assert.deepEqual([...sessionOrder].sort(), data.facilities.map(item => item.id).sort(), "shuffle keeps the exact listing set");
+      assert.notDeepEqual(sessionOrder, data.facilities.map(item => item.id), "default order is randomized");
+      const freshPage = await open(browser, zone, width, map, 98765);
+      const freshOrder = await freshPage.locator(".facility-card").evaluateAll(nodes => nodes.map(node => node.dataset.id));
+      assert.deepEqual([...freshOrder].sort(), data.facilities.map(item => item.id).sort(), "fresh load keeps the exact listing set");
+      assert.notDeepEqual(freshOrder, sessionOrder, "a fresh page load gets a new randomized order");
+      if (map) {
+        await freshPage.locator("#map-status").waitFor({state: "visible"});
+        await freshPage.locator("#search").fill("Albert Park");
+        await freshPage.locator(".map-marker").click();
+        await freshPage.locator(".popup-link").click();
+        assert(await freshPage.locator("#card-" + data.facilities.find(item => item.name.includes("Albert Park")).id + " h3")
+          .evaluate(node => node === document.activeElement));
+      }
+      await freshPage.close();
       await actual(page);
       if (map) {
         await page.locator("#search").fill("Albert Park");

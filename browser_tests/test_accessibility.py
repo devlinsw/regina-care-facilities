@@ -43,7 +43,7 @@ class Journey(unittest.TestCase):
         cls.addClassCleanup(cls.browser.close)
 
     @contextmanager
-    def visit(self, size=SIZES[0], fail=None, delay=None, motion="reduce"):
+    def visit(self, size=SIZES[0], fail=None, delay=None, motion="reduce", random_seed=1729):
         context = self.browser.new_context(viewport=dict(zip(("width", "height"), size)),
                                            has_touch=size[0] <= 667, reduced_motion=motion)
         errors = []
@@ -76,12 +76,17 @@ class Journey(unittest.TestCase):
             route.abort()
 
         context.route("**/*", serve)
-        p.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
+        p.add_init_script(f"""let randomState = {random_seed};
+        Math.random = () => {{
+          randomState = randomState * 48271 % 2147483647;
+          return randomState / 2147483647;
+        }};
+        document.addEventListener('DOMContentLoaded', () => {{
           window.updates = [];
           document.querySelectorAll('[role=status]').forEach(el =>
             new MutationObserver(() => updates.push([el.id,el.textContent]))
-              .observe(el,{childList:true,subtree:true,characterData:true}));
-        })""")
+              .observe(el,{{childList:true,subtree:true,characterData:true}}));
+        }})""")
         try:
             p.goto(self.url + (ADMISSION if delay == "facilities.json" else ""), wait_until="domcontentloaded")
             if delay:
@@ -109,6 +114,7 @@ class Journey(unittest.TestCase):
             else:
                 expect(p.locator("#map-status")).to_have_text("Map ready")
                 expect(p.locator(".map-marker, .marker-cluster").first).to_be_visible()
+            p._caremap_session_order = p.locator(".facility-card").evaluate_all("els=>els.map(e=>e.dataset.id)")
             yield p
             self.assertEqual(errors, [])
         except Exception:
@@ -125,8 +131,12 @@ class Journey(unittest.TestCase):
         total = {0: "No matching care options", 1: "1 care option"}.get(n, f"{n} care options")
         tail = "has a map pin" if n == 1 else "have map pins"
         expect(p.locator("#result-count")).to_have_text(f"{total}. {pins} of {n} {tail}.")
-        self.assertEqual(p.locator(".facility-card").evaluate_all("els=>els.map(e=>e.dataset.id)"),
-                         [r["id"] for r in rows])
+        expected_ids = {r["id"] for r in rows}
+        actual_ids = p.locator(".facility-card").evaluate_all("els=>els.map(e=>e.dataset.id)")
+        self.assertEqual(len(actual_ids), len(expected_ids))
+        self.assertEqual(set(actual_ids), expected_ids)
+        expected_order = [item_id for item_id in p._caremap_session_order if item_id in expected_ids]
+        self.assertEqual(actual_ids, expected_order)
 
     def focused(self, p, selector):
         node = p.locator(selector).first
@@ -315,8 +325,10 @@ class Journey(unittest.TestCase):
             self.results(p, [r for r in ALL if "Victoria Park" in r["name"]])
 
     def test_map(self):
-        for size, motion in [(SIZES[0], "reduce"), (SIZES[1], "reduce"), (SIZES[0], "no-preference")]:
-            with self.subTest(size=size, motion=motion), self.visit(size, motion=motion) as p:
+        cases = [(SIZES[0], "reduce", 31415), (SIZES[0], "reduce", 27182),
+                 (SIZES[1], "reduce", 31415), (SIZES[0], "no-preference", 31415)]
+        for size, motion, seed in cases:
+            with self.subTest(size=size, motion=motion, seed=seed), self.visit(size, motion=motion, random_seed=seed) as p:
                 area = p.get_by_role("group", name="Interactive map of care locations")
                 expect(area).to_have_accessible_description(re.compile("arrow"))
                 if motion == "reduce":
