@@ -10,7 +10,6 @@ import argparse
 import hashlib
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -43,6 +42,37 @@ def verify_browser_assets() -> bool:
     return not missing and not mismatched
 
 
+def run_browser_smoke(env: dict[str, str]) -> bool:
+    """Serve the actual site on an ephemeral loopback port for browser checks."""
+    server_code = (
+        "from functools import partial; from http.server import "
+        "SimpleHTTPRequestHandler,ThreadingHTTPServer; "
+        f"s=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory={str(ROOT / 'site')!r})); "
+        "print(s.server_port,flush=True); s.serve_forever()"
+    )
+    server = subprocess.Popen([sys.executable, "-c", server_code], cwd=ROOT,
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    try:
+        assert server.stdout is not None
+        port = server.stdout.readline().strip()
+        if not port.isdigit():
+            print("BLOCKED: could not start the loopback site server", flush=True)
+            return False
+        browser_env = env.copy()
+        browser_env["CAREMAP_BROWSER_ORIGIN"] = f"http://127.0.0.1:{port}/"
+        browser_env["CAREMAP_MAP_FALLBACK_ONLY"] = "1"
+        return run("Chromium directory interaction smoke test (map fallback)",
+                   ["node", "tests/browser.cjs"], env=browser_env)
+    finally:
+        if server.poll() is None:
+            server.terminate()
+            try:
+                server.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                server.kill()
+                server.wait()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-only", action="store_true",
@@ -69,9 +99,7 @@ def main() -> int:
             success = False
         success = run("offline browser accessibility suite",
                       [sys.executable, "-B", "-m", "unittest", "discover", "-s", "browser_tests", "-v"]) and success
-        browser_env["CAREMAP_MAP_FALLBACK_ONLY"] = "1"
-        success = run("Chromium directory interaction smoke test (map fallback)",
-                      ["node", "tests/browser.cjs"], env=browser_env) and success
+        success = run_browser_smoke(browser_env) and success
     print("\nRELEASE CHECKS: " + ("PASS" if success else "FAIL / BLOCKED"), flush=True)
     return 0 if success else 1
 
