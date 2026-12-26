@@ -11,7 +11,7 @@ Tested the combined tree of current `main` (`6ba65e3a44480f1f49aa46c42c1874bfda9
 
 The initial browser run on the same page exposed four failing subcases (two stale copy assertions at desktop and phone widths). The current page's source disclosure uses “Sources (N) for [facility]” and empty results say “Clear filters or try a broader search.” Both were already present before PRs #64 and #65; assertions were aligned without removing keyboard, source, status or content checks. Added a browser regression verifying the visible disabled feedback invite, no mailto or focusable placeholder, normal mobile footer flow and no horizontal overflow at 1280, 390 and 320 CSS px. Python browser suite now honors the same optional `CHROMIUM_PATH` as the Node suite.
 
-Map/list synchronization, search/filter/reset, keyboard navigation, source details, touch emulation, delayed/failure recovery and responsive reflow passed on the local copy. Real device, screen reader audio, live external map tiles and deployed-site parity remain unverified. The still-open owner decisions in P0 #1, #2 and #6 and deployed parity for #8 are not resolved by this test run. This record supersedes the blocked browser status directly below.
+Map/list synchronization, search/filter/reset, keyboard navigation, source details, touch emulation, delayed/failure recovery and responsive reflow passed on the local copy. Real device, screen reader audio, live external map tiles and deployed-site parity remain unverified. The still-open owner decisions in P0 #1 and #6 and deployed parity for #8 are not resolved by this test run. This record supersedes the blocked browser status directly below.
 
 ---
 
@@ -33,7 +33,7 @@ The runner starts and stops its own ephemeral loopback server for the JavaScript
 
 Existing local checks exercise data/source references, required fields and dates, qualifier and note preservation, approximate-cost formatting, availability citations, duplicate dispositions, resource counts, card source details, search, filters, clear/reset and navigation. Browser execution is still required to verify those rendered journeys and map/list synchronization as a release run.
 
-P0 #1, #2 and #6 remain open and are not guessed by these checks: the handout-specific authority/exception values, service-category color treatment, and field-level contact precedence need owner-approved source facts or behavior. P0 #3, #4, #5 and #7 have existing local regressions for their customer copy and preservation rules. P0 #8's repository resource and conditional waitlist citation are checked locally; deployed-site parity remains unverified.
+P0 #1 and #6 remain open and are not guessed by these checks: the handout-specific authority/exception values and field-level contact precedence need owner-approved source facts or behavior. P0 #2's restrained service-category labels are tested against existing source-backed card data; the original handout and its rows were not available for this run. P0 #3, #4, #5 and #7 have existing local regressions for their customer copy and preservation rules. P0 #8's repository resource and conditional waitlist citation are checked locally; deployed-site parity remains unverified.
 
 ---
 
@@ -78,7 +78,7 @@ Run on December 14, 2026 with Python 3.13.7 and headless Chromium 153.0.8010.12.
 | Issue | Local disposition |
 | --- | --- |
 | #1 | The SHA handout is absent. Its rows and field values remain unverified. |
-| #2 | The browser verified positive capability labels and unknown capability wording. The handout service presentation is absent. |
+| #2 | Memory, palliative, mobility / physical, and other service mentions keep their existing wording and qualifiers with matching restrained color and visible category text. Memory and palliative filter colors match their card categories; administrative notes stay unbadged. The original handout rows were unavailable and were not tested. |
 | #3 | Existing displayed capability and unknown wording was exercised. The owner-specified handout wording is absent. |
 | #4 | Exact published cost strings survived normalization and rendering, including the Williston range and Queen Victoria's multiple amounts and exclusions. The requested approximate-cost labels for single amounts and ranges and the page-level cost caveat are absent. The current UI uses “Price published” and can show card-level confirmation wording. |
 | #5 | The tests compare local notes, registry attributes, published addresses and source excerpts verbatim and exercise a synthetic note containing `?`. The handout's original notes and literal question marks remain unavailable. |

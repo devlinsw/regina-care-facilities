@@ -78,7 +78,8 @@
     .filter-chip[data-type="private"][aria-pressed="true"] { background: var(--teal-soft); color: #0c6d67; }
     .filter-chip[data-type="unclear"][aria-pressed="true"] { background: var(--violet-soft); color: #5b478e; }
     .filter-chip[data-type="community"][aria-pressed="true"] { background: var(--coral-soft); color: #a64e3b; }
-    .filter-chip[data-feature="memory"][aria-pressed="true"], .filter-chip[data-feature="palliative"][aria-pressed="true"] { background: #e8eefb; color: #405c9a; }
+    .filter-chip[data-feature="memory"][aria-pressed="true"] { background: #e8eefb; color: #405c9a; }
+    .filter-chip[data-feature="palliative"][aria-pressed="true"] { background: #fff0eb; color: #8b3f30; }
     .filter-chip .checkmark { width: 1em; text-align: center; visibility: hidden; }
     .filter-chip[aria-pressed="true"] .checkmark { visibility: visible; }
     .chip-count { min-width: 19px; height: 19px; display: inline-grid; place-items: center; padding-inline: 4px; border-radius: 999px; color: #536579; background: #eef2f6; font-size: 10px; font-weight: 800; }
@@ -134,6 +135,13 @@
     .mini-badge.memory { color: #4e5c92; background: #eef0fb; }
     .mini-badge.palliative { color: #a35341; background: #fff0eb; }
     .mini-badge.approx { color: #536579; background: #f1f3f5; }
+    .service-label { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; max-width: 100%; margin: 2px 0; padding: 3px 7px; border: 1px solid transparent; border-radius: 7px; line-height: 1.45; vertical-align: top; }
+    .service-label > span:last-child { min-width: 0; }
+    .service-label__category { flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+    .service-label--memory { color: #405c9a; background: #e8eefb; border-color: #cfd9f0; }
+    .service-label--palliative { color: #8b3f30; background: #fff0eb; border-color: #f0d1c8; }
+    .service-label--mobility { color: #175c4a; background: #e8f5ee; border-color: #c9e4d5; }
+    .service-label--other { color: #364a60; background: #eef3f6; border-color: #d5e0e7; }
     .card-update { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
     .card-summary { margin: 10px 0 0; color: #52667a; font-size: 12px; line-height: 1.48; }
     .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
@@ -608,8 +616,21 @@
           const context = negative.test(phrase) || administrative.test(phrase) ||
             (!item.service_display && /^(?:operator|secondary directory|residence features|call|ask|see|check|please)\b/i.test(phrase));
           const note = entry.note ? ` ${summaryText(entry.note)}` : "";
-          return [`<strong>${context ? "Service note:" : "May offer"}</strong> ${summaryText(phrase)}${note}`];
+          const content = `<strong>${context ? "Service note:" : "May offer"}</strong> ${summaryText(phrase)}${note}`;
+          return [context && !serviceCategory(phrase) ? content : serviceLabel(phrase, content)];
         });
+      };
+      const serviceCategory = (phrase) => {
+        const value = String(phrase || "");
+        return /\b(memory|dementia|alzheimer)\b/i.test(value) ? "memory"
+          : /\b(palliative|end[- ]of[- ]life|hospice)\b/i.test(value) ? "palliative"
+          : /\b(mobility|mechanical[- ]lift|transfers?|physiotherap(?:y|ist)|physical therap(?:y|ist))\b/i.test(value) ? "mobility"
+          : null;
+      };
+      const serviceLabel = (phrase, content) => {
+        const category = serviceCategory(phrase) || "other";
+        const cues = { memory: "Memory", palliative: "Palliative", mobility: "Mobility / physical", other: "Other service" };
+        return `<span class="service-label service-label--${category}"><span class="service-label__category">${cues[category]}</span><span>${content}</span></span>`;
       };
       const availabilityCitation = (source) => {
         const name = escapeHtml(publicText(source?.name || source?.source_name) || "Source unknown");
@@ -695,7 +716,7 @@
         const support = (label, evidence) => {
           if (!evidence || /^(unknown|n\/a|[?—-]+)$/i.test(evidence)) return "";
           const prefix = /^(?:no|not|cannot|unknown|unclear)\b|\b(?:does\s+not|doesn’t|doesn't)\s+(?:offer|provide|accept|admit|support|allow|include|have|serve)\b|\b(?:without|unable)\b/i.test(evidence) ? "Service note:" : `May offer ${label}.`;
-          return `<strong>${prefix}</strong> ${evidence}`;
+          return serviceLabel(`${label} ${evidence}`, `<strong>${prefix}</strong> ${evidence}`);
         };
         const summary = paragraph([
           careNote && `<strong>Care options:</strong> ${careNote}`,
