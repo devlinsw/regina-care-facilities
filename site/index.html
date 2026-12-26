@@ -664,11 +664,14 @@
       const sourceLabel = (source) => {
         const sourceType = (source.source_type || "").toLowerCase();
         if (sourceType.includes("secondary")) return "Secondary source";
-        if (sourceType.includes("registry")) return "Government registry";
-        if (sourceType === "official_or_unspecified") return "Published information";
-        if (sourceType.includes("government")) return "Government source";
-        if (sourceType.includes("official")) return "Official source";
-        return "Source record";
+        if (sourceType === "sha_social_worker_handout") return "SHA social-worker handout";
+        if (sourceType === "sha_facility_page") return "SHA facility page";
+        if (sourceType === "government_guidance") return "Government guidance";
+        if (sourceType === "government_inspection_listing") return "Government inspection listing";
+        if (sourceType === "official_registry" || sourceType === "government_registry") return "Government registry";
+        if (sourceType === "government") return "Government source";
+        if (sourceType === "official_facility_or_operator") return "Facility or operator source";
+        return "Source type unknown";
       };
       const sourceDetails = item => {
         const sources = item.sources || [];

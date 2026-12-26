@@ -12,7 +12,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_site_data import build_snapshot, resolve_contact_methods
+from build_site_data import build_snapshot, normalize_evidence, resolve_contact_methods
 from validate_site_data import ADMISSION_ID, RESOURCE_IDS, validate_against_inputs, validate_snapshot
 
 PCH = "licensed-personal-care-homes.json"
@@ -264,6 +264,50 @@ class CareMapRegressions(unittest.TestCase):
                         self.write(NAV, document)
                         with self.assertRaisesRegex(SystemExit, f"{field} missing for {row['id']}"):
                             build_snapshot(self.data)
+
+    def test_source_provenance_is_classified_and_missing_types_stay_unknown(self):
+        source_types = [source.get("source_type") for item in self.snapshot["facilities"]
+                        for source in item["sources"]]
+        self.assertNotIn("official_or_unspecified", source_types)
+        self.assertEqual(source_types.count("sha_facility_page"), 10)
+        self.assertEqual(source_types.count("government_guidance"), 7)
+        self.assertEqual(source_types.count("government_inspection_listing"), 2)
+        self.assertEqual(source_types.count("official_facility_or_operator"), 61)
+        facilities = by_id(self.snapshot["facilities"])
+        sha_sources = [source for item in facilities.values() for source in item["sources"]
+                       if source.get("source_type") == "sha_facility_page"]
+        operator_sources = [source for identifier in (
+            "quappelle-house", "santa-maria-senior-citizens-home", "regina-wascana-grace-hospice")
+            for source in facilities[identifier]["sources"]
+            if source.get("source_type") == "official_facility_or_operator"]
+        self.assertEqual(len(sha_sources), 10)
+        self.assertEqual(len(operator_sources), 10)
+
+        document = read(self.data / PUBLIC)
+        quappelle = by_id(document["facilities"])["quappelle-house"]
+        quappelle["source_refs"][0].pop("source_type")
+        self.write(PUBLIC, document)
+        snapshot = build_snapshot(self.data)
+        source = by_id(snapshot["facilities"])["quappelle-house"]["sources"][0]
+        self.assertEqual(source["source_type"], "unknown")
+        validate_snapshot(snapshot)
+
+        ambiguous = copy.deepcopy(self.snapshot)
+        by_id(ambiguous["facilities"])["quappelle-house"]["sources"][0]["source_type"] = "official_or_unspecified"
+        with self.assertRaisesRegex(SystemExit, "source type must be explicit and supported"):
+            validate_snapshot(ambiguous)
+
+    def test_explicit_handout_type_is_not_rewritten_as_registry(self):
+        source = {
+            "url": "https://example.org/sha-handout.pdf",
+            "retrieved_on": "2026-11-25",
+            "evidence_excerpt": "Example excerpt from an explicitly identified handout.",
+            "source_name": "SHA social-worker handout",
+            "source_type": "sha_social_worker_handout",
+        }
+        normalized = normalize_evidence({"id": "test", "sources": [source]}, "pch")["sources"][0]
+        self.assertEqual(normalized["source_type"], "sha_social_worker_handout")
+        self.assertEqual(normalized["name"], "SHA social-worker handout")
 
     def test_registry_inspection_and_merged_display(self):
         document = read(self.data / PCH)

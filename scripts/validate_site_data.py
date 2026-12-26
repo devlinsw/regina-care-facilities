@@ -12,6 +12,11 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "site" / "facilities.json"
 CATEGORIES = {"private", "public", "unclear", "community"}
+SOURCE_TYPES = {
+    "official_registry", "government_registry", "government", "government_guidance",
+    "government_inspection_listing", "sha_facility_page", "sha_social_worker_handout",
+    "official_facility_or_operator", "secondary_local_guide", "secondary_directory", "unknown",
+}
 ADMISSION_ID = "saskatchewan-special-care-home-admission"
 RESOURCE_IDS = {ADMISSION_ID, "regina-palliative-home-care-team", "pasqua-hospital-palliative-care-unit"}
 
@@ -72,6 +77,10 @@ def validate_sources(sources, record_id, *, output=False):
         require(https_url(source.get("url")), f"{context} URL must be absolute HTTPS")
         require(calendar_day(source.get("retrieved_on")), f"{context} retrieval date missing or invalid")
         require(nonblank(source.get("evidence_excerpt")), f"{context} excerpt missing")
+        source_type = source.get("source_type")
+        if output or source_type is not None:
+            require(nonblank(source_type) and source_type in SOURCE_TYPES,
+                    f"{context} source type must be explicit and supported")
         if "id" in source:
             source_id = source["id"]
             require(nonblank(source_id) and source_id not in ids, f"invalid or duplicate source ID {source_id!r} for {record_id}")
