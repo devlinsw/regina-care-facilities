@@ -712,17 +712,27 @@
         const mapLink = pinned ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer"${mapLabel}>Open map ↗</a>` : "";
         const phone = phoneActions(item.phone, item.name,
           publicSpecialCareHome ? "Facility enquiries — call" : "Call");
+        const sourceContacts = Array.isArray(item.contact_methods) ? item.contact_methods : null;
+        const sourcePhones = sourceContacts?.some(method => method.type === "phone");
+        const contactActions = sourceContacts
+          ? `${sourceContacts.map(method => {
+            const source = `${summaryText(method.source_label)} — `;
+            if (method.type === "phone") return phoneActions(method.value, item.name, `${source}call`);
+            if (method.type === "email") return `<a href="mailto:${encodeURIComponent(method.value).replace(/%40/g, "@")}">${escapeHtml(source)}email ${escapeHtml(method.value)}<span class="sr-only"> for ${escapeHtml(item.name)}</span></a>`;
+            return "";
+          }).join("")}${sourcePhones ? "" : phone}`
+          : phone;
         const admissionPhone = item.admission_contact?.phone
           ? phoneActions(item.admission_contact.phone, item.name, `${item.admission_contact.label} — call`)
           : "";
-        const actionLinks = `${admissionPhone}${phone}${mapLink}`;
+        const actionLinks = `${admissionPhone}${contactActions}${mapLink}`;
         return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}">
           <div class="card-topline"><h3 tabindex="-1">${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>
           ${paragraph([operator && `<strong>Operator / status:</strong> ${operator}`])}
           ${address}${paragraph([notes("address")])}${pin}
           ${admissionGuidance}
           ${actionLinks ? `<div class="card-actions">${actionLinks}</div>` : ""}
-          ${paragraph([notes("phone")])}
+          ${paragraph([!sourcePhones && notes("phone")])}
           ${summary}${costs}${renderAvailability(item, reports)}
           ${sourceDetails(item)}
           <p class="card-summary card-update">${updateDate()}</p>

@@ -136,6 +136,32 @@ def validate_navigation(resource):
 
 def validate_display(row, sources):
     identifier = row["id"]
+    if "contact_fields" in row:
+        fields = row["contact_fields"]
+        require(isinstance(fields, dict), f"contact_fields must be an object for {identifier}")
+        source_ids = {source.get("id") for source in sources if source.get("id")}
+        for field in ("phone", "email"):
+            entries = fields.get(field, [])
+            require(isinstance(entries, list), f"contact_fields.{field} must be a list for {identifier}")
+            for entry in entries:
+                require(isinstance(entry, dict) and nonblank(entry.get("value")),
+                        f"contact_fields.{field} has an invalid value for {identifier}")
+                require(entry.get("source_ref") in source_ids,
+                        f"contact_fields.{field} has an unresolved source_ref for {identifier}")
+                source = next(source for source in sources if source.get("id") == entry["source_ref"])
+                excerpt = source.get("evidence_excerpt", "")
+                if field == "phone":
+                    digits = re.sub(r"\D", "", entry["value"])
+                    evidence_digits = re.sub(r"\D", "", excerpt)
+                    if len(digits) == 11 and digits.startswith("1"):
+                        digits = digits[1:]
+                    require(digits and digits in evidence_digits,
+                            f"contact_fields.phone value lacks matching source evidence for {identifier}")
+                if field == "email":
+                    require(re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", entry["value"]),
+                            f"contact_fields.email has an invalid address for {identifier}")
+                    require(entry["value"].casefold() in excerpt.casefold(),
+                            f"contact_fields.email value lacks matching source evidence for {identifier}")
     for container in (row, row.get("registry", {})):
         if "inspection_on" in container:
             require(calendar_day(container["inspection_on"]), f"invalid inspection_on for {identifier}")
@@ -241,6 +267,27 @@ def validate_snapshot(data):
         sources = item.get("sources")
         source_ids = validate_sources(sources, record_id, output=True)
         source_count += len(sources)
+        methods = item.get("contact_methods", [])
+        require(isinstance(methods, list), f"contact_methods must be a list for {record_id}")
+        for method in methods:
+            require(isinstance(method, dict) and method.get("type") in ("phone", "email") and
+                    nonblank(method.get("value")) and nonblank(method.get("source_label")),
+                    f"invalid contact method for {record_id}")
+            require(method.get("source_ref") in source_ids,
+                    f"contact method has an unresolved source_ref for {record_id}")
+            cited = next(source for source in sources if source.get("id") == method["source_ref"])
+            excerpt = cited.get("evidence_excerpt", "")
+            value = method["value"]
+            if method["type"] == "phone":
+                digits = re.sub(r"\D", "", value)
+                if len(digits) == 11 and digits.startswith("1"):
+                    digits = digits[1:]
+                evidence_digits = re.sub(r"\D", "", excerpt)
+                require(digits and digits in evidence_digits,
+                        f"contact method phone lacks matching source evidence for {record_id}")
+            else:
+                require(value.casefold() in excerpt.casefold(),
+                        f"contact method email lacks matching source evidence for {record_id}")
         validate_admission_contact(item.get("admission_contact"), sources, record_id)
         validate_display(item, sources)
         validate_reports(item.get("availability_reports", []), source_ids, record_id, item.get("price_as_published"))
