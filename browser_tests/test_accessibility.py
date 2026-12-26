@@ -1,6 +1,7 @@
 """Local Chromium journey checks. See README for offline fixtures."""
 import hashlib
 import json
+import os
 import re
 import unittest
 from contextlib import contextmanager
@@ -38,7 +39,7 @@ class Journey(unittest.TestCase):
         cls.url = f"http://127.0.0.1:{server.server_port}/"
         pw = sync_playwright().start()
         cls.addClassCleanup(pw.stop)
-        cls.browser = pw.chromium.launch()
+        cls.browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         cls.addClassCleanup(cls.browser.close)
 
     @contextmanager
@@ -254,7 +255,7 @@ class Journey(unittest.TestCase):
                 expect(p.locator("summary")).to_be_visible()
                 search.fill("zzzzzz")
                 self.results(p, [])
-                expect(p.locator(".empty-state")).to_contain_text("Clear a filter")
+                expect(p.locator(".empty-state")).to_contain_text("Clear filters or try a broader search.")
                 search.fill("Victoria Park")
                 p.locator("#clear-filters").press("Enter")
                 p.wait_for_timeout(450)
@@ -383,7 +384,7 @@ class Journey(unittest.TestCase):
                     expect(directions).to_have_attribute("href", f"https://www.openstreetmap.org/?mlat={coords['lat']}"
                                                          f"&mlon={coords['lon']}#map=17/{coords['lat']}/{coords['lon']}")
                     summary = card.locator("summary")
-                    expect(summary).to_have_accessible_name(f"Evidence & sources ({len(row['sources'])}) for {row['name']}")
+                    expect(summary).to_have_accessible_name(f"Sources ({len(row['sources'])}) for {row['name']}")
                     summary.press("Space")
                     expect(card.locator("details[open]")).to_have_count(1)
                     p.keyboard.press("Tab")
@@ -418,6 +419,22 @@ class Journey(unittest.TestCase):
                         expect(link).to_be_in_viewport()
                 self.assertEqual(p.locator("#footer-links a").evaluate_all("els=>els.map(e=>e.getAttribute('href'))"),
                                  [g["url"] for g in DATA["source_guides"]])
+
+    def test_footer_feedback(self):
+        for size in (SIZES[0], SIZES[1], (320, 640)):
+            with self.subTest(size=size), self.visit(size) as p:
+                footer = p.locator("footer")
+                feedback = footer.locator(".footer-feedback")
+                expect(feedback).to_have_text(
+                    "See something wrong or want to provide feedback? "
+                    "Our contact email will be listed here once it’s available.")
+                feedback.scroll_into_view_if_needed()
+                expect(feedback).to_be_in_viewport()
+                expect(footer.locator('a[href^="mailto:"]')).to_have_count(0)
+                expect(feedback.locator("a, button, [tabindex]")).to_have_count(0)
+                if size[0] < 920:
+                    expect(footer.locator(".footer-row")).to_have_css("flex-direction", "column")
+                self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
     def test_reflow(self):
         for size in [(320, 640), (667, 375), (1280, 420)]:
