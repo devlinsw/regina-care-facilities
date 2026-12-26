@@ -82,6 +82,20 @@ def validate_sources(sources, record_id, *, output=False):
     return ids
 
 
+def validate_admission_contact(contact, sources, record_id):
+    if contact is None:
+        return
+    require(isinstance(contact, dict), f"admission_contact must be an object for {record_id}")
+    require(nonblank(contact.get("label")), f"admission_contact label missing for {record_id}")
+    phone = contact.get("phone")
+    require(nonblank(phone), f"admission_contact phone missing for {record_id}")
+    digits = re.sub(r"\D", "", phone)
+    require(len(digits) == 10, f"admission_contact phone must be a 10-digit number for {record_id}")
+    require(any(digits in re.sub(r"\D", "", source.get("evidence_excerpt", ""))
+                for source in sources),
+            f"admission_contact phone lacks matching source evidence for {record_id}")
+
+
 def validate_references(refs, source_ids, record_id):
     require(isinstance(refs, list) and bool(refs), f"nonempty source references required for {record_id}")
     seen = set()
@@ -178,6 +192,8 @@ def validate_input(document, filename, collection, kind):
             validate_navigation(record)
         if kind != "navigation":
             require(nonblank(record.get("record_type")), f"{context} record_type missing")
+        if kind == "public":
+            validate_admission_contact(record.get("admission_contact"), record.get("source_refs", []), context)
         if kind == "private":
             validate_care_types(record.get("care_type"), context)
         if kind == "pch":
@@ -225,6 +241,7 @@ def validate_snapshot(data):
         sources = item.get("sources")
         source_ids = validate_sources(sources, record_id, output=True)
         source_count += len(sources)
+        validate_admission_contact(item.get("admission_contact"), sources, record_id)
         validate_display(item, sources)
         validate_reports(item.get("availability_reports", []), source_ids, record_id, item.get("price_as_published"))
         coords = item.get("coordinates")
