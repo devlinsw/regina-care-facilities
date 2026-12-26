@@ -348,6 +348,7 @@
           <header>
             <h3 id="listing-title" tabindex="-1">Care option listings</h3>
             <p id="result-count" role="status" aria-atomic="true">Loading care options…</p>
+            <p class="card-summary">Listings appear in a randomized order each time this page loads. Position does not indicate ranking or suitability.</p>
             <a class="directory-jump" href="#explore-title">Return to directory filters</a>
           </header>
           <div class="facility-list" id="facility-list"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
@@ -735,6 +736,14 @@
         if (state.features.has("palliative") && !item.has_end_of_life_evidence) return false;
         return !state.query || searchIndex.get(item.id).some(value => value.includes(state.query));
       });
+      const shuffleOnce = (items) => {
+        const shuffled = [...items];
+        for (let index = shuffled.length - 1; index > 0; index--) {
+          const swapIndex = Math.floor(Math.random() * (index + 1));
+          [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+        }
+        return shuffled;
+      };
       const updateFilterCounts = () => {
         const counts = { public: 0, private: 0, unclear: 0, community: 0, memory: 0, palliative: 0 };
         for (const item of state.all) {
@@ -968,7 +977,7 @@
           const response = await fetch("./facilities.json", { cache: "no-cache" });
           if (!response.ok) throw new Error(`Directory data returned ${response.status}`);
           const data = await response.json();
-          state.all = data.facilities || [];
+          state.all = shuffleOnce(data.facilities || []);
           for (const item of state.all) searchIndex.set(item.id, searchTerms(item));
           state.updatedOn = data.retrieved_on;
           $("#snapshot-label").innerHTML = updateDate();

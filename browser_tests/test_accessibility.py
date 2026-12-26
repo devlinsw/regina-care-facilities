@@ -109,6 +109,7 @@ class Journey(unittest.TestCase):
             else:
                 expect(p.locator("#map-status")).to_have_text("Map ready")
                 expect(p.locator(".map-marker, .marker-cluster").first).to_be_visible()
+            p._caremap_session_order = p.locator(".facility-card").evaluate_all("els=>els.map(e=>e.dataset.id)")
             yield p
             self.assertEqual(errors, [])
         except Exception:
@@ -125,8 +126,12 @@ class Journey(unittest.TestCase):
         total = {0: "No matching care options", 1: "1 care option"}.get(n, f"{n} care options")
         tail = "has a map pin" if n == 1 else "have map pins"
         expect(p.locator("#result-count")).to_have_text(f"{total}. {pins} of {n} {tail}.")
-        self.assertEqual(p.locator(".facility-card").evaluate_all("els=>els.map(e=>e.dataset.id)"),
-                         [r["id"] for r in rows])
+        expected_ids = {r["id"] for r in rows}
+        actual_ids = p.locator(".facility-card").evaluate_all("els=>els.map(e=>e.dataset.id)")
+        self.assertEqual(len(actual_ids), len(expected_ids))
+        self.assertEqual(set(actual_ids), expected_ids)
+        expected_order = [item_id for item_id in p._caremap_session_order if item_id in expected_ids]
+        self.assertEqual(actual_ids, expected_order)
 
     def focused(self, p, selector):
         node = p.locator(selector).first
