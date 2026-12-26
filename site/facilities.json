@@ -711,10 +711,24 @@
       },
       "field_notes": [
         {
-          "field": "memory",
-          "text": "The operator lists memory care. Eligibility for Alzheimer’s or dementia care is unspecified.",
+          "field": "care",
+          "text": "All Seniors Care advertises assisted living, memory care and convalescent care.",
           "source_urls": [
             "https://www.allseniorscare.com/retirement-residences/college-park-ii-retirement-residence/"
+          ]
+        },
+        {
+          "field": "memory",
+          "text": "Not specified: The operator page does not say which Alzheimer’s or dementia-related needs it can support. Ask whether a suitable room is available.",
+          "source_urls": [
+            "https://www.allseniorscare.com/retirement-residences/college-park-ii-retirement-residence/"
+          ]
+        },
+        {
+          "field": "capacity",
+          "text": "The registry lists 58 residents as this home’s overall capacity; it does not identify memory-care capacity.",
+          "source_urls": [
+            "https://personalcarehomes.saskatchewan.ca/PersonalCareHomes/Table?searchText=Regina&pageNumber=2"
           ]
         }
       ]
