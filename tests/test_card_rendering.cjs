@@ -31,6 +31,7 @@ const context = {
 vm.runInNewContext(script.replace("load();", "Object.assign(globalThis, { renderCard, renderResources });"), context);
 const { renderCard, renderResources } = context;
 const williston = facilities.find(item => item.id === "private-the-williston-harbour-landing");
+const collegePark = facilities.find(item => item.id === "sk-pch-8457");
 const collapsed = item => renderCard(item).split("<details")[0];
 const calls = card => Array.from(card.matchAll(/<a href="(tel:[^"]+)">([^<]+)/g), m => [m[2], m[1]]);
 const count = (text, part) => text.split(part).length - 1;
@@ -84,6 +85,38 @@ test("mixed contacts and navigation fax stay separate", () => {
   assert.deepEqual(calls(grid.innerHTML), [["Call 306-766-2918", "tel:3067662918"]]);
   assert.ok(grid.innerHTML.includes(`<span class="sr-only"> for ${resource.name}</span>`));
   assert.match(grid.innerHTML, /Fax: 306-766-7222/);
+});
+
+test("College Park II attributes its first memory-care mention and scopes capacity", () => {
+  const card = collapsed(collegePark);
+  const firstMemory = card.toLowerCase().indexOf("memory care");
+  assert.ok(firstMemory >= 0);
+  assert.match(card.slice(0, firstMemory), /<strong>Care options:<\/strong> All Seniors Care advertises assisted living,/i);
+  assert.match(card, /Service note:<\/strong> Not specified: The operator page does not say which Alzheimer’s or dementia-related needs it can support\. Ask whether a suitable room is available\./);
+  assert.match(card, /Published capacity: 58<br>The registry lists 58 residents as this home’s overall capacity; it does not identify memory-care capacity\./);
+  assert.doesNotMatch(card, /May offer memory support/);
+  assert.match(renderCard(collegePark), /Our secure neighbourhood provides a structured environment/);
+});
+
+test("College Park II missing evidence does not become an affirmative memory-service claim", () => {
+  const item = { ...collegePark, care_types: [], memory_support_evidence: null, has_memory_support_evidence: false,
+    field_notes: collegePark.field_notes.filter(note => note.field === "capacity") };
+  const card = collapsed(item);
+  assert.doesNotMatch(card, /memory care|May offer memory support|Not specified:/i);
+});
+
+test("explicit exclusions stay notes and qualified notes do not regain an offer prefix", () => {
+  const excluded = { ...collegePark, care_types: [], memory_support_evidence: "The operator does not offer memory care.",
+    has_memory_support_evidence: true, field_notes: [] };
+  const excludedCard = collapsed(excluded);
+  assert.match(excludedCard, /Service note:<\/strong> The operator does not offer memory care\./);
+  assert.doesNotMatch(excludedCard, /May offer memory support/);
+
+  const qualified = { ...collegePark, memory_support_evidence: "Memory care is listed; eligibility is unspecified.",
+    has_memory_support_evidence: true, field_notes: collegePark.field_notes.map(note => note.field === "memory"
+      ? { ...note, text: "Memory care is listed; the operator does not specify Alzheimer’s/dementia eligibility." }
+      : note) };
+  assert.match(collapsed(qualified), /May offer memory support\.<\/strong> Memory care is listed; the operator does not specify/);
 });
 
 const warning = "Operator pages disagree on all-inclusive rates.";

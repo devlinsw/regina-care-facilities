@@ -236,6 +236,28 @@ class Journey(unittest.TestCase):
                     expect(search).to_have_value("")
                     expect(p.locator('[aria-pressed=false]')).to_have_count(6)
 
+    def test_college_park_first_memory_care_mention(self):
+        for size in ((1280, 800), (390, 844), (375, 812)):
+            with self.subTest(size=size), self.visit(size) as p:
+                search = p.get_by_role("searchbox", name="Search by name, address, care type, or service")
+                search.fill("College Park II")
+                card = p.locator('[data-id="sk-pch-8457"]')
+                expect(card).to_be_visible()
+                expect(card.locator("details[open]")).to_have_count(0)
+                visible = card.inner_text()
+                first_memory = visible.lower().index("memory care")
+                self.assertIn("All Seniors Care advertises assisted living,", visible[:first_memory])
+                self.assertIn("Service note: Not specified:", visible)
+                self.assertIn("Ask whether a suitable room is available.", visible)
+                self.assertIn("Published capacity: 58", visible)
+                self.assertIn("58 residents as this home’s overall capacity", visible)
+                self.assertNotIn("May offer memory support", visible)
+                self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), size[0])
+
+                p.locator("[data-feature=memory]").click()
+                self.results(p, [r for r in ALL if r["id"] == "sk-pch-8457"])
+                expect(card.locator("details[open]")).to_have_count(0)
+
     def test_feedback(self):
         for size in SIZES:
             with self.subTest(size=size), self.visit(size) as p:
