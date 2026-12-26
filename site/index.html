@@ -324,7 +324,7 @@
       <aside class="caution-band" aria-label="About directory information">
         <p>CareMap is an incomplete directory for general information. It does not recommend placements or track live vacancies. Missing details mean we haven’t confirmed them. Check current services, eligibility, costs and space with the home or care team.</p>
         <p>Costs are approximate. Sources may omit the billing period or what’s included.</p>
-        <p>“Updated” shows the date of the imported directory snapshot.</p>
+        <p>“Updated” shows the directory import date; it is not a source report date.</p>
       </aside>
 
       <div class="results-head">
@@ -512,7 +512,10 @@
         if (!Number.isFinite(day.valueOf()) || !day.getUTCFullYear() || day.toISOString().slice(0, 10) !== date) return "";
         return `<time datetime="${date}">${label ? label + " " : ""}${dateFormat.format(day)}</time>`;
       };
-      const updateDate = () => dateLabel("Updated", state.updatedOn) || "Update date unavailable";
+      const updateDate = () => {
+        const imported = dateLabel("Updated", state.updatedOn);
+        return imported ? `${imported} (directory import)` : "Update date unavailable";
+      };
       const sourceDate = (date) => dateLabel("Source retrieved", date) || "Source date unavailable";
 
       // Raw research annotations stay in the snapshot. Exclude internal passages
@@ -643,13 +646,20 @@
       );
       const renderAvailability = (item, reports) => reports.map(report => {
         const reported = dateLabel("Reported", report.reported_on);
+        const undatedVacancy = report.kind === "vacancy" && !reported;
         const refs = report.source_refs?.length ? report.source_refs : [null];
         const citations = refs.map(ref => availabilityCitation(
           ref ? item.sources?.find(source => source.id === ref) : undefined
         ));
         const price = report.includes_published_price
           ? costLines(item).map(line => `<p>${line}</p>`).join("") : "";
-        return `<div class="availability-report"><p><strong>${summaryText(report.text)}</strong></p>${price}${reported ? `<p>${reported}</p>` : ""}<p>${citations.join("")}</p></div>`;
+        const sourceText = summaryText(report.text);
+        const message = undatedVacancy
+          ? `${sourceText} The source gave no report date. Ask whether a suitable room is available today.`
+          : sourceText;
+        const heading = undatedVacancy ? "Current availability unknown" : message;
+        const detail = undatedVacancy ? `<p>${message}</p>` : "";
+        return `<div class="availability-report"><p><strong>${heading}</strong></p>${detail}${price}${reported ? `<p>${reported}</p>` : ""}<p>${citations.join("")}</p></div>`;
       }).join("");
       const toList = (value) => Array.isArray(value) ? value : (value ? [value] : []);
       const formatCapacity = (value) => {
