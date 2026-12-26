@@ -498,6 +498,19 @@ class Journey(unittest.TestCase):
                 self.contrast(p, "#search", "borderTopColor")
                 self.contrast(p, "#search", "outlineColor")
 
+    def test_service_label_layout_and_contrast(self):
+        for size in SIZES:
+            with self.subTest(size=size), self.visit(size) as p:
+                for feature, category in (("memory", "Memory"), ("palliative", "Palliative")):
+                    p.locator("#clear-filters").click()
+                    p.locator(f"[data-feature={feature}]").click()
+                    cue = p.get_by_text(category, exact=True).first
+                    expect(cue).to_be_visible()
+                    label = cue.locator("..")
+                    self.contrast(p, f".service-label--{feature} .service-label__category")
+                    self.assertTrue(label.evaluate("e => e.scrollWidth <= e.clientWidth + 1"))
+                    self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), size[0])
+
     def target(self, p, selector):
         node = p.locator(selector).first
         node.scroll_into_view_if_needed()

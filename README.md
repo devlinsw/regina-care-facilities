@@ -71,7 +71,7 @@ After reviewing input changes, regenerate with `python3 -B scripts/build_site_da
 The card rendering checks need only Node.js and its built-in test runner:
 
 ```bash
-node --test tests/test_card_rendering.cjs
+node --test tests/test_card_rendering.cjs tests/test_service_labels.cjs
 ```
 
 Serve the production page for a browser walkthrough, following the local setup in [the accessibility audit](ACCESSIBILITY-AUDIT.md).
