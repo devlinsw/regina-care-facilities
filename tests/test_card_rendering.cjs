@@ -49,8 +49,11 @@ test("single numbers keep their spelling and maps follow contacts", () => {
     ["306-564-1210", "3065641210"], ["1-306-559-0160", "13065590160"],
     ["+1 (639) 571-2700", "+16395712700"], ["(306) 564-1210", "3065641210"],
   ]) {
-    const card = collapsed(facilities.find(item => item.phone === phone));
-    assert.deepEqual(calls(card), [[`Call ${phone}`, `tel:${dial}`]]);
+    const item = facilities.find(row => row.phone === phone);
+    const card = collapsed(item);
+    const label = item.category === "public" && item.record_type === "special_care_home"
+      ? "Facility enquiries — call" : "Call";
+    assert.deepEqual(calls(card), [[`${label} ${phone}`, `tel:${dial}`]]);
   }
   const mapped = facilities.find(item => item.coordinates && item.phone === "(306) 586-0689");
   assert.match(collapsed(mapped), /tel:3065860689.*Open map/s);
