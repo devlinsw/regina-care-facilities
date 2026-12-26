@@ -2,7 +2,7 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const data = require("../site/facilities.json");
-const origin = "http://127.0.0.1:18765/";
+const origin = process.env.CAREMAP_BROWSER_ORIGIN || "http://127.0.0.1:18765/";
 const errors = [];
 
 async function open(browser, timezoneId, width, map) {
