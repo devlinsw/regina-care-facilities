@@ -1,3 +1,25 @@
+# Current release-check runner · December 26, 2026
+
+This is the current run record on top of `main` revision `b1943783ba0934c46dde1d934c90a83bc4d37cca`. The older sections below are dated historical runs; in particular, older statements that no tracked browser harness existed or that customer-facing checks were absent do not describe the current `main`.
+
+## Commands and outcomes
+
+| Command | Outcome |
+| --- | --- |
+| `python3 -B scripts/check_directory.py --data-only` | Pass. Validator: 70 unique listings, 62 mapped, 153 source excerpts; duplicate report current; 19 Python tests and 7 card-render tests passed. |
+| `python3 -B scripts/check_directory.py` | Data checks above passed. Browser checks were blocked: the three ignored Leaflet test assets in `browser_tests/SHA256SUMS` were absent, so the Python accessibility suite ran 0 tests and raised `FileNotFoundError`; Playwright's Chromium executable was absent, so the Chromium interaction smoke test could not launch. The command correctly exits nonzero. |
+| `git diff --check` | Pass. |
+
+The runner starts and stops its own ephemeral loopback server for the JavaScript smoke test. The default browser test covers the map-enabled desktop case and narrow-screen map fallback; the runner selects the fallback-only case so it does not require the separately installed Node Leaflet package. Map/list count synchronization is covered by the Python accessibility suite and was not verified in this run. README documents the local setup for the pinned Leaflet assets and Playwright browser.
+
+## Owner decisions and acceptance limits
+
+Existing local checks exercise data/source references, required fields and dates, qualifier and note preservation, approximate-cost formatting, availability citations, duplicate dispositions, resource counts, card source details, search, filters, clear/reset and navigation. Browser execution is still required to verify those rendered journeys and map/list synchronization as a release run.
+
+P0 #1, #2 and #6 remain open and are not guessed by these checks: the handout-specific authority/exception values, service-category color treatment, and field-level contact precedence need owner-approved source facts or behavior. P0 #3, #4, #5 and #7 have existing local regressions for their customer copy and preservation rules. P0 #8's repository resource and conditional waitlist citation are checked locally; deployed-site parity remains unverified.
+
+---
+
 # Family FAQ and navigation · December 17, 2026
 
 Ran the README loopback server and `python3 -B tests/check_family_navigation.py` with Playwright 1.58.0 and headless Chromium 145.0.7632.6. Both 1280 × 800 and 320 × 700 passed with external requests blocked. Applying scroll margin before focus fixed a slight heading clip on mobile direct entry.
