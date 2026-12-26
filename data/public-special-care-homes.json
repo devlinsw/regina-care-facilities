@@ -191,6 +191,15 @@
         "spiritual care"
       ],
       "memory_dementia": "SHA identifies a Dementia Unit among its specialized beds.",
+      "field_notes": [
+        {
+          "field": "capacity",
+          "text": "This specialized total spans the Dementia, Complex Behavioural and Mental Health units; the source gives no unit-by-unit counts or current openings. Ask SHA about assessment for the appropriate unit.",
+          "source_urls": [
+            "https://www.saskhealthauthority.ca/facilities-locations/regina-pioneer-village"
+          ]
+        }
+      ],
       "palliative_end_of_life": "not_verified_in_this_source_review",
       "record_type": "special_care_home",
       "city": "Regina",

@@ -132,3 +132,20 @@ test("other facilities retain waitlist exclusions and simple costs", () => {
   assert.match(collapsed(facilities.find(item => item.name === "Harvest Haven")),
     /<strong>Approx. cost:<\/strong> \$4,799\/month/);
 });
+
+test("Pioneer Village keeps its 93 beds scoped across three units", () => {
+  const pioneer = facilities.find(item => item.id === "sha-regina-pioneer-village");
+  const summary = collapsed(pioneer);
+  assert.match(summary, /May offer memory support\..*Dementia Unit/);
+  assert.match(summary, /Published beds \/ capacity: specialized total: 93.*This specialized total spans the Dementia, Complex Behavioural and Mental Health units; the source gives no unit-by-unit counts or current openings\. Ask SHA about assessment for the appropriate unit\./);
+  assert.equal(count(summary, "specialized total: 93"), 1);
+  assert.doesNotMatch(summary, /93 (?:Dementia|Complex Behavioural|Mental Health) beds|0 beds|No openings/);
+  assert.match(summary, /current openings/);
+  assert.doesNotMatch(summary, /Sources \(/);
+
+  const booth = facilities.find(item => item.id === "william-booth-special-care-home");
+  assert.deepEqual(JSON.parse(JSON.stringify(booth.capacity_as_published)), {
+    long_term_care: 51, convalescent_care: 18, palliative_care: 10,
+  });
+  assert.match(collapsed(booth), /Published beds \/ capacity: long term care: 51 · convalescent care: 18 · palliative care: 10/);
+});
