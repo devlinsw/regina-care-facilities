@@ -134,7 +134,10 @@ async function fixtures(page) {
 async function run() {
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
   try {
-    for (const [zone, width, map] of [["America/Regina", 1440, true], ["Pacific/Kiritimati", 375, false]]) {
+    const cases = process.env.CAREMAP_MAP_FALLBACK_ONLY
+      ? [["Pacific/Kiritimati", 375, false]]
+      : [["America/Regina", 1440, true], ["Pacific/Kiritimati", 375, false]];
+    for (const [zone, width, map] of cases) {
       const page = await open(browser, zone, width, map);
       await actual(page);
       if (map) {
