@@ -82,7 +82,7 @@ def main() -> int:
         ("site data validation", [sys.executable, "-B", "scripts/validate_site_data.py"]),
         ("duplicate report freshness", [sys.executable, "-B", "scripts/report_duplicates.py", "--check"]),
         ("Python regression suite", [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]),
-        ("card rendering regressions", ["node", "--test", "tests/test_card_rendering.cjs", "tests/test_service_labels.cjs"]),
+        ("card rendering regressions", ["node", "--test", "tests/test_card_rendering.cjs", "tests/test_service_labels.cjs", "tests/test_source_provenance.cjs"]),
     ]
     success = True
     for label, command in checks:

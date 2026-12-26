@@ -94,7 +94,7 @@ def normalize_evidence(record: dict[str, Any], kind: str) -> dict[str, Any]:
     qualified = {ref: f"{kind}:{record['id']}:{ref}" for ref in source_ids}
     result = []
     for source in raw:
-        if kind == "pch":
+        if kind == "pch" and source.get("source_type") is None:
             result.append({
                 "name": source.get("source_name", "Saskatchewan Personal Care Homes Registry"),
                 "url": source.get("url"),
@@ -110,7 +110,9 @@ def normalize_evidence(record: dict[str, Any], kind: str) -> dict[str, Any]:
                 "retrieved_on": source.get("retrieved_on"),
                 "supports": source.get("supports"),
                 "evidence_excerpt": source.get("evidence_excerpt"),
-                "source_type": source.get("source_type", "official_or_unspecified"),
+                # Missing provenance stays explicitly unknown. Do not imply that
+                # a source is official merely because it is attached to a record.
+                "source_type": source.get("source_type", "unknown"),
             })
         if "id" in source:
             result[-1]["id"] = qualified[source["id"]]

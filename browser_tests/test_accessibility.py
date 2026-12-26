@@ -535,6 +535,22 @@ class Journey(unittest.TestCase):
                     self.assertTrue(label.evaluate("e => e.scrollWidth <= e.clientWidth + 1"))
                     self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), size[0])
 
+    def test_source_provenance_labels(self):
+        for size in SIZES:
+            with self.subTest(size=size), self.visit(size) as p:
+                cases = {
+                    "sha-harmony-meadows": ("SHA facility page", "Government guidance"),
+                    "quappelle-house": ("Facility or operator source", "Government inspection listing"),
+                    "regina-wascana-grace-hospice": ("Facility or operator source",),
+                }
+                for identifier, expected in cases.items():
+                    details = p.locator(f"#card-{identifier} .source-details")
+                    details.locator("summary").click()
+                    labels = details.locator(".source-meta").all_text_contents()
+                    for label in expected:
+                        self.assertTrue(any(entry.startswith(label + " ·") for entry in labels), labels)
+                self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def target(self, p, selector):
         node = p.locator(selector).first
         node.scroll_into_view_if_needed()

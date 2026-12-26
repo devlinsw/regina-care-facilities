@@ -25,6 +25,7 @@ The provincial categories are not interchangeable. Personal care homes are priva
 ## Data cautions
 
 - The personal-care-home registry warns that its information is not a guarantee of a home's conditions at all times and recommends contacting the licensee directly.[42] This research pass did not contact facilities.
+- Source labels identify the captured source type. SHA facility webpages are not the separate SHA social-worker placement handout; that handout and its row qualifiers are not present in this repository snapshot.
 - These are dated research snapshots, not vacancy or availability feeds. Confirm current contact details, prices, care scope, admission criteria, and availability with the relevant facility or SHA before making decisions.
 - `null` and values such as `not_verified_in_this_source_review` mean the reviewed sources did not establish that feature; they do **not** mean the facility lacks memory/dementia, palliative/end-of-life, or other care.
 - A source quote proves what that source said when retrieved, not that the information is complete or still current. Conflicting and legacy information is preserved rather than silently reconciled. Notable issues include the William Booth long-term-care bed-count difference, the Parkside street-number conflict, Qu'Appelle House's address/current-arrangement uncertainty, and Regina Lutheran Home's unresolved operating transition.
@@ -71,7 +72,7 @@ After reviewing input changes, regenerate with `python3 -B scripts/build_site_da
 The card rendering checks need only Node.js and its built-in test runner:
 
 ```bash
-node --test tests/test_card_rendering.cjs tests/test_service_labels.cjs
+node --test tests/test_card_rendering.cjs tests/test_service_labels.cjs tests/test_source_provenance.cjs
 ```
 
 Serve the production page for a browser walkthrough, following the local setup in [the accessibility audit](ACCESSIBILITY-AUDIT.md).

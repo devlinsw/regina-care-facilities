@@ -85,8 +85,13 @@ Run on December 14, 2026 with Python 3.13.7 and headless Chromium 153.0.8010.12.
 | #6 | The tests cover explicit registry joins and the associated evidence. Field-level contact provenance and the owner-specified precedence remain unavailable in the local data model. |
 | #7 | Checked through data validation and the browser for Helping Hands and Queen Victoria. Tests also reject malformed or unresolvable dates and citations. |
 | #8 | Checked through data validation and the browser for the provincial assessment resource, conditional wording and checked government citation. |
+| #18 | Classified the 29 previously ambiguous card source refs from their captured URLs and excerpts: 10 SHA facility pages, 7 Government of Saskatchewan guidance sources, 2 government inspection listings, and 10 facility/operator sources. Unknown and legacy ambiguous types render as “Source type unknown”; the validator rejects `official_or_unspecified`. The separate SHA social-worker handout is absent, so P0 #1 remains open. |
 
 The automated suite covers persisted retrieval dates. These inputs have no separate import timestamp. Browser cases are repeatable using the README walkthrough. The repository has no tracked automated browser harness. Live-site parity and provider freshness remain unverified.
+
+### Issue #18 source-provenance audit
+
+This audit classifies the November 25, 2026 captured source records. The SHA facility pages document individual homes; they are not the SHA-provided social-worker placement handout described in P0 #1. The handout itself and its per-row `?` / exception qualifiers are not present in this repository snapshot. No handout rows or authority claims were inferred from facility webpages. A separate provincial wait-list guidance reference is also explicitly classified as government guidance.
 
 ## Duplicate review · December 18, 2026
 
