@@ -226,6 +226,14 @@ async function run() {
       const freshOrder = await freshPage.locator(".facility-card").evaluateAll(nodes => nodes.map(node => node.dataset.id));
       assert.deepEqual([...freshOrder].sort(), data.facilities.map(item => item.id).sort(), "fresh load keeps the exact listing set");
       assert.notDeepEqual(freshOrder, sessionOrder, "a fresh page load gets a new randomized order");
+      if (map) {
+        await freshPage.locator("#map-status").waitFor({state: "visible"});
+        await freshPage.locator("#search").fill("Albert Park");
+        await freshPage.locator(".map-marker").click();
+        await freshPage.locator(".popup-link").click();
+        assert(await freshPage.locator("#card-" + data.facilities.find(item => item.name.includes("Albert Park")).id + " h3")
+          .evaluate(node => node === document.activeElement));
+      }
       await freshPage.close();
       await actual(page);
       if (map) {

@@ -429,7 +429,7 @@
 
   <script>
     (() => {
-      const state = { updatedOn: null, all: [], types: new Set(), features: new Set(), query: "", map: null, cluster: null };
+      const state = { updatedOn: null, all: [], mapOrder: [], types: new Set(), features: new Set(), query: "", map: null, cluster: null };
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const list = $("#facility-list");
@@ -736,6 +736,10 @@
         if (state.features.has("palliative") && !item.has_end_of_life_evidence) return false;
         return !state.query || searchIndex.get(item.id).some(value => value.includes(state.query));
       });
+      const currentMapItems = () => {
+        const visibleIds = new Set(currentItems().map(item => item.id));
+        return state.mapOrder.filter(item => visibleIds.has(item.id) && hasPin(item));
+      };
       const shuffleOnce = (items) => {
         const shuffled = [...items];
         for (let index = shuffled.length - 1; index > 0; index--) {
@@ -836,7 +840,7 @@
           }) : L.layerGroup();
           state.cluster.addTo(map);
           bindMapControls(map, mapElement);
-          const pins = currentItems().filter(hasPin);
+          const pins = currentMapItems();
           if (!pins.length) map.setView([50.45, -104.61], 12);
           drawMarkers(pins);
           $("#map-help").hidden = false;
@@ -915,7 +919,7 @@
         clearTimeout(statusTimer);
         if (settleStatus) statusTimer = setTimeout(() => setResultStatus(message), 250);
         else setResultStatus(message);
-        drawMarkers(pins);
+        drawMarkers(currentMapItems());
       };
       const renderResources = (resources) => {
         const grid = $("#resource-grid");
@@ -977,7 +981,8 @@
           const response = await fetch("./facilities.json", { cache: "no-cache" });
           if (!response.ok) throw new Error(`Directory data returned ${response.status}`);
           const data = await response.json();
-          state.all = shuffleOnce(data.facilities || []);
+          state.mapOrder = data.facilities || [];
+          state.all = shuffleOnce(state.mapOrder);
           for (const item of state.all) searchIndex.set(item.id, searchTerms(item));
           state.updatedOn = data.retrieved_on;
           $("#snapshot-label").innerHTML = updateDate();
