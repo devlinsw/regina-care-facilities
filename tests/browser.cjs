@@ -39,7 +39,7 @@ async function open(browser, timezoneId, width, map, randomSeed) {
   return page;
 }
 
-async function cards(page, expected, date = "Updated November 25, 2026") {
+async function cards(page, expected, date = "Updated November 25, 2026 (directory import)") {
   const rows = await page.locator(".facility-card").evaluateAll(nodes => nodes.map(node => ({
     id: node.dataset.id, bottom: node.lastElementChild.innerText,
     dates: node.querySelectorAll(".card-update").length,
@@ -84,11 +84,22 @@ async function actual(page) {
   assert.match(queen, /select apartments.*estimated wait.*join are unknown.*Approx. cost:.*exclude care and medication-management/);
   for (const amount of ["$2,945/month", "$5,495/month"]) assert.equal(queen.split(amount).length, 2);
   assert.equal(await page.locator("#card-private-queen-victoria-estates .availability-citation a").count(), 2);
-  assert.match(text("Helping Hands"), /Saskatchewan registry — call 306-501-3936.*Helping Hands operator site — call 306-545-7733.*May offer supervision.*Described by the operator.*May offer meals.*operator’s site.*individual or a couple.*not independently confirmed/);
-  assert.doesNotMatch(text("Helping Hands"), /Reported [A-Z]/);
+  assert.match(text("Helping Hands"), /Registry-listed number — call 306-501-3936.*Operator-listed Regina office — call 306-545-7733.*May offer supervision.*Described by the operator.*May offer meals.*operator’s site.*Current availability unknown.*Reported vacancy for an individual or a couple.*The source gave no report date.*Source retrieved November 25, 2026/);
   const helpingCard = page.locator("#card-sk-pch-9237");
-  assert.equal(await helpingCard.locator('a[href="tel:3065013936"]').count(), 1);
-  assert.equal(await helpingCard.locator('a[href="tel:3065457733"]').count(), 1);
+  const listedContacts = await helpingCard.locator(".card-actions a[href^=tel]").evaluateAll(nodes => nodes.map(node => ({
+    label: node.firstChild.textContent, href: node.getAttribute("href")
+  })));
+  assert.deepEqual(listedContacts, [
+    {label:"Registry-listed number — call 306-501-3936",href:"tel:3065013936"},
+    {label:"Operator-listed Regina office — call 306-545-7733",href:"tel:3065457733"},
+  ]);
+  assert.doesNotMatch(await helpingCard.innerText(), /Reported November 25, 2026/);
+  const helpingSources = helpingCard.locator("details");
+  assert.equal(await helpingCard.locator("details[open]").count(), 0);
+  await helpingSources.locator("summary").press("Enter");
+  assert.match(await helpingSources.innerText(), /At our Regina Helping Hands Care Home.*vacancy for an individual or a couple.*306-545-7733/s);
+  await helpingSources.locator("summary").press("Enter");
+  assert.doesNotMatch(text("Queen Victoria"), /Current availability unknown/);
   const riseCard = page.locator("#card-sk-pch-9233");
   assert.equal(await riseCard.locator('a[href="tel:+16395712700"]').count(), 1);
   assert.equal(await riseCard.locator('a[href="tel:3065593290"]').count(), 1);
@@ -185,14 +196,14 @@ async function publicAdmissionRoutes(page) {
 
 async function fixtures(page) {
   const fixture = structuredClone(data);
-  fixture.retrieved_on = "2024-02-29";
+  fixture.retrieved_on = "2026-11-25";
   const item = fixture.facilities[0];
   const audit = "Handout match note: matched by address.";
   Object.assign(item, {
     service_display: [{phrase: "Respite? Meals or snacks?", note: "Weekdays only."}, {phrase: "No nursing."}],
     registry_notes: "Initial Licence Date: 2020-03-04,Cannot admit residents at risk of wandering.",
     inspection_on: "2023-02-01", notes: audit, mapping_note: audit, operator: audit,
-    availability_reports: [{text: "Waitlist status unknown.", reported_on: "2023-01-01", source_refs: ["fixture"]}],
+    availability_reports: [{kind: "vacancy", text: "Reported vacancy for one person.", reported_on: "2023-01-01", source_refs: ["fixture"]}],
     price_as_published: "$10/day–$20/day"
   });
   Object.assign(item.sources[0], {id: "fixture", evidence_excerpt: audit, supports: audit, retrieved_on: "2023-01-02"});
@@ -203,10 +214,37 @@ async function fixtures(page) {
     await page.waitForSelector('html[data-ready="true"]');
   };
   await reload();
-  const text = await cards(page, fixture.facilities, "Updated February 29, 2024");
+  let text = await cards(page, fixture.facilities, "Updated November 25, 2026 (directory import)");
   assert.match(text("Albert Park"), /Call .*May offer Respite\? Meals or snacks\? Weekdays only\. Service note: No nursing.*Initial licence date March 4, 2020.*Cannot admit.*Inspection date February 1, 2023.*Approx. cost range:.*Reported January 1, 2023.*Source retrieved January 2, 2023.*Sources/);
   assert.match(text(fixture.facilities[1].name), /Service note: Cannot admit children.*Cost note:/);
   assert.doesNotMatch(await page.locator(".facility-card").first().textContent(), /Handout match/);
+  let helpingText = await page.locator("#card-sk-pch-9237").innerText();
+  assert.match(helpingText, /Current availability unknown.*Reported vacancy for an individual or a couple.*The source gave no report date.*Source retrieved November 25, 2026/s);
+  assert.doesNotMatch(helpingText, /Reported November 25, 2026/);
+
+  fixture.retrieved_on = "2026-11-26";
+  await reload();
+  text = await cards(page, fixture.facilities, "Updated November 26, 2026 (directory import)");
+  helpingText = await page.locator("#card-sk-pch-9237").innerText();
+  assert.match(helpingText, /Current availability unknown.*Source retrieved November 25, 2026/s);
+  assert.doesNotMatch(helpingText, /Reported November 26, 2026/);
+
+  fixture.facilities.find(row => row.id === "sk-pch-9237").sources.find(source => source.id === "private:private-helping-hands-personal-care-home:operator-vacancy").retrieved_on = "2026-11-27";
+  await reload();
+  text = await cards(page, fixture.facilities, "Updated November 26, 2026 (directory import)");
+  helpingText = await page.locator("#card-sk-pch-9237").innerText();
+  assert.match(helpingText, /Current availability unknown.*Source retrieved November 27, 2026/s);
+  assert.doesNotMatch(helpingText, /Reported November 27, 2026/);
+  assert.deepEqual(await page.locator('#card-sk-pch-9237 .card-actions a[href^=tel]').evaluateAll(nodes =>
+    nodes.map(node => [node.firstChild.textContent,node.getAttribute("href")])), [
+    ["Registry-listed number — call 306-501-3936","tel:3065013936"],
+    ["Operator-listed Regina office — call 306-545-7733","tel:3065457733"],
+  ]);
+  const sourceDetails = page.locator("#card-sk-pch-9237 details");
+  await sourceDetails.locator("summary").press("Enter");
+  assert.match(await sourceDetails.innerText(), /At our Regina Helping Hands Care Home.*vacancy for an individual or a couple.*306-545-7733/s);
+  await sourceDetails.locator("summary").press("Enter");
+
   for (const invalid of ["2025-02-29", undefined]) {
     fixture.retrieved_on = item.inspection_on = item.sources[0].retrieved_on = invalid;
     await reload();

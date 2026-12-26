@@ -1503,13 +1503,13 @@
         {
           "type": "phone",
           "value": "306-501-3936",
-          "source_label": "Saskatchewan registry",
+          "source_label": "Registry-listed number",
           "source_ref": "private:private-helping-hands-personal-care-home:registry-contact"
         },
         {
           "type": "phone",
           "value": "306-545-7733",
-          "source_label": "Helping Hands operator site",
+          "source_label": "Operator-listed Regina office",
           "source_ref": "private:private-helping-hands-personal-care-home:operator-vacancy"
         }
       ],

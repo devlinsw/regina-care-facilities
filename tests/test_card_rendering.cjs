@@ -101,8 +101,8 @@ test("field-level contact methods retain source labels and independent email", (
   const helpingHands = facilities.find(item => item.id === "sk-pch-9237");
   const helpingCard = collapsed(helpingHands);
   assert.deepEqual(calls(helpingCard), [
-    ["Saskatchewan registry — call 306-501-3936", "tel:3065013936"],
-    ["Helping Hands operator site — call 306-545-7733", "tel:3065457733"],
+    ["Registry-listed number — call 306-501-3936", "tel:3065013936"],
+    ["Operator-listed Regina office — call 306-545-7733", "tel:3065457733"],
   ]);
   assert.doesNotMatch(helpingCard, /different phone numbers|confirm which reaches/);
 
@@ -131,6 +131,30 @@ test("field-level contact methods retain source labels and independent email", (
     contact_methods: [{ type: "email", value: "admissions@example.org", source_label: "Facility site" }] });
   assert.deepEqual(calls(emailOnly), [["Call 306-777-8888", "tel:3067778888"]]);
   assert.match(emailOnly, /Facility site — email admissions@example\.org/);
+});
+
+test("undated vacancies stay unknown and separate report, retrieval and import dates", () => {
+  const helpingHands = facilities.find(item => item.id === "sk-pch-9237");
+  const card = renderCard(helpingHands);
+  assert.match(card, /<strong>Current availability unknown<\/strong>/);
+  assert.match(card, /Reported vacancy for an individual or a couple\. The report was not independently confirmed\. The source gave no report date\. Ask whether a suitable room is available today\./);
+  assert.doesNotMatch(card, /Reported (?:November|December|January|February)/);
+  assert.match(card, /Source retrieved November 25, 2026/);
+  assert.match(card, /Registry-listed number — call 306-501-3936/);
+  assert.match(card, /Operator-listed Regina office — call 306-545-7733/);
+  assert.match(card, /At our Regina Helping Hands Care Home.*306-545-7733/s);
+
+  const dated = { ...helpingHands, availability_reports: [{
+    kind: "vacancy", text: "Reported vacancy for one person.", reported_on: "2026-11-20",
+    source_refs: ["private:private-helping-hands-personal-care-home:operator-vacancy"],
+  }] };
+  const datedCard = renderCard(dated);
+  assert.match(datedCard, /Reported November 20, 2026/);
+  assert.doesNotMatch(datedCard, /Current availability unknown/);
+
+  const waitlist = facilities.find(item => item.id === "private-queen-victoria-estates");
+  assert.match(renderCard(waitlist), /Waitlist listed for select apartments/);
+  assert.doesNotMatch(renderCard(waitlist), /Current availability unknown|vacancy/i);
 });
 
 test("College Park II attributes its first memory-care mention and scopes capacity", () => {
