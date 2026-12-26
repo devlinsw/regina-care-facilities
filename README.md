@@ -1,6 +1,8 @@
-# Regina Care Facilities — research repository
+# CareMap Regina research repository
 
-An evidence-first working directory for families researching care options in Regina, Saskatchewan. A one-page, early draft site has been built from these source-backed snapshots; it is an aid to exploration, not a complete live directory, quality ranking, placement decision, or care recommendation service.
+[CareMap Regina](https://caremap-regina.pages.dev/) is a public information directory for families exploring care options in Regina, Saskatchewan. This repository contains the research records, source snapshots, and static site files related to the directory.
+
+The research is incomplete and reflects what was documented in the sources reviewed on the dates shown below. CareMap does not rank facilities, assess individual care needs, recommend placements, or provide live availability information. Confirm current details with the facility or Saskatchewan Health Authority before making decisions.
 
 ## Current snapshot
 
@@ -12,9 +14,11 @@ All files below are dated **November 25, 2026**. Counts are dataset rows, not un
 | [`data/public-special-care-homes.json`](data/public-special-care-homes.json) | 10 entries | SHA/public special-care-home and related mixed-care residence profiles, plus a separately identified Regina Grace Hospice program. Includes facility-level evidence, pathway notes, and unresolved conflicts. |
 | [`data/private-senior-residences.json`](data/private-senior-residences.json) | 18 profiles | An initial, explicitly partial scan of privately operated senior residences and care options. Ten profiles cross-reference a licensed personal care home in the registry dataset. |
 | [`data/care-navigation-resources.json`](data/care-navigation-resources.json) | 3 resources | Regina palliative home-care contact, Pasqua Hospital palliative-care unit, and the provincial special-care-home assessment/admission pathway. |
-| [`site/index.html`](site/index.html) | 1-page draft | Responsive, source-linked directory with a Regina map, care-setting and evidence filters, search, and care-pathway guidance. |
+| [`site/index.html`](site/index.html) | 1-page directory source | Responsive, source-linked directory page with a Regina map, care-setting and evidence filters, search, and care-pathway guidance. |
 | [`site/facilities.json`](site/facilities.json) | 70 unique listings | Generated website dataset; 62 have a geocoded map point, with precision and notes preserved. Eight are intentionally unpinned because a usable facility match was not established or the published address was not a residence location. |
 | [`data/osm-geocodes.json`](data/osm-geocodes.json) | Geocoding cache | OpenStreetMap/Nominatim match details, query, date, and precision used by the website-data builder. It is a research cache, not independent address verification. |
+
+The generated directory dataset contains 70 unique listings. Counts in the research files are not additive: some private-residence profiles cross-reference licensed personal care homes, and related programs or services can be recorded separately from a facility listing. The data files retain those source-specific records rather than flattening their meanings.
 
 The provincial categories are not interchangeable. Personal care homes are privately owned and operated businesses licensed and monitored by the Ministry; special care homes (nursing homes) are run by SHA or by a contracted provider and use an assessment/admission pathway.[64][65] Keep these distinctions visible in any future filters and explain that a residence's advertised service label does not necessarily establish the provincial placement or funding route.
 
@@ -35,9 +39,9 @@ The provincial categories are not interchangeable. Personal care homes are priva
 - Keep public special care homes, licensed personal care homes, private retirement/supportive/assisted living, and hospice or hospital-based palliative programs distinguishable. They may overlap at a physical location but are not automatically the same service or admission pathway.
 - Do not treat a listing as a quality ranking, recommendation, endorsement, or statement of suitability for a particular person.
 
-## Draft website
+## Public directory source
 
-`site/` is a static, single-page draft. It includes a Leaflet/OpenStreetMap location map, care-setting filters, source-backed memory and palliative/end-of-life evidence filters, search, source excerpts, care-pathway distinctions, navigation resources and a Family FAQ. Use `#faq` for help or `#saskatchewan-special-care-home-admission` for the assessment steps. The capability filters are conservative: a missing positive source note stays unknown, not “not offered.”
+The public directory is available at [caremap-regina.pages.dev](https://caremap-regina.pages.dev/). The `site/` directory contains its static page source and generated facility dataset. The page includes a Leaflet/OpenStreetMap location map, care-setting filters, source-backed memory and palliative/end-of-life evidence filters, search, source excerpts, care-pathway distinctions, navigation resources and a Family FAQ. Use `#faq` for help or `#saskatchewan-special-care-home-admission` for the assessment steps. The capability filters are conservative: a missing positive source note stays unknown, not “not offered.”
 
 At viewport widths above 920 CSS px and heights of at least 600 CSS px, the listing panel is capped at the viewport height minus 96 CSS px. Cards scroll within the panel while the heading, result count and return link stay above them. The page can still scroll outside the cards or when the list reaches an edge. At narrower widths or shorter heights, the cards scroll with the page.
 
@@ -48,7 +52,7 @@ python3 scripts/build_site_data.py
 python3 scripts/validate_site_data.py
 ```
 
-`python3 scripts/geocode_site_data.py` refreshes missing or street-level address matches using rate-limited OpenStreetMap Nominatim requests; review the precision and notes before publishing any changed coordinates. The map is not entrance-verified, and eight records are currently unpinned. The HTML includes `noindex`/`nofollow` because this is an early review draft. Cloudflare Pages Direct Upload is static/manual: future Git pushes will not deploy automatically.
+`python3 scripts/geocode_site_data.py` refreshes missing or street-level address matches using rate-limited OpenStreetMap Nominatim requests; review the precision and notes before publishing any changed coordinates. The map is not entrance-verified, and eight records are currently unpinned. Publishing uses a manual Cloudflare Pages Direct Upload; Git pushes to this repository do not deploy changes automatically.
 
 ## Local regression checks
 
