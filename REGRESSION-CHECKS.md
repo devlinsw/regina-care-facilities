@@ -1,4 +1,21 @@
-# Current release-check runner · December 26, 2026
+# Browser verification after PRs #64 and #65 merged · December 26, 2026
+
+Tested the combined tree of current `main` (`6ba65e3a44480f1f49aa46c42c1874bfda940b64`) and PR #66 test changes (`b64ba864958312845ada39ae6b64fcdfc47900ae`) in a disposable checkout. SHA-256 verified all three pinned offline Leaflet assets. The standard Playwright browser download returned HTTP 403; a temporary, separate Chromium 152.0.7977.0 executable from `@sparticuz/chromium@152.0.0` was used with Python Playwright 1.62.0 and Node Playwright 1.62.1. The repository's pinned Playwright 1.58.0/Chromium 145 setup was not exercised on this run. No production page, data or deployed site was changed.
+
+| Command | Actual result |
+| --- | --- |
+| `CHROMIUM_PATH=/tmp/chromium python3 -B scripts/check_directory.py` | Exit 0; `RELEASE CHECKS: PASS`. Data: 70 listings / 62 mapped / 153 source excerpts; duplicate report current; 22 Python unit tests, 7 Node rendering tests, 12 browser accessibility tests passed; narrow 375px map-fallback smoke passed. |
+| `CHROMIUM_PATH=/tmp/chromium python3 -B -m unittest discover -s browser_tests -v` | 12/12 passed independently, repeat pass in full runner. |
+| `CHROMIUM_PATH=/tmp/chromium node tests/browser.cjs` with loopback server, local Leaflet 1.9.4 and the default two cases | PASS America/Regina 1440 (map enabled); PASS Pacific/Kiritimati 375 (map blocked). |
+| `git diff --check` | Exit 0. |
+
+The initial browser run on the same page exposed four failing subcases (two stale copy assertions at desktop and phone widths). The current page's source disclosure uses “Sources (N) for [facility]” and empty results say “Clear filters or try a broader search.” Both were already present before PRs #64 and #65; assertions were aligned without removing keyboard, source, status or content checks. Added a browser regression verifying the visible disabled feedback invite, no mailto or focusable placeholder, normal mobile footer flow and no horizontal overflow at 1280, 390 and 320 CSS px. Python browser suite now honors the same optional `CHROMIUM_PATH` as the Node suite.
+
+Map/list synchronization, search/filter/reset, keyboard navigation, source details, touch emulation, delayed/failure recovery and responsive reflow passed on the local copy. Real device, screen reader audio, live external map tiles and deployed-site parity remain unverified. The still-open owner decisions in P0 #1, #2 and #6 and deployed parity for #8 are not resolved by this test run. This record supersedes the blocked browser status directly below.
+
+---
+
+# Initial release-check runner (historical blocked run) · December 26, 2026
 
 This is the current run record on top of `main` revision `b1943783ba0934c46dde1d934c90a83bc4d37cca`. The older sections below are dated historical runs; in particular, older statements that no tracked browser harness existed or that customer-facing checks were absent do not describe the current `main`.
 
