@@ -138,6 +138,8 @@
     .card-summary { margin: 10px 0 0; color: #52667a; font-size: 12px; line-height: 1.48; }
     .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
     .card-actions a { color: var(--blue); font-size: 11px; font-weight: 750; }
+    .admission-guidance { margin-bottom: 0; }
+    .admission-guidance a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; }
     .card-actions a, .source-item a, .pathway-card a, .resource-card a, .footer-links a {
       display: inline-flex; align-items: center; min-height: 24px;
     }
@@ -457,13 +459,13 @@
       syncListingFocus();
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
       const safeLink = (value) => { try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; } catch { return ""; } };
-      const phoneActions = (phone, name) => {
+      const phoneActions = (phone, name, action = "Call") => {
         const context = name ? `<span class="sr-only"> for ${escapeHtml(name)}</span>` : "";
         return String(phone ?? "").split(";").map(piece => piece.trim()).filter(Boolean).map(piece => {
           const match = /^(?:\+?1[ -]?)?(?:\(\d{3}\)|\d{3})[ -]?\d{3}[ -]?\d{4}$/.test(piece);
           if (!match) return `<span>${escapeHtml(piece)}</span>`;
           const dial = piece.replace(/[^+\d]/g, "");
-          return `<a href="tel:${dial}">Call ${escapeHtml(piece)}${context}</a>`;
+          return `<a href="tel:${dial}">${escapeHtml(action)} ${escapeHtml(piece)}${context}</a>`;
         }).join(" ");
       };
       const typeName = (category) => ({ public: "Public care", private: "Private care settings", unclear: "Funding to confirm", community: "Hospice / community" }[category] || "Care option");
@@ -685,6 +687,10 @@
         const careNote = notes("care");
         const memory = notes("memory") || summaryText(item.memory_support_evidence);
         const palliative = summaryText(item.end_of_life_evidence);
+        const publicSpecialCareHome = item.category === "public" && item.record_type === "special_care_home";
+        const admissionGuidance = publicSpecialCareHome
+          ? `<p class="card-summary admission-guidance"><a href="#saskatchewan-special-care-home-admission">How to apply to a special care home — SHA assessment</a></p>`
+          : "";
         const support = (label, evidence) => {
           if (!evidence || /^(unknown|n\/a|[?—-]+)$/i.test(evidence)) return "";
           const prefix = /^(?:no|not|cannot|unknown|unclear)\b|\b(?:does\s+not|doesn’t|doesn't)\s+(?:offer|provide|accept|admit|support|allow|include|have|serve)\b|\b(?:without|unable)\b/i.test(evidence) ? "Service note:" : `May offer ${label}.`;
@@ -702,14 +708,20 @@
           dateLabel("Inspection date", item.inspection_on),
         ]);
         const costs = reports.some(report => report.includes_published_price) ? "" : paragraph(costLines(item));
-        const phone = phoneActions(item.phone, item.name);
         const mapLabel = pinned && item.coordinates.precision === "street_or_area_approximation" ? ` aria-label="Open map for ${escapeHtml(item.name)} (approximate street/area pin)"` : ` aria-label="Open map for ${escapeHtml(item.name)}"`;
         const mapLink = pinned ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(item.coordinates.lat)}&mlon=${encodeURIComponent(item.coordinates.lon)}#map=17/${encodeURIComponent(item.coordinates.lat)}/${encodeURIComponent(item.coordinates.lon)}" target="_blank" rel="noopener noreferrer"${mapLabel}>Open map ↗</a>` : "";
+        const phone = phoneActions(item.phone, item.name,
+          publicSpecialCareHome ? "Facility enquiries — call" : "Call");
+        const admissionPhone = item.admission_contact?.phone
+          ? phoneActions(item.admission_contact.phone, item.name, `${item.admission_contact.label} — call`)
+          : "";
+        const actionLinks = `${admissionPhone}${phone}${mapLink}`;
         return `<article class="facility-card" id="card-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}">
           <div class="card-topline"><h3 tabindex="-1">${escapeHtml(item.name)}</h3><span class="category-tag ${typeClass(item.category)}">${escapeHtml(typeName(item.category))}</span></div>
           ${paragraph([operator && `<strong>Operator / status:</strong> ${operator}`])}
           ${address}${paragraph([notes("address")])}${pin}
-          ${(phone || mapLink) ? `<div class="card-actions">${phone}${mapLink}</div>` : ""}
+          ${admissionGuidance}
+          ${actionLinks ? `<div class="card-actions">${actionLinks}</div>` : ""}
           ${paragraph([notes("phone")])}
           ${summary}${costs}${renderAvailability(item, reports)}
           ${sourceDetails(item)}

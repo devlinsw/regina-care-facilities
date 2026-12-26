@@ -3085,7 +3085,11 @@
             "https://santamariaregina.ca/"
           ]
         }
-      ]
+      ],
+      "admission_contact": {
+        "label": "SHA System Wide Admission & Discharge Department (SWADD) general information",
+        "phone": "306-766-7200"
+      }
     },
     {
       "id": "sha-elmview",
@@ -4139,6 +4143,14 @@
           "supports": "Operator admissions page.",
           "evidence_excerpt": "Admissions are handled by the System Wide Admission Discharge Department (SWADD).",
           "source_type": "official_facility_or_operator"
+        },
+        {
+          "name": "Admissions information telephone number on the William Booth admissions page.",
+          "url": "https://williamboothregina.ca/admissions/",
+          "retrieved_on": "2026-12-26",
+          "supports": "Admissions information telephone number on the William Booth admissions page.",
+          "evidence_excerpt": "Contact the SWADD general information number at (306) 766-7200 if you require more information on gaining admission to any of our programs.",
+          "source_type": "official_facility_or_operator"
         }
       ],
       "coordinates": {
@@ -4161,7 +4173,11 @@
             "https://salvationarmyregina.ca/residential-services/"
           ]
         }
-      ]
+      ],
+      "admission_contact": {
+        "label": "SHA System Wide Admission & Discharge Department (SWADD) admissions information",
+        "phone": "306-766-7200"
+      }
     },
     {
       "id": "sk-pch-8399",

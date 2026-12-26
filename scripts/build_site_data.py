@@ -107,6 +107,7 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
                 price: Any = None, capacity: Any = None, notes: Any = None,
                 registry_notes: Any = None, operator: Any = None,
                 admission: Any = None, parent_facility_id: Any = None,
+                admission_contact: Any = None,
                 service_display: Any = None, cost_display: Any = None,
                 inspection_on: Any = None, field_notes: Any = None) -> dict[str, Any]:
     memory_text = supported_claim(memory)
@@ -146,6 +147,8 @@ def make_record(*, identifier: str, name: str, kind: str, category: str,
     if is_leasing:
         record["address_role"] = "leasing"
         record["mapping_note"] = "The published address is for the leasing centre. A residence location has not been verified."
+    if admission_contact:
+        record["admission_contact"] = admission_contact
     # Preserve the directory's existing display coverage. Keep raw wording
     # for multi-part prices and single service descriptions.
     if service_display and len(service_display) > 1:
@@ -256,6 +259,7 @@ def build_snapshot(data_dir: Path) -> dict[str, Any]:
             services=item.get("services"), capacity=item.get("beds"), notes=item.get("notes"),
             operator=item.get("operator") or item.get("provider_status"),
             admission=item.get("admission_pathway"),
+            admission_contact=item.get("admission_contact"),
             service_display=item.get("service_display"), cost_display=item.get("cost_display"),
             inspection_on=item.get("inspection_on"),
         ))

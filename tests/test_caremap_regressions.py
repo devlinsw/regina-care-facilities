@@ -236,6 +236,31 @@ class CareMapRegressions(unittest.TestCase):
         self.assertEqual(actual["service_display"], row["service_display"] +
                          by_id(self.snapshot["facilities"])[row["id"]]["service_display"])
 
+    def test_public_admission_contacts_have_matching_local_evidence(self):
+        records = by_id(self.snapshot["facilities"])
+        source = read(ROOT / "data" / PUBLIC)
+        homes = by_id(source["facilities"])
+        expected = {
+            "santa-maria-senior-citizens-home": "306-766-7200",
+            "william-booth-special-care-home": "306-766-7200",
+        }
+        for identifier, phone in expected.items():
+            with self.subTest(identifier=identifier):
+                contact = records[identifier]["admission_contact"]
+                self.assertEqual(contact["phone"], phone)
+                excerpts = " ".join(item["evidence_excerpt"] for item in records[identifier]["sources"])
+                self.assertIn("".join(filter(str.isdigit, phone)), "".join(filter(str.isdigit, excerpts)))
+                self.assertEqual(homes[identifier]["admission_contact"]["phone"], phone)
+        for item in source["facilities"]:
+            if item["id"] not in expected:
+                self.assertNotIn("admission_contact", item)
+
+        changed = read(self.data / PUBLIC)
+        by_id(changed["facilities"])["william-booth-special-care-home"]["admission_contact"]["phone"] = "306-000-0000"
+        self.write(PUBLIC, changed)
+        with self.assertRaisesRegex(SystemExit, "lacks matching source evidence"):
+            build_snapshot(self.data)
+
     def test_invalid_display_and_field_references(self):
         for field, value in (
             ("inspection_on", "2026-02-29"),
