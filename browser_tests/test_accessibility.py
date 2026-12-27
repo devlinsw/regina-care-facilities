@@ -205,6 +205,48 @@ class Journey(unittest.TestCase):
                     p.set_viewport_size({"width": 921, "height": 600})
                     expect(group).to_have_count(1)
 
+    def test_desktop_listing_scroll_keeps_map_usable(self):
+        with self.visit((1280, 800)) as p:
+            panel = p.locator(".listing-panel")
+            listing = p.locator("#facility-list")
+            panel.scroll_into_view_if_needed()
+            self.assertTrue(listing.evaluate("e => e.scrollHeight > e.clientHeight"))
+            expect(listing).to_have_attribute("tabindex", "0")
+            expect(listing).to_have_attribute("role", "group")
+
+            before = p.evaluate("scrollY")
+            bounds = listing.bounding_box()
+            p.mouse.move(bounds["x"] + bounds["width"] / 2, bounds["y"] + 80)
+            p.mouse.wheel(0, 480)
+            p.wait_for_function("document.querySelector('#facility-list').scrollTop > 0")
+            self.assertEqual(p.evaluate("scrollY"), before)
+
+            map_panel = p.locator(".map-panel")
+            expect(map_panel).to_be_in_viewport()
+            zoom_in = p.locator(".leaflet-control-zoom-in")
+            expect(zoom_in).to_be_visible()
+            markers_before = p.locator("#map .leaflet-marker-icon").count()
+            zoom_in.click()
+            p.wait_for_function("before => document.querySelectorAll('#map .leaflet-marker-icon').length !== before",
+                                arg=markers_before)
+
+    def test_phone_listing_uses_page_scroll_at_390px(self):
+        with self.visit((390, 844)) as p:
+            listing = p.locator("#facility-list")
+            panel = p.locator(".listing-panel")
+            panel.scroll_into_view_if_needed()
+            expect(listing).not_to_have_attribute("tabindex", "0")
+            self.assertNotEqual(listing.evaluate("e => getComputedStyle(e).overflowY"), "auto")
+            self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 390)
+
+            before = p.evaluate("scrollY")
+            bounds = listing.bounding_box()
+            p.mouse.move(bounds["x"] + bounds["width"] / 2, bounds["y"] + 80)
+            p.mouse.wheel(0, 480)
+            p.wait_for_function("scrollY > 0")
+            self.assertGreater(p.evaluate("scrollY"), before)
+            self.assertEqual(listing.evaluate("e => e.scrollTop"), 0)
+
     def test_filters(self):
         for size in SIZES:
             with self.subTest(size=size), self.visit(size) as p:
