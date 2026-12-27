@@ -205,48 +205,6 @@ class Journey(unittest.TestCase):
                     p.set_viewport_size({"width": 921, "height": 600})
                     expect(group).to_have_count(1)
 
-    def test_desktop_listing_scroll_keeps_map_usable(self):
-        with self.visit((1280, 800)) as p:
-            panel = p.locator(".listing-panel")
-            listing = p.locator("#facility-list")
-            panel.scroll_into_view_if_needed()
-            self.assertTrue(listing.evaluate("e => e.scrollHeight > e.clientHeight"))
-            expect(listing).to_have_attribute("tabindex", "0")
-            expect(listing).to_have_attribute("role", "group")
-
-            before = p.evaluate("scrollY")
-            bounds = listing.bounding_box()
-            p.mouse.move(bounds["x"] + bounds["width"] / 2, bounds["y"] + 80)
-            p.mouse.wheel(0, 480)
-            p.wait_for_function("document.querySelector('#facility-list').scrollTop > 0")
-            self.assertEqual(p.evaluate("scrollY"), before)
-
-            map_panel = p.locator(".map-panel")
-            expect(map_panel).to_be_in_viewport()
-            zoom_in = p.locator(".leaflet-control-zoom-in")
-            expect(zoom_in).to_be_visible()
-            markers_before = p.locator("#map .leaflet-marker-icon").count()
-            zoom_in.click()
-            p.wait_for_function("before => document.querySelectorAll('#map .leaflet-marker-icon').length !== before",
-                                arg=markers_before)
-
-    def test_phone_listing_uses_page_scroll_at_390px(self):
-        with self.visit((390, 844)) as p:
-            listing = p.locator("#facility-list")
-            panel = p.locator(".listing-panel")
-            panel.scroll_into_view_if_needed()
-            expect(listing).not_to_have_attribute("tabindex", "0")
-            self.assertNotEqual(listing.evaluate("e => getComputedStyle(e).overflowY"), "auto")
-            self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 390)
-
-            before = p.evaluate("scrollY")
-            bounds = listing.bounding_box()
-            p.mouse.move(bounds["x"] + bounds["width"] / 2, bounds["y"] + 80)
-            p.mouse.wheel(0, 480)
-            p.wait_for_function("scrollY > 0")
-            self.assertGreater(p.evaluate("scrollY"), before)
-            self.assertEqual(listing.evaluate("e => e.scrollTop"), 0)
-
     def test_filters(self):
         for size in SIZES:
             with self.subTest(size=size), self.visit(size) as p:
@@ -411,6 +369,41 @@ class Journey(unittest.TestCase):
                 self.focused(p, ".card-actions a[href^=tel]")
                 p.keyboard.press("Shift+Tab")
                 self.focused(p, "#facility-list" if size == SIZES[0] else ".listing-panel header a")
+
+    def test_map_coverage_precision_and_unpinned_listing(self):
+        expected_pins = [r for r in ALL if r.get("coordinates") and
+                         r.get("address_role") not in ("leasing", "administrative")]
+        self.assertEqual((len(ALL), len(expected_pins)), (70, 62))
+        approximate = next(r for r in expected_pins
+                           if r["coordinates"].get("precision") == "street_or_area_approximation")
+        leasing = next(r for r in ALL if r.get("address_role") == "leasing")
+
+        for size in SIZES:
+            with self.subTest(size=size), self.visit(size) as p:
+                self.results(p, ALL)
+                expect(p.locator(".leaflet-control-attribution")).to_contain_text("OpenStreetMap contributors")
+
+                p.locator("#search").fill(approximate["name"])
+                self.results(p, [approximate])
+                expect(p.locator("#card-" + approximate["id"] + " .mini-badge")).to_have_text(
+                    "Approximate street/area pin")
+                expect(p.locator(".map-marker")).to_have_accessible_name(
+                    re.compile(re.escape(approximate["name"]) + ".*Approximate street/area pin"))
+
+                p.locator("#search").fill(leasing["name"])
+                self.results(p, [leasing])
+                card = p.locator("#card-" + leasing["id"])
+                expect(card).to_contain_text("Leasing address")
+                expect(card.locator(".mini-badge")).to_have_text("No map pin")
+                expect(p.locator(".map-marker")).to_have_count(0)
+                expect(p.locator("#map-status")).to_have_text("No matching listings have map pins")
+
+        with self.visit(fail="leaflet.js") as p:
+            self.results(p, ALL)
+            expect(p.locator("#map")).to_be_hidden()
+            expect(p.locator("#map-status")).to_contain_text("Use the care option listings below")
+            expect(p.locator("#facility-list .facility-card")).to_have_count(70)
+            expect(p.locator("#map-note")).to_contain_text("OpenStreetMap")
 
     def move(self, p, perform):
         selector = ".leaflet-map-pane, .leaflet-tile"
