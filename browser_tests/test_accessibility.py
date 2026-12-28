@@ -412,6 +412,41 @@ class Journey(unittest.TestCase):
                 p.keyboard.press("Shift+Tab")
                 self.focused(p, "#facility-list" if size == SIZES[0] else ".listing-panel header a")
 
+    def test_map_coverage_precision_and_unpinned_listing(self):
+        expected_pins = [r for r in ALL if r.get("coordinates") and
+                         r.get("address_role") not in ("leasing", "administrative")]
+        self.assertEqual((len(ALL), len(expected_pins)), (70, 62))
+        approximate = next(r for r in expected_pins
+                           if r["coordinates"].get("precision") == "street_or_area_approximation")
+        leasing = next(r for r in ALL if r.get("address_role") == "leasing")
+
+        for size in SIZES:
+            with self.subTest(size=size), self.visit(size) as p:
+                self.results(p, ALL)
+                expect(p.locator(".leaflet-control-attribution")).to_contain_text("OpenStreetMap contributors")
+
+                p.locator("#search").fill(approximate["name"])
+                self.results(p, [approximate])
+                expect(p.locator("#card-" + approximate["id"] + " .mini-badge")).to_have_text(
+                    "Approximate street/area pin")
+                expect(p.locator(".map-marker")).to_have_accessible_name(
+                    re.compile(re.escape(approximate["name"]) + ".*Approximate street/area pin"))
+
+                p.locator("#search").fill(leasing["name"])
+                self.results(p, [leasing])
+                card = p.locator("#card-" + leasing["id"])
+                expect(card).to_contain_text("Leasing address")
+                expect(card.locator(".mini-badge")).to_have_text("No map pin")
+                expect(p.locator(".map-marker")).to_have_count(0)
+                expect(p.locator("#map-status")).to_have_text("No matching listings have map pins")
+
+        with self.visit(fail="leaflet.js") as p:
+            self.results(p, ALL)
+            expect(p.locator("#map")).to_be_hidden()
+            expect(p.locator("#map-status")).to_contain_text("Use the care option listings below")
+            expect(p.locator("#facility-list .facility-card")).to_have_count(70)
+            expect(p.locator("#map-note")).to_contain_text("OpenStreetMap")
+
     def move(self, p, perform):
         selector = ".leaflet-map-pane, .leaflet-tile"
         positions = "els=>els.map(e=>e.src || e.style.transform).join('|')"
